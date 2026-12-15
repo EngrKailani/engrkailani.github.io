@@ -112,3 +112,7 @@ The canonical site is [kailanialarcon.com](https://kailanialarcon.com/),
 served by GitHub Pages from `main`. Review pull-request checks before merging,
 then verify the Pages deployment and the published routes. Successful source
 checks do not by themselves prove that the newest revision is live.
+
+## Organization and optional media
+
+The static layout checker verifies consistent navigation and exact gallery markup generated from `data/media-slots.json`. Browser tests check the About page at desktop and mobile widths, its image links, and the computer vision filter. Empty slots are source comments, not public placeholder cards. Newly supplied images must be reviewed for accuracy, rights, alt text, and release clearance before adding them to metadata.

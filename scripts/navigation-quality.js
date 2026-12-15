@@ -20,7 +20,7 @@ const slugs = [...archive.matchAll(/<a\s+class="featured-project-card"[^>]*\bhre
 check(slugs.length === 16 && new Set(slugs).size === 16,
   'Project directory must feature 16 unique case studies');
 const pages = [
-  'index.html', 'research.html', 'academic-cv.html', 'resume.html',
+  'index.html', 'research.html', 'about.html', 'academic-cv.html', 'resume.html',
   'workbench.html', 'robotics-experiment.html', 'projects/index.html',
   ...slugs.map(slug => 'projects/' + slug + '.html')
 ];

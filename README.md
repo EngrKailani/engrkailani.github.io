@@ -155,3 +155,7 @@ The homepage keeps four featured projects. Secondary work is available in compac
 ## Homepage project maintenance
 
 Edit `data/featured-projects.json` and run `node scripts/featured-projects.js --write` to regenerate the four static homepage cards. The static checker validates the generated markup and verifies that linked pages and images exist. This keeps HTML crawlable and usable without JavaScript. Project-page navigation and the full directory remain unchanged. Avoid decorative overlines and repeated taglines; preserve factual provenance captions. See `docs/independent-robotics-plan.md` for a proposed project roadmap and `docs/portfolio-evidence-checklist.md` for collecting original evidence before publication.
+
+## Navigation and photo spaces
+
+The shared five-item navigation (Projects, Research, About, CV & Résumé, Contact) is generated as static HTML by `scripts/portfolio-layout.js`. The CV and résumé remain separate documents linked from one navigation destination. The project archive keeps all 20 entries, with overlapping discipline filters including computer vision and perception. The new About page contains existing personal photographs; additional galleries are empty until configured. To add project photographs or diagrams, follow [the image guide](docs/add-portfolio-images.md). Run `npm run sync:layout` and `npm run check:static` after editing media metadata. No empty gallery is shown on the public site.

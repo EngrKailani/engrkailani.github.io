@@ -1,0 +1,22 @@
+/* Media spaces are generated only when actual images are configured. */
+.portfolio-gallery{margin:clamp(24px,4vw,48px) 0;color:var(--cosmic-ink)}
+.portfolio-gallery>h2,.portfolio-gallery>h3{margin:0 0 16px;font-family:var(--cosmic-serif,Georgia,serif)}
+.portfolio-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.portfolio-gallery figure{min-width:0;margin:0;border:1px solid var(--cosmic-line);border-radius:12px;overflow:hidden;background:var(--cosmic-paper)}
+.portfolio-gallery figure>a{display:block;outline-offset:-4px}
+.portfolio-gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--cosmic-soft)}
+.portfolio-gallery figcaption{margin:0;padding:10px 13px;color:var(--cosmic-muted);font:normal .9rem/1.5 system-ui,sans-serif}
+.portfolio-gallery--portraits img{aspect-ratio:3/4}
+.portfolio-gallery--single .portfolio-gallery-grid{grid-template-columns:minmax(0,1fr)}
+.portfolio-gallery--single img{aspect-ratio:auto;max-height:560px}
+.about-content{max-width:850px;margin:auto}
+.about-content h1{font-family:var(--cosmic-serif,Georgia,serif);font-size:clamp(2.4rem,5vw,4.1rem);line-height:1.1;color:var(--cosmic-ink)}
+.about-content h2{margin-top:1.6em;color:var(--cosmic-ink)}
+.about-content p{max-width:74ch}
+.about-content a,.document-links a{color:var(--cosmic-accent);text-underline-offset:.18em}
+.about-content a:hover,.document-links a:hover{color:var(--cosmic-accent-hover)}
+.about-content .about-intro{font-size:1.15rem;line-height:1.8}
+.document-links{margin:0 0 18px}
+@media(max-width:760px){.portfolio-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.portfolio-gallery-grid{grid-template-columns:1fr}.portfolio-gallery--portraits .portfolio-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-gallery figcaption{font-size:.85rem}}
+@media print{.portfolio-gallery{break-inside:avoid}.portfolio-gallery figcaption{color:#111!important}.portfolio-gallery figure{background:#fff!important}}
