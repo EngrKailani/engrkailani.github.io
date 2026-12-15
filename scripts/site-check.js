@@ -390,7 +390,7 @@ for(const slug of slugs) {
     check(summary.includes('<h3>'+heading+'</h3>'),
       slug+': evidence-first summary is missing standard '+heading+' facet');
   }
-  check(summary.includes('ENGINEERING EVIDENCE / AT A GLANCE'),
+  check(/<h2\b[^>]*id="evidence-summary-title"[^>]*>Contribution, evidence, and limitations<\/h2>/.test(summary),
     slug+': evidence-first summary lacks its shared visible heading');
 }
 check(read('projects/vna.html').includes('id="vna-twoport-diagnostics"') &&
