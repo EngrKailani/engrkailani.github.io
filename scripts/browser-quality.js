@@ -220,9 +220,9 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
         }
         if(test.path==='/') {
           const cards=await page.locator('.work-card').count();
-          if(cards!==6)note(name+': expected six curated project cards, found '+cards);
+          if(cards!==4)note(name+': expected four curated project cards, found '+cards);
           const mediaLabels=page.locator('.work-card figure .work-media-note');
-          if(await mediaLabels.count()!==6)note(name+': expected a visible provenance label on each project');
+          if(await mediaLabels.count()!==4)note(name+': expected a visible provenance label on each project');
           else {
             const visible=await mediaLabels.evaluateAll(els=>els.every(el=>{
               const s=getComputedStyle(el),r=el.getBoundingClientRect();
@@ -243,14 +243,14 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             return {
               columns:getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length,
               mediaRange:Math.max(...media)-Math.min(...media),
-              pairsAligned:[0,2,4].every(i=>Math.abs(rects[i].top-rects[i+1].top)<2),
-              equalCardRows:[0,2,4].every(i=>Math.abs(rects[i].height-rects[i+1].height)<2)
+              pairsAligned:[0,2].every(i=>Math.abs(rects[i].top-rects[i+1].top)<2),
+              equalCardRows:[0,2].every(i=>Math.abs(rects[i].height-rects[i+1].height)<2)
             };
           });
           if(test.width>=761){
             if(gridLayout.columns!==2 || !gridLayout.pairsAligned || !gridLayout.equalCardRows ||
                gridLayout.mediaRange>2)
-              note(name+': six featured projects are not evenly aligned in three desktop rows');
+              note(name+': four featured projects are not evenly aligned in two desktop rows');
           } else if(gridLayout.columns!==1 || gridLayout.mediaRange>2){
             note(name+': featured projects should stack with even media heights on narrow screens');
           }
@@ -604,8 +604,8 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             note(name+': previous PDF archive should be collapsed on initial load');
         }
         if(test.path==='/'){
-          if(await page.locator('.recent-work-grid article').count()!==2)
-            note(name+': recent NASA work should have two clearly organized project summaries');
+          if(await page.locator('.recent-work-grid article').count()!==4)
+            note(name+': additional work should have four compact project summaries');
         }
         await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
         const axe=await page.evaluate(async()=>{

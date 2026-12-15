@@ -87,7 +87,6 @@
   <nav class="research-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Portfolio</a><span aria-hidden="true">/</span><span aria-current="page">Research &amp; technical writing</span></nav>
   <section class="research-hero" aria-labelledby="research-title">
     <div>
-      <p class="research-eyebrow">RESEARCH DIRECTIONS / TECHNICAL INVESTIGATIONS</p>
       <h1 id="research-title">Space robotics research: manipulation, sensing, and control.</h1>
       <p class="research-deck">Space is a rather inconvenient place for a robot to discover that its assumptions were wrong. My work spans robotic-arm feasibility, sensing, simulation, and verification. My NASA internship and faculty-mentored research motivate a future focus on reliable state estimation and tool manipulation when feedback or contact conditions are uncertain.</p>
       <div class="research-actions">
@@ -106,7 +105,6 @@
 
   <section id="investigations" class="research-section" aria-labelledby="investigations-title">
     <div class="research-section-heading">
-      <p class="research-eyebrow">01 / DOCUMENTED ENGINEERING AND RESEARCH</p>
       <h2 id="investigations-title">Documented research and engineering experience.</h2>
       <p>The investigations below summarize internship engineering and faculty-mentored research. I enjoy the moment when a question becomes something I can model, measure, and test. Linked case studies provide technical details and validation limits.</p>
     </div>
@@ -163,18 +161,16 @@
 
   <section id="directions" class="research-section" aria-labelledby="directions-title">
     <div class="research-section-heading">
-      <p class="research-eyebrow">02 / PROPOSED RESEARCH DIRECTIONS</p>
       <h2 id="directions-title">Space robotics problems guiding my research.</h2>
       <p>These are future research priorities, not completed studies. My goal is to build robotic partners that can recognize when a situation is not going according to plan, preferably before an astronaut has to intervene. They focus on sensing, estimation, and control for dependable manipulation during space operations.</p>
     </div>
     <div class="research-theme-grid">
-      <article class="research-theme-card"><span class="research-card-index">DIRECTION / 01</span><h3>Space robotic manipulation</h3><p>Dexterous arms, sensor fusion, state estimation, and contact-aware control for exploration tasks such as handling tools and interacting with uncertain surfaces.</p><p class="research-theme-evidence"><span>Related engineering background</span><a href="projects/nasa.html">NASA arm feasibility</a><a href="projects/ur3e.html">UR3e kinematics</a></p></article>
-      <article class="research-theme-card"><span class="research-card-index">DIRECTION / 02</span><h3>Autonomy and human–robot operations</h3><p>Control and decision-making that support operators working alongside robots in constrained, demanding environments.</p><p class="research-theme-evidence"><span>Related engineering background</span><a href="projects/nasa.html">Robotic-arm control preparation</a></p></article>
-      <article class="research-theme-card"><span class="research-card-index">DIRECTION / 03</span><h3>Sensing and engineering verification</h3><p>Connecting feedback, simulation, and repeatable tests to produce defensible evidence about the performance and limits of a system.</p><p class="research-theme-evidence"><span>Related engineering background</span><a href="#regolith-analysis">Regolith image analysis</a><a href="projects/vna.html">RF measurement research</a></p></article>
+      <article class="research-theme-card"><h3>Space robotic manipulation</h3><p>Dexterous arms, sensor fusion, state estimation, and contact-aware control for exploration tasks such as handling tools and interacting with uncertain surfaces.</p><p class="research-theme-evidence"><span>Related engineering background</span><a href="projects/nasa.html">NASA arm feasibility</a><a href="projects/ur3e.html">UR3e kinematics</a></p></article>
+      <article class="research-theme-card"><h3>Autonomy and human–robot operations</h3><p>Control and decision-making that support operators working alongside robots in constrained, demanding environments.</p><p class="research-theme-evidence"><span>Related engineering background</span><a href="projects/nasa.html">Robotic-arm control preparation</a></p></article>
+      <article class="research-theme-card"><h3>Sensing and engineering verification</h3><p>Connecting feedback, simulation, and repeatable tests to produce defensible evidence about the performance and limits of a system.</p><p class="research-theme-evidence"><span>Related engineering background</span><a href="#regolith-analysis">Regolith image analysis</a><a href="projects/vna.html">RF measurement research</a></p></article>
 
     </div>
     <div class="research-evidence-crosswalk" id="research-evidence-crosswalk" aria-labelledby="research-evidence-crosswalk-title">
-      <p class="research-eyebrow">EVIDENCE / OPEN PROBLEM / EVALUATION</p>
       <h3 id="research-evidence-crosswalk-title">How existing work informs the next research question</h3>
       <p class="research-evidence-crosswalk__intro">The evidence below is from completed engineering or simulation studies. Each evaluation is a proposed next step, not a reported experiment or NASA project commitment.</p>
       <div class="research-evidence-crosswalk__grid">
@@ -203,7 +199,6 @@
 
   <section id="writing" class="research-section" aria-labelledby="writing-title">
     <div class="research-section-heading">
-      <p class="research-eyebrow">03 / PUBLICATIONS AND PRESENTATIONS</p>
       <h2 id="writing-title">Technical writing and <em>publications.</em></h2>
       <p>Clear distinctions between industry white papers, student presentations, project documentation, and externally reviewed scholarly publications.</p>
     </div>
@@ -231,25 +226,24 @@
 
   <section id="questions" class="research-section research-questions-section" aria-labelledby="questions-title">
     <div class="research-section-heading">
-      <p class="research-eyebrow">04 / FUTURE RESEARCH QUESTIONS</p>
       <h2 id="questions-title">Questions that can be measured and tested.</h2>
       <p>These questions outline experiments I would like to investigate; the measures below are proposed, not reported findings.</p>
     </div>
     <div class="research-questions-grid">
       <article class="research-question">
-        <span class="research-card-index">QUESTION / MANIPULATION</span>
+        
         <h3>How does modeling error affect robotic manipulation accuracy?</h3>
         <p>Compare nominal and uncertainty-aware kinematic models under controlled link-length, encoder-offset, and joint-backlash perturbations. Begin with simulation and validate with hardware only if an appropriate test system becomes available.</p>
         <div class="research-question-metrics"><strong>Candidate measures</strong><span>Tool-position error (mm), orientation error (°), reachability, solver success rate</span></div>
       </article>
       <article class="research-question">
-        <span class="research-card-index">QUESTION / HUMAN–ROBOT OPERATIONS</span>
+        
         <h3>When should a robot ask an astronaut for assistance?</h3>
         <p>Compare supervised and autonomy-first approaches for representative lunar or planetary tool-handling tasks, focusing on useful operator intervention rather than assuming fully independent operation.</p>
         <div class="research-question-metrics"><strong>Candidate measures</strong><span>Task completion, operator interventions, response time, collision or constraint violations</span></div>
       </article>
       <article class="research-question">
-        <span class="research-card-index">QUESTION / SENSING &amp; VERIFICATION</span>
+        
         <h3>How does uncertain contact affect robotic tool handling?</h3>
         <p>In simulation, vary contact stiffness, friction, and tool alignment across disclosed ranges to compare controlled-contact strategies under the same task constraints.</p>
         <div class="research-question-metrics"><strong>Candidate measures</strong><span>Peak contact force, slip events, task completion, constraint violations</span></div>
@@ -260,7 +254,6 @@
 
   <section id="research-concept" class="research-section research-concept" aria-labelledby="research-concept-title">
     <div class="research-section-heading">
-      <p class="research-eyebrow">05 / PROPOSED GRADUATE STUDY</p>
       <h2 id="research-concept-title">Manipulation with <em>incomplete feedback.</em></h2>
       <p>A future, independently proposed simulation study, not a completed experiment.</p>
     </div>
@@ -269,15 +262,15 @@
       <p><strong>Evaluation principle.</strong> Report conditions where estimation helps and where model mismatch or delayed feedback limits its benefit. This independent study is separate from my NASA internship work.</p>
     </div>
     <div class="research-concept__grid">
-      <article><span class="research-card-index">01 / PROPOSED METHOD</span><h3>Generic simulation</h3><p>Use a non-project-specific manipulator model with clearly disclosed assumptions. Introduce synthetic noise, delayed measurements, and intermittent feedback. Do not use or imply unreleased NASA geometry, test conditions, or data.</p></article>
-      <article><span class="research-card-index">02 / COMPARISON</span><h3>Reference versus uncertainty-aware approach</h3><p>Compare a fixed-model control baseline with an estimation-informed alternative over the same predeclared tasks and disturbance cases. Report when either approach fails, not only when it succeeds.</p></article>
-      <article><span class="research-card-index">03 / CANDIDATE MEASURES</span><h3>Quantitative evaluation plan</h3><p>Evaluate RMS and peak tool-position error, recovery rate following simulated feedback loss, constraint violations, and computation time. These are proposed metrics—not measured results or performance targets.</p></article>
+      <article><h3>Generic simulation</h3><p>Use a non-project-specific manipulator model with clearly disclosed assumptions. Introduce synthetic noise, delayed measurements, and intermittent feedback. Do not use or imply unreleased NASA geometry, test conditions, or data.</p></article>
+      <article><h3>Reference versus uncertainty-aware approach</h3><p>Compare a fixed-model control baseline with an estimation-informed alternative over the same predeclared tasks and disturbance cases. Report when either approach fails, not only when it succeeds.</p></article>
+      <article><h3>Quantitative evaluation plan</h3><p>Evaluate RMS and peak tool-position error, recovery rate following simulated feedback loss, constraint violations, and computation time. These are proposed metrics—not measured results or performance targets.</p></article>
     </div>
     <div class="research-concept__boundary" role="note"><strong>Public-data boundary:</strong> The proposed simulation would use a generic manipulator model and synthetic sensing disturbances, not unreleased NASA geometry, data, or results. <a href="projects/nasa.html">See the NASA case study and affiliation statement</a>. <a href="https://github.com/EngrKailani/engrkailani.github.io/blob/main/docs/independent-space-robotics-study-protocol.md" target="_blank" rel="noopener noreferrer">Read the proposed independent experiment protocol</a>, including comparison baselines, candidate metrics, and release criteria. The protocol is not a completed research result.</div>
   </section>
 
   <section class="research-next" aria-labelledby="research-next-title">
-    <div><p class="research-eyebrow">CONTINUE EXPLORING</p><h2 id="research-next-title">From models to <em>measured evidence.</em></h2><p>The project archive documents my current engineering foundation. I hope to extend this work through doctoral research in space robotics and astronaut-relevant human–robot operations.</p></div>
+    <div><h2 id="research-next-title">From models to <em>measured evidence.</em></h2><p>The project archive documents my current engineering foundation. I hope to extend this work through doctoral research in space robotics and astronaut-relevant human–robot operations.</p></div>
     <a class="research-action research-action--primary" href="projects/index.html">Explore projects <span aria-hidden="true">↗</span></a>
   </section>
 </main>
