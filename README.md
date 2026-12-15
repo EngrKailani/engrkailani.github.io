@@ -159,3 +159,5 @@ Edit `data/featured-projects.json` and run `node scripts/featured-projects.js --
 ## Navigation and photo spaces
 
 The shared five-item navigation (Projects, Research, About, CV & Résumé, Contact) is generated as static HTML by `scripts/portfolio-layout.js`. The CV and résumé remain separate documents linked from one navigation destination. The project archive keeps all 20 entries, with overlapping discipline filters including computer vision and perception. The new About page contains existing personal photographs; additional galleries are empty until configured. To add project photographs or diagrams, follow [the image guide](docs/add-portfolio-images.md). Run `npm run sync:layout` and `npm run check:static` after editing media metadata. No empty gallery is shown on the public site.
+
+Reference imagery is limited to attributed context on the relevant NASA project and research sections. It is not presented as Kailani's own hardware, measurements, or results. See `docs/reference-image-credits.md` for the sources and reuse policies. Original project visuals remain the preferred homepage thumbnails.

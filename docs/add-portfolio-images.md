@@ -33,3 +33,7 @@ The four featured project images are controlled by `data/featured-projects.json`
 Run `npm run sync:layout`, `npm run sync:assets`, and `npm run check:static` from the repository root. Commit the uploaded files, JSON, and regenerated HTML together. If using GitHub's web editor, ask for help regenerating the HTML before merging.
 
 Use personal project photographs, original simulation screenshots, and public plots where available. Do not upload internal NASA CAD, unpublished test data, non-public hardware photos, or restricted documents merely because the website has an image slot. No original NASA evidence is fabricated or inferred by the gallery.
+
+## External reference images
+
+The reference galleries use explicitly attributed source images and are separate from project evidence. Each reference record must provide an approved HTTPS image URL, the source page, credit, rights statement, license or use-policy link, descriptive alt text, and a caption that identifies it as external. The image loader only inserts a successfully loaded remote image. If a source is offline or blocks embedding, the original source link remains available. For an original project photograph, use a local file instead. Do not imply NASA endorsement or participation in a separate project. Maintain the attribution when replacing an externally hosted URL with a reviewed local copy.

@@ -1,0 +1,8 @@
+/* Context imagery remains visually separate from project evidence. */
+.portfolio-gallery--references .portfolio-gallery-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.portfolio-reference .reference-image-link{color:var(--cosmic-accent);text-decoration:underline;text-underline-offset:.18em}
+.portfolio-reference .reference-image-fallback{display:block;padding:14px;text-align:center;background:var(--cosmic-soft);font:600 .9rem/1.5 system-ui,sans-serif}
+.portfolio-reference .reference-credit{display:block;margin-top:8px;font-size:.83rem;line-height:1.6}
+.portfolio-reference .reference-credit a{color:var(--cosmic-accent);text-decoration:underline;text-underline-offset:.18em}
+.portfolio-reference img{object-fit:contain;aspect-ratio:auto;max-height:420px}
+@media print{.portfolio-reference .reference-credit a{color:#111!important}}
