@@ -95,9 +95,34 @@
   {
     "id": "project-nasa",
     "page": "projects/nasa.html",
-    "title": "Project photographs and diagrams",
+    "title": "Reference imagery",
     "level": 2,
-    "items": []
+    "items": [
+      {
+        "src": "https://d2pn8kiwq2w21t.cloudfront.net/images/PIA26162_figC.original.jpg",
+        "source": "https://www.jpl.nasa.gov/images/pia26162-nasas-coldarm-in-thermal-vacuum-testing/",
+        "credit": "Courtesy NASA/JPL-Caltech",
+        "rights": "JPL Image Use Policy",
+        "license": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+        "alt": "NASA JPL COLDArm stowed on a cold plate inside a thermal vacuum chamber",
+        "caption": "COLDArm on a cold plate during thermal-vacuum testing at JPL. External reference, not my internship hardware.",
+        "width": 1000,
+        "height": 750,
+        "reference": true
+      },
+      {
+        "src": "https://d2pn8kiwq2w21t.cloudfront.net/images/PIA26162_figB.original.jpg",
+        "source": "https://www.jpl.nasa.gov/images/pia26162-nasas-coldarm-in-thermal-vacuum-testing/",
+        "credit": "Courtesy NASA/JPL-Caltech",
+        "rights": "JPL Image Use Policy",
+        "license": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+        "alt": "Engineers preparing COLDArm inside a large thermal vacuum chamber",
+        "caption": "JPL engineers preparing COLDArm for testing. External reference, not my internship team or test setup.",
+        "width": 1000,
+        "height": 749,
+        "reference": true
+      }
+    ]
   },
   {
     "id": "project-powershell",
@@ -144,9 +169,34 @@
   {
     "id": "regolith-analysis",
     "page": "research.html",
-    "title": "Supporting images and diagrams",
+    "title": "Reference imagery",
     "level": 4,
-    "items": []
+    "items": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/1/13/Dust_-_Figure_13-1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dust_-_Figure_13-1.jpg",
+        "credit": "NASA, via Wikimedia Commons",
+        "rights": "Public domain (U.S.)",
+        "license": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "alt": "Two scanning electron micrographs of irregular lunar dust agglutinates",
+        "caption": "SEM examples of lunar dust morphology from NASA's published report. External reference, not my analyzed imagery or measurements.",
+        "width": 657,
+        "height": 284,
+        "reference": true
+      },
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Jsc2024e063114_--_Advanced_Modeling_Enhances_Gateway%E2%80%99s_Lunar_Dust_Defense_%28jsc2024e063114_alt%29.jpg/960px-Jsc2024e063114_--_Advanced_Modeling_Enhances_Gateway%E2%80%99s_Lunar_Dust_Defense_%28jsc2024e063114_alt%29.jpg",
+        "source": "https://www.nasa.gov/missions/artemis/advanced-modeling-enhances-gateway-lunar-dust-defense/",
+        "credit": "NASA/Bill Stafford",
+        "rights": "NASA media guidelines; public domain (U.S.)",
+        "license": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "alt": "NASA Johnson researcher Josh Litofsky preparing lunar dust simulant for adhesion testing",
+        "caption": "A separate Gateway lunar-dust adhesion study at Johnson Space Center. External reference, not my experiment.",
+        "width": 960,
+        "height": 768,
+        "reference": true
+      }
+    ]
   },
   {
     "id": "propulsion-testing",
@@ -158,8 +208,41 @@
   {
     "id": "instron-processing",
     "page": "research.html",
-    "title": "Supporting images and diagrams",
+    "title": "Reference imagery",
     "level": 4,
-    "items": []
+    "items": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Universal_testing_machine_%2820364859449%29.jpg/500px-Universal_testing_machine_%2820364859449%29.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Universal_testing_machine_(20364859449).jpg",
+        "credit": "Oregon Department of Transportation",
+        "rights": "CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "alt": "Instron universal testing machine in an Oregon Department of Transportation materials laboratory",
+        "caption": "An Instron 1000HDX universal testing machine, photographed in an ODOT laboratory. External equipment reference, not my test machine. Resized source thumbnail.",
+        "width": 500,
+        "height": 700,
+        "reference": true
+      }
+    ]
+  },
+  {
+    "id": "future-robotics-context",
+    "page": "research.html",
+    "title": "Related space robotics research",
+    "level": 3,
+    "items": [
+      {
+        "src": "https://images-assets.nasa.gov/image/iss072e593717/iss072e593717~large.jpg?crop=faces%2Cfocalpoint&fit=crop&h=1280&w=1920",
+        "source": "https://www.nasa.gov/image-article/robot-gets-a-grip/",
+        "credit": "NASA/Suni Williams",
+        "rights": "NASA media guidelines",
+        "license": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "alt": "Astrobee experimental blue gripper holding a gold capture cube on the International Space Station",
+        "caption": "Astrobee's experimental grippers holding a capture cube aboard the ISS. External research context for my future interests, not a project I completed.",
+        "width": 1920,
+        "height": 1280,
+        "reference": true
+      }
+    ]
   }
 ]
