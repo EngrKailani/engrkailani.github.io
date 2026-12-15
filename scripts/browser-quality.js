@@ -18,6 +18,9 @@ const cases=[
   {path:'/',width:320},
   {path:'/research.html',width:1440,screenshot:true},
   {path:'/research.html',width:320},
+  {path:'/about.html',width:1440,images:true},
+  {path:'/about.html',width:390,images:true},
+  {path:'/about.html',width:320,theme:'dark',images:true},
   {path:'/academic-cv.html',width:1440},
   {path:'/academic-cv.html',width:320},
   {path:'/resume.html',width:1440},
@@ -306,7 +309,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
               button.dataset.galleryFilter,
               Number(button.querySelector('.directory-filter-count')?.textContent)
             ])));
-          if(badges.all!==20 || badges.research!==2 || badges.source!==5)
+          if(badges.all!==20 || badges.research!==2 || badges.source!==5 || badges.perception!==2)
             note(name+': initial discipline counts should cover all 20 indexed entries');
           const archiveMedia=await page.locator('.project-directory-grid img')
             .evaluateAll(imgs=>imgs.map(img=>({
@@ -334,6 +337,9 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             initialJumps['group-software']!==4 ||
             initialJumps['additional-project-briefs']!==4)
             note(name+': in-page section navigation must count all 20 projects');
+          await page.locator('[data-gallery-filter="perception"]').click();
+          if(await page.locator('[data-gallery-category]:visible').count()!==1 || await page.locator('[data-brief-category]:visible').count()!==1)note(name+': perception filter must return HueMotion and regolith analysis');
+          await page.locator('#directory-clear').click();
           const briefs=page.locator('#additional-project-briefs .directory-brief-card');
           if(await briefs.count()!==4)note(name+': expected four CV and résumé project briefs');
           else {
@@ -595,6 +601,12 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
           await page.waitForTimeout(350);
           const broken=await page.locator('img').evaluateAll(imgs=>imgs.filter(x=>x.complete && x.naturalWidth===0).map(x=>x.getAttribute('src')));
           if(broken.length)note(name+': image failed to load: '+broken.slice(0,4).join(', '));
+        }
+        if(await page.locator('.cosmic-desktop-links a').count()!==5 || await page.locator('.cosmic-mobile-links a').count()!==5)note(name+': shared navigation should contain five links');
+        if(test.path==='/about.html'){
+          const photos=page.locator('.portfolio-gallery img');
+          if(await photos.count()<3)note(name+': about page should include original photographs');
+          if(await page.locator('.portfolio-gallery figure a').count()!==await photos.count())note(name+': each photograph should open at full size');
         }
         if(test.path==='/resume.html'){
           const sheet=page.locator('.resume-sheet');

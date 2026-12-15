@@ -6,7 +6,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const slugs=['alu','controls','dmx','fingerprint','hall','huemotion','iverify','leg',
   'motor','nasa','powershell','prodriver','thermal','ur3e','vhdl','vna'];
-const pages=['index.html','404.html','research.html','academic-cv.html','resume.html',
+const pages=['index.html','404.html','research.html','about.html','academic-cv.html','resume.html',
   'workbench.html','robotics-experiment.html','projects/index.html',...slugs.map(name=>'projects/'+name+'.html')];
 const domain='https://kailanialarcon.com';
 const violations=[];
@@ -154,6 +154,10 @@ for(const file of pages){
   }
 }
 const home=read('index.html'),research=read('research.html'),archive=read('projects/index.html');
+check(require('./portfolio-layout.js').syncLayout('--check'),'Shared navigation and media galleries must match their source data');
+check(read('about.html').includes('id="media-about-photos"')&&home.includes('href="about.html"'),'About: personal story and existing photographs must remain accessible');
+check(read('resume.html').includes('href="academic-cv.html"')&&read('academic-cv.html').includes('href="resume.html"'),'Documents: academic CV and résumé must link to each other');
+check(archive.includes('data-gallery-filter="perception"')&&archive.includes('software source perception" href="huemotion.html"')&&archive.includes('measurement software perception" data-brief-keywords="python fiji'),'Archive: computer vision filter should include HueMotion and regolith work');
 check(research.includes('data-print-page hidden') &&
   research.includes('src="print-document.js?v='+printJsVersion+'"') &&
   research.includes('research-jumps'),
@@ -235,9 +239,9 @@ check(!read('cosmic-theme.css').includes('.work-card .project-meta::before'),
   'Theme: decorative project rank numbering should not return');
 
 const homeEvidenceLinks=[...home.matchAll(/<span class="evidence-links">([\s\S]*?)<\/span><\/li>/g)];
-check(homeEvidenceLinks.length===6 &&
+check(homeEvidenceLinks.length===3 &&
   homeEvidenceLinks.every(m=>(m[1].match(/<a href="/g)||[]).length>=2),
-  'Home: research themes and technical skill groups should link to representative evidence');
+  'Home: research themes should link to representative evidence; technical skills belong in the résumé');
 const researchDirectionProof=[...research.matchAll(/<p class="research-theme-evidence">([\s\S]*?)<\/p>/g)];
 check(researchDirectionProof.length===3 &&
   researchDirectionProof.every(m=>m[1].includes('Related engineering background')&&m[1].includes('<a href="')),
@@ -530,7 +534,7 @@ check(read('cosmic-theme.css').includes('.cosmic-home .work-media-note'),
 for(const [slug,category] of [
   ['leg','robotics research'],['thermal','measurement'],['prodriver','software'],
   ['huemotion','software'],['dmx','software']
-]) check(archive.includes('data-gallery-category="'+category+' source" href="'+slug+'.html"'),
+]) check([...archive.matchAll(/data-gallery-category="([^"]+)" href="([^"]+)"/g)].some(m=>m[2]===slug+'.html' && [...category.split(' '),'source'].every(tag=>m[1].split(' ').includes(tag))),
   'Archive: missing public code filter category for '+slug);
 check(archive.includes('data-gallery-filter="source"') &&
   home.includes('href="projects/index.html?area=source"'),

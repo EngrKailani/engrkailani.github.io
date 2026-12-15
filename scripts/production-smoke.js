@@ -17,7 +17,7 @@ async function check(){
   assert.equal(fs.readFileSync('CNAME','utf8').trim(),'kailanialarcon.com',
     'Repository CNAME must match canonical hostname');
   const home=await(await retrieve('/')).text();
-  assert(home.includes('id="selected-work"')&&home.includes('Selected engineering projects.'),
+  assert(home.includes('id="selected-work"')&&home.includes('Selected projects'),
     'Published homepage does not contain the expected project showcase');
   const experiment=await(await retrieve('/robotics-experiment.html')).text();
   assert(experiment.includes('id="exp-sensitivity-plot"'),
@@ -40,6 +40,8 @@ async function check(){
     leg.includes('Independent checks against the published equations') &&
     leg.includes('three-link-source-audit.md'),
     'Published Honors case study is missing source-based torque limitations or audit link');
+  const about=await(await retrieve('/about.html')).text();
+  assert(about.includes('id="media-about-photos"'),'Published About page is missing its photograph gallery');
   const research=await(await retrieve('/research.html')).text();
   assert(research.includes('does not include the joint-acceleration term'),
     'Published research page has an outdated full-dynamics description');
