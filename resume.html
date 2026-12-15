@@ -19,6 +19,29 @@
 <link rel="stylesheet" href="professional-home.css?v=221461b06a">
 <link rel="stylesheet" href="cosmic-theme.css?v=5ec1d70a13">
 <link rel="stylesheet" href="pdf-page.css?v=76b4ec4ee0">
+<style>
+.resume-sheet{background:var(--cosmic-soft);border:1px solid var(--cosmic-line);border-radius:18px;padding:clamp(18px,4vw,46px);margin:24px 0;color:var(--cosmic-ink);line-height:1.65;overflow-wrap:anywhere}
+.resume-sheet a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.resume-sheet a:focus-visible,.resume-print:focus-visible,.resume-archive summary:focus-visible{outline:3px solid var(--cosmic-accent);outline-offset:3px}
+.resume-intro{border-bottom:1px solid var(--cosmic-line);padding-bottom:18px}
+.resume-kicker{font-size:.77rem;font-weight:700;letter-spacing:.12em;margin:0 0 .5em;color:var(--cosmic-muted)}
+.resume-intro h2{font:600 clamp(1.9rem,4vw,3rem)/1.15 Georgia,serif;margin:0 0 .35em}
+.resume-intro p{margin:.3em 0}.resume-tagline{font-weight:700}
+.resume-contact{font-size:.95rem}
+.resume-jump{display:flex;flex-wrap:wrap;gap:10px 20px;padding:16px 0;border-bottom:1px solid var(--cosmic-line);font-weight:600;font-size:.92rem}
+.resume-section{padding:22px 0 10px;scroll-margin-top:100px}.resume-section + .resume-section{border-top:1px solid var(--cosmic-line)}
+.resume-section h2{font:600 clamp(1.35rem,2.3vw,1.8rem)/1.3 Georgia,serif;margin:0 0 14px}
+.resume-entry{margin-bottom:20px}.resume-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap}
+.resume-heading h3,.resume-project-grid h3{font-size:1.06rem;line-height:1.4;margin:0}.resume-heading span,.resume-role{font-size:.9rem;color:var(--cosmic-muted);font-weight:600}
+.resume-entry p,.resume-project-grid p{margin:.45em 0}.resume-sheet ul{padding-left:1.3em;margin:.5em 0}.resume-sheet li{margin:.35em 0}
+.resume-boundary{font-size:.88rem;color:var(--cosmic-muted)}
+.resume-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}.resume-project-grid article{border-left:2px solid var(--cosmic-line);padding-left:14px}
+.resume-skills{display:grid;grid-template-columns:minmax(120px,1fr) 3fr;gap:9px 16px;margin:0}.resume-skills dt{font-weight:700}.resume-skills dd{margin:0}
+.resume-print{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--cosmic-line);border-radius:999px;background:var(--cosmic-ink);color:var(--cosmic-bg);font:inherit;font-weight:700;cursor:pointer}.resume-print[hidden]{display:none}
+.resume-archive{margin-top:24px}.resume-archive summary{cursor:pointer;font-weight:700;padding:12px 0}.resume-archive .pdf-actions{margin-bottom:15px}
+@media(max-width:650px){.resume-project-grid,.resume-skills{grid-template-columns:1fr}.resume-skills dd{margin-bottom:8px}.resume-heading{display:block}.resume-heading span{display:block;margin-top:4px}.resume-sheet{padding:18px}.resume-jump{gap:10px 14px}}
+@media print{.cosmic-site-header,.skip-link,.pdf-top,.pdf-summary,.resume-jump,.resume-archive{display:none!important}.pdf-only{width:100%;margin:0}.resume-sheet{background:#fff!important;color:#111!important;border:0;padding:0;margin:0;font-size:10pt;line-height:1.4}.resume-sheet a,.resume-sheet .resume-role,.resume-sheet .resume-heading span,.resume-sheet .resume-kicker,.resume-sheet .resume-boundary{color:#111!important}.resume-section{padding:12px 0 4px}.resume-section h2,.resume-entry h3{break-after:avoid}.resume-entry,.resume-project-grid article{break-inside:avoid}.resume-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body class="cosmic-resume">
 <a class="skip-link" href="#main">Skip to document details</a>
@@ -38,14 +61,65 @@
 <a href="index.html#contact" class="cosmic-nav-contact">Contact</a>
 </div></details></nav></header>
 <main class="pdf-only" id="main">
-<div class="pdf-top"><h1>Résumé</h1><div class="pdf-actions">
-<a href="assets/Kailani_Alarcon_Master_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Résumé PDF in a new tab">Open PDF</a>
-<a href="assets/Kailani_Alarcon_Master_Resume.pdf" download aria-label="Download Résumé PDF">Download PDF</a>
-</div></div>
-<p class="pdf-summary" id="pdf-summary">An overview of my professional engineering experience, applied robotics, instrumentation, modeling, test automation, and selected technical projects. The complete document is available in PDF format.</p>
-<p class="pdf-mobile-note">On a phone or tablet, choose <strong>Open PDF</strong> for the full document or <strong>Download PDF</strong> to save a copy.</p>
-<iframe class="pdf-frame" src="assets/Kailani_Alarcon_Master_Resume.pdf#view=FitH" loading="lazy" title="Kailani P. Alarcon engineering résumé PDF" aria-describedby="pdf-summary"></iframe>
-<p class="pdf-help">If the preview does not appear, use Open PDF or Download PDF above.</p>
+<div class="pdf-top"><h1>Résumé</h1><button class="resume-print" type="button" data-print-page hidden>Print / save as PDF</button></div>
+<p class="pdf-summary" id="pdf-summary">Updated December 2026. Browse my experience, education, technical skills and linked projects below. The web résumé is the current public summary; the previously published PDF remains available separately.</p>
+<section class="resume-sheet" aria-labelledby="resume-name">
+<header class="resume-intro">
+<p class="resume-kicker">ENGINEERING · RESEARCH · ROBOTICS</p>
+<h2 id="resume-name">Kailani P. Alarcon</h2>
+<p class="resume-tagline">Electrical engineering graduate student | Space robotics, controls &amp; computer vision</p>
+<p>University of Nevada, Reno · Former NASA Marshall OSTEM intern</p>
+<p class="resume-contact"><a href="mailto:kailanip.alarcon@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/kailani-alarcon/">LinkedIn</a> · <a href="https://github.com/EngrKailani">GitHub</a> · <a href="https://kailanialarcon.com/">Portfolio</a></p>
+</header>
+<nav class="resume-jump" aria-label="Résumé sections"><a href="#resume-experience">Experience</a><a href="#resume-education">Education</a><a href="#resume-research">Research</a><a href="#resume-projects">Projects</a><a href="#resume-skills">Skills</a><a href="#resume-service">Writing &amp; service</a></nav>
+<section class="resume-section" id="resume-experience"><h2>Engineering experience</h2>
+<article class="resume-entry" id="resume-nasa"><div class="resume-heading"><h3>NASA Marshall Space Flight Center</h3><span>Fall 2026</span></div><p class="resume-role">OSTEM Intern · Huntsville, AL</p>
+<p>Human Factors Engineering &amp; Mechanical Design; test engineering. Public-facing overview of individual contributions, not an official NASA publication.</p>
+<ul>
+<li><strong><a href="projects/nasa.html">High-vacuum robotic manipulator</a>:</strong> Contributed to requirements, mechanical feasibility, actuator and thermal trade analysis, ROS 2/MoveIt 2 simulation, and verification planning for automated lunar-dust mitigation testing.</li>
+<li><strong><a href="research.html#regolith-analysis">Computer vision and particle metrology</a>:</strong> Developed Fiji/ImageJ and Python pipelines for contamination quantification, image registration, multi-exposure fusion, segmentation, particle morphology, spatial sampling and uncertainty analysis.</li>
+<li><strong><a href="research.html#propulsion-testing">Non-nuclear test engineering</a>:</strong> Developed contact and force models, Python/PyQt6 visualization and test tools, CAN motor-control interfaces, SQLite storage, and hardware-free simulation.</li>
+<li><strong><a href="research.html#instron-processing">Instron data processing</a>:</strong> Developed Excel/VBA batch processing, force-displacement analysis, quality checks and statistical reporting; documented measured and model-derived quantities separately.</li>
+</ul><p class="resume-boundary">Internal design values, imagery, source files and experimental findings are omitted from this public summary.</p></article>
+<article class="resume-entry"><div class="resume-heading"><h3>LUX Dynamics</h3><span>Sep 2023 to Aug 2026</span></div><p class="resume-role">Product Development Intern · Reno, NV</p><ul>
+<li>Conducted electrical, thermal and photometric validation for more than 12 LED products.</li>
+<li>Independently developed a team-adopted <a href="projects/thermal.html">Python/Arduino thermal test workflow</a> with eight thermocouple channels, stability checks, visualization and automated reporting.</li>
+<li>Developed an Arduino Mega/DMX512 interface for RGBW lighting quality control; managed four to five concurrent engineering projects.</li>
+</ul></article>
+<article class="resume-entry"><div class="resume-heading"><h3>University of Nevada, Reno</h3><span>Aug 2024 to May 2026</span></div><p class="resume-role">Engineering Peer Tutor</p><p>Supported approximately 12 to 15 students weekly in circuits, signals, controls, embedded C, STM32, MATLAB and Simulink.</p></article>
+</section>
+<section class="resume-section" id="resume-education"><h2>Education</h2>
+<article class="resume-entry"><div class="resume-heading"><h3>M.S. Electrical Engineering, University of Nevada, Reno</h3><span>Fall 2026 to present</span></div><p>Fall 2026: Independent Study in Control Systems, Principles of Computer Operating Systems, Game Theory for Cybersecurity.</p><p>Spring 2027 registered: Digital Control Engineering, Computer Vision, Fundamentals of Deep Learning.</p></article>
+<article class="resume-entry"><div class="resume-heading"><h3>B.S. Electrical Engineering, University of Nevada, Reno</h3><span>Aug 2026</span></div><p>Honors Baccalaureate; Mathematics minor. Robotics, Autonomous/Aerial Vehicles and Embedded Systems emphasis.</p></article>
+</section>
+<section class="resume-section" id="resume-research"><h2>Faculty-mentored research</h2>
+<article class="resume-entry"><div class="resume-heading"><h3><a href="projects/leg.html">Three-link human-leg dynamics</a></h3><span>Jan to May 2025</span></div><p class="resume-role">Honors Signature Experience · Dr. Sesh Commuri</p><p>Developed a MATLAB/Simulink Level-2 S-function for forward kinematics, Jacobian velocity mapping and approximate joint-torque terms. Public source does not establish complete inverse dynamics or physical gait validation.</p></article>
+<article class="resume-entry"><div class="resume-heading"><h3><a href="projects/vna.html">Virtual vector network analyzer for stepped-frequency radar</a></h3><span>Jan to May 2025</span></div><p class="resume-role">Honors Signature Experience · Dr. Jihwan Yoon</p><p>Developed a MATLAB two-port VNA workflow with S-parameter visualization, SOLT calibration methodology and Touchstone exports; original calibrated measurements are not publicly verified.</p></article>
+<p><a href="research.html">Research interests, technical writing and evidence</a></p></section>
+<section class="resume-section" id="resume-projects"><h2>Selected engineering projects</h2>
+<div class="resume-project-grid">
+<article><h3><a href="projects/iverify.html">IVerify</a></h3><p>Senior capstone, 2026. Led architecture, requirements, integration and verification for a four-person noninvasive IV occlusion detection prototype; no clinical validation claimed.</p></article>
+<article><h3><a href="projects/ur3e.html">UR3e manipulator kinematics</a></h3><p>Team project, 2026. DH modeling, MATLAB Jacobians and singularity analysis.</p></article>
+<article><h3><a href="projects/huemotion.html">HueMotion</a></h3><p>2026. Camera-based RGBW lighting gesture control using MediaPipe, gesture stabilization and two-hand recognition.</p></article>
+<article><h3><a href="projects/fingerprint.html">STM32 fingerprint authentication</a></h3><p>2025. UART sensor packet handling, enrollment and identification.</p></article>
+<article><h3><a href="projects/motor.html#arduino-pi-control">DC motor-generator speed control</a></h3><p>2025. Encoder-feedback PI control, PWM and response under changing loads.</p></article>
+<article><h3><a href="projects/alu.html">FPGA digital system design</a></h3><p>2025. Cyclone V, VHDL, four-bit ALU and finite-state logic.</p></article>
+</div><p><a href="projects/index.html">Browse all engineering projects</a></p></section>
+<section class="resume-section" id="resume-skills"><h2>Technical skills</h2>
+<dl class="resume-skills"><dt>Robotics &amp; control</dt><dd>ROS 2, MoveIt 2, MATLAB/Simulink, manipulator kinematics, Jacobians, PI/PID control, motion planning; MuJoCo exposure.</dd><dt>Programming &amp; automation</dt><dd>Python, NumPy, SciPy, Matplotlib, C/C++, PyQt6, SQLite, Excel/VBA, VHDL, Git, Linux.</dd><dt>Vision &amp; analysis</dt><dd>Fiji/ImageJ, registration, exposure fusion, segmentation, particle analysis, uncertainty and statistical testing.</dd><dt>Embedded &amp; systems</dt><dd>STM32, Cyclone V FPGA, Arduino, CAN, UART, SPI, I²C, PWM, Creo, sensors, requirements, FMEA and verification.</dd></dl></section>
+<section class="resume-section" id="resume-service"><h2>Technical writing, honors &amp; service</h2>
+<ul><li><a href="research.html#writing">Technical writing and presentations</a>: two LUX Dynamics industry white papers (2026), IVerify Innovation Day poster (2026), and engineering design poster (2025).</li><li>2026 College of Engineering and Electrical Engineering Outstanding Service Awards; Innovation Day finalist (team); TC Energy Scholarship. 2025 Honors College Global Travel Award; 2022 Presidential Scholarship.</li><li>Teaching Assistant Intern, E-FIT Mentor, Honors College Ambassador; IEEE, SWE and ASME memberships.</li></ul></section>
+</section>
+<details class="resume-archive"><summary>Previous public résumé (PDF)</summary>
+<div class="pdf-actions">
+<a href="assets/Kailani_Alarcon_Master_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open previous résumé PDF in a new tab">Open previous PDF</a>
+<a href="assets/Kailani_Alarcon_Master_Resume.pdf" download aria-label="Download previous résumé PDF">Download previous PDF</a>
+</div>
+<p class="pdf-mobile-note">On a phone or tablet, choose <strong>Open previous PDF</strong> to view the earlier edition or <strong>Download previous PDF</strong> to save a copy.</p>
+<iframe class="pdf-frame" src="assets/Kailani_Alarcon_Master_Resume.pdf#view=FitH" loading="lazy" title="Kailani P. Alarcon previous public résumé PDF" aria-describedby="pdf-summary"></iframe>
+<p class="pdf-help">If the preview does not appear, use the previous PDF links above.</p>
+</details>
 </main>
+<script src="print-document.js?v=e1c3fa873d" defer></script>
 <script src="unified-theme.js?v=83cfaac609" defer></script>
 </body></html>
