@@ -60,27 +60,30 @@
   }
 }
 </script>
+<link rel="stylesheet" href="../portfolio-media.css?v=51ae5ed9cb">
 </head>
 <body class="project-page">
 <a class="skip-link" href="#project-main">Skip to project details</a>
 <header class="cosmic-site-header">
   <nav class="cosmic-site-nav" aria-label="Main navigation">
     <a class="cosmic-site-brand" href="../index.html" aria-label="Kailani Alarcon portfolio home">Kailani Alarcon</a>
-    <div class="cosmic-desktop-links"><a href="../index.html#selected-work">Selected work</a>
-      <a href="../projects/index.html">All projects</a>
+    <div class="cosmic-desktop-links">
+      <a href="../projects/index.html">Projects</a>
       <a href="../research.html">Research</a>
-      <a href="../academic-cv.html">Academic CV</a>
-      <a href="../resume.html">Résumé</a>
-      <a href="../index.html#contact" class="cosmic-nav-contact">Contact</a></div>
+      <a href="../about.html">About</a>
+      <a href="../resume.html">CV &amp; Résumé</a>
+      <a href="../index.html#contact" class="cosmic-nav-contact">Contact</a>
+    </div>
     <button type="button" class="cosmic-theme-switch cosmic-shared-toggle" aria-label="Switch to dark mode" aria-pressed="false">☾ Dark mode</button>
     <details class="cosmic-mobile-menu">
       <summary aria-label="Open site navigation">Menu <span aria-hidden="true">☰</span></summary>
-      <div class="cosmic-mobile-links"><a href="../index.html#selected-work">Selected work</a>
-        <a href="../projects/index.html">All projects</a>
-        <a href="../research.html">Research</a>
-        <a href="../academic-cv.html">Academic CV</a>
-        <a href="../resume.html">Résumé</a>
-        <a href="../index.html#contact" class="cosmic-nav-contact">Contact</a></div>
+      <div class="cosmic-mobile-links">
+      <a href="../projects/index.html">Projects</a>
+      <a href="../research.html">Research</a>
+      <a href="../about.html">About</a>
+      <a href="../resume.html">CV &amp; Résumé</a>
+      <a href="../index.html#contact" class="cosmic-nav-contact">Contact</a>
+    </div>
     </details>
   </nav>
 </header>
@@ -89,12 +92,14 @@
 <header class="detail-heading">
 <p class="eyebrow">2025 · Embedded systems</p><h1>Fingerprint Authentication</h1><p>UART fingerprint enrollment and identification on STM32</p>
 </header>
-<section class="project-evidence-first" aria-labelledby="evidence-summary-title"><p class="project-evidence-first__eyebrow">ENGINEERING EVIDENCE / AT A GLANCE</p><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid"><div class="project-evidence-first__item"><h3>Problem</h3><p>Enroll multiple users and search fingerprints with embedded status feedback.</p></div>
+<section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid"><div class="project-evidence-first__item"><h3>Problem</h3><p>Enroll multiple users and search fingerprints with embedded status feedback.</p></div>
 <div class="project-evidence-first__item"><h3>My contribution</h3><p>Contributed to the team implementation of UART sensor packet handling, template enrollment and identification, serial debugging, and status indication. The available record does not separately assign all individual modules.</p></div>
 <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>STM32F767ZI, embedded C, UART packet framing, optical fingerprint module and GPIO.</p></div>
 <div class="project-evidence-first__item"><h3>Validation method</h3><p>Group demonstration covered enrollment, response handling, template search and status LEDs.</p></div>
 <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Standalone group demonstration of 24 template IDs mapped to four users.</p></div>
 <div class="project-evidence-first__item"><h3>Limitations</h3><p>No independently measured error rates, security assessment or complete preserved test logs.</p></div></div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a></p></section>
+<!-- media:project-fingerprint:start --><!-- media:project-fingerprint:end -->
+
 <nav class="detail-jump" aria-label="Project sections"><span>EXPLORE THIS PROJECT</span><a href="#project-overview">Overview</a><a href="#project-method">Approach</a><a href="#fingerprint-visual-method">Method sketch</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
 <section class="project-overview" id="project-overview" aria-label="Project overview"><span class="detail-tag">PROJECT 04 / 16</span><p class="detail-lead">Our four-person embedded-systems group built a standalone fingerprint identification system around an STM32F767ZI and an optical sensor. Instead of relying on the sensor library, the firmware uses manually constructed UART command packets and response parsing. A guided enrollment process lets users register prints, while green and red LEDs indicate matching results.</p></section>
 <article class="detail-card" aria-label="Fingerprint Authentication engineering detail"><h2 class="project-details-title">Engineering details</h2>
