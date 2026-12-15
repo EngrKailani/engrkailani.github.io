@@ -607,6 +607,19 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
           const photos=page.locator('.portfolio-gallery img');
           if(await photos.count()<3)note(name+': about page should include original photographs');
           if(await page.locator('.portfolio-gallery figure a').count()!==await photos.count())note(name+': each photograph should open at full size');
+          if(test.width===1440&&!test.theme){
+            const first=photos.first();await first.scrollIntoViewIfNeeded();await first.evaluate(img=>img.decode());await first.click();
+            const preview=page.locator('dialog.portfolio-preview');
+            if(!await preview.isVisible())note(name+': image preview did not open');
+            else{
+              await preview.getByRole('button',{name:'Zoom in',exact:true}).click();
+              if(await preview.locator('.portfolio-preview-viewport img').evaluate(img=>img.style.width)!=='150%')note(name+': image zoom did not update');
+              await preview.getByRole('button',{name:'Next',exact:true}).click();
+              if(!(await preview.locator('img').getAttribute('alt')))note(name+': next image missing description');
+              await page.keyboard.press('Escape');
+              if(await preview.isVisible())note(name+': Escape did not close preview');
+            }
+          }
         }
         if(test.path==='/resume.html'){
           const sheet=page.locator('.resume-sheet');

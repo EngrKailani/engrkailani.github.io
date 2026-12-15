@@ -8,8 +8,8 @@
     "height": 760,
     "provenance": "Generic schematic",
     "context": "NASA Marshall · Space robotics",
-    "contribution": "Evaluated requirements, workspace, structural loading and thermal constraints; prepared simulation and control workflows.",
-    "evidence": "Feasibility assessment and verification planning; no vacuum qualification.",
+    "contribution": "Assessed requirements, workspace, loading and thermal constraints; prepared simulation and controls.",
+    "evidence": "Feasibility and verification planning; no vacuum qualification.",
     "action": "Explore case study",
     "spotlight": true
   },
@@ -22,8 +22,8 @@
     "height": 540,
     "provenance": "Illustrative method",
     "context": "NASA Marshall · Computer vision",
-    "contribution": "Built Fiji/ImageJ and Python workflows for image registration, exposure fusion, segmentation and particle metrology.",
-    "evidence": "Image-processing methods documented; original imagery and measurements are not public.",
+    "contribution": "Built Fiji/ImageJ and Python workflows for segmentation, exposure fusion and particle metrology.",
+    "evidence": "Methods documented; original imagery and measurements are not public.",
     "action": "Explore research"
   },
   {
@@ -35,8 +35,8 @@
     "height": 540,
     "provenance": "Generic schematic",
     "context": "NASA Marshall · Test engineering",
-    "contribution": "Developed force models, CAN motor-control software and automated test workflows.",
-    "evidence": "Modeling and test automation contributions; internal results and hardware details are not public.",
+    "contribution": "Developed force models, CAN motor control and automated test workflows.",
+    "evidence": "Internal test results and hardware details are not public.",
     "action": "Explore research"
   },
   {
@@ -48,8 +48,8 @@
     "height": 540,
     "provenance": "Model schematic",
     "context": "UNR · Faculty-mentored Honors research",
-    "contribution": "Independently modeled three-link leg kinematics and approximate dynamics in MATLAB and Simulink.",
-    "evidence": "Public source gives position, Jacobian velocity and partial torque; no full inverse dynamics or measured gait.",
+    "contribution": "Independently modeled three-link kinematics and approximate dynamics in MATLAB.",
+    "evidence": "Partial torque model; no full inverse dynamics or measured gait.",
     "action": "Explore case study"
   }
 ]

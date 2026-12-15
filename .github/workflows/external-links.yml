@@ -22,11 +22,15 @@ jobs:
         run: node --test scripts/external-links.test.js
       - name: Check public external destinations
         run: node scripts/external-links.js --check
+      - name: Review remote reference image availability
+        run: node scripts/check-reference-images.js
       - name: Preserve link report for review
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: external-link-health
-          path: quality-artifacts/external-links.*
+          path: |
+            quality-artifacts/external-links.*
+            quality-artifacts/reference-images.json
           if-no-files-found: warn
           retention-days: 30
