@@ -603,12 +603,24 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
           if(broken.length)note(name+': image failed to load: '+broken.slice(0,4).join(', '));
         }
         if(await page.locator('.cosmic-desktop-links a').count()!==5 || await page.locator('.cosmic-mobile-links a').count()!==5)note(name+': shared navigation should contain five links');
+        if(test.path==='/projects/leg.html'){
+          const demo=page.locator('#leg-interactive-demo');
+          if(!await demo.locator('.portfolio-demo-live').isVisible())note(name+': interactive kinematics model not initialized');
+          else{
+            const before=await demo.locator('polyline').getAttribute('points');
+            await demo.locator('#leg-demo-j1').focus();
+            await page.keyboard.press('ArrowLeft');
+            if(await demo.locator('polyline').getAttribute('points')===before)note(name+': kinematics slider did not change the plotted pose');
+            await demo.getByRole('button',{name:'Reset angles'}).click();
+            if(await demo.locator('#leg-demo-j1').inputValue()!=='35')note(name+': kinematics reset did not restore angles');
+          }
+        }
         if(test.path==='/about.html'){
           const photos=page.locator('.portfolio-gallery img');
           if(await photos.count()<3)note(name+': about page should include original photographs');
           if(await page.locator('.portfolio-gallery figure a').count()!==await photos.count())note(name+': each photograph should open at full size');
           if(test.width===1440&&!test.theme){
-            const first=photos.first();await first.scrollIntoViewIfNeeded();await first.evaluate(img=>img.decode());await first.click();
+            await photos.evaluateAll(imgs=>Promise.all(imgs.map(img=>{img.loading='eager';return img.decode()})));const first=photos.first();await first.scrollIntoViewIfNeeded();await first.click();
             const preview=page.locator('dialog.portfolio-preview');
             if(!await preview.isVisible())note(name+': image preview did not open');
             else{
