@@ -1,0 +1,165 @@
+[
+  {
+    "id": "about-photos",
+    "page": "about.html",
+    "title": "Photographs",
+    "portraits": true,
+    "level": 2,
+    "items": [
+      {
+        "src": "assets/graduation-flowers-home.webp",
+        "alt": "Kailani wearing graduation regalia and holding flowers",
+        "caption": "University graduation",
+        "width": 340,
+        "height": 453
+      },
+      {
+        "src": "assets/engineering-awards-home.webp",
+        "alt": "Kailani holding two certificates on university steps",
+        "caption": "Engineering awards",
+        "width": 320,
+        "height": 400
+      },
+      {
+        "src": "assets/nasa-astronaut-suit-home.webp",
+        "alt": "Kailani standing beside an astronaut suit display",
+        "caption": "At a space exhibit",
+        "width": 300,
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "project-alu",
+    "page": "projects/alu.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-controls",
+    "page": "projects/controls.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-dmx",
+    "page": "projects/dmx.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-fingerprint",
+    "page": "projects/fingerprint.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-hall",
+    "page": "projects/hall.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-huemotion",
+    "page": "projects/huemotion.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-iverify",
+    "page": "projects/iverify.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-leg",
+    "page": "projects/leg.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-motor",
+    "page": "projects/motor.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-nasa",
+    "page": "projects/nasa.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-powershell",
+    "page": "projects/powershell.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-prodriver",
+    "page": "projects/prodriver.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-thermal",
+    "page": "projects/thermal.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-ur3e",
+    "page": "projects/ur3e.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-vhdl",
+    "page": "projects/vhdl.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "project-vna",
+    "page": "projects/vna.html",
+    "title": "Project photographs and diagrams",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "regolith-analysis",
+    "page": "research.html",
+    "title": "Supporting images and diagrams",
+    "level": 4,
+    "items": []
+  },
+  {
+    "id": "propulsion-testing",
+    "page": "research.html",
+    "title": "Supporting images and diagrams",
+    "level": 4,
+    "items": []
+  },
+  {
+    "id": "instron-processing",
+    "page": "research.html",
+    "title": "Supporting images and diagrams",
+    "level": 4,
+    "items": []
+  }
+]
