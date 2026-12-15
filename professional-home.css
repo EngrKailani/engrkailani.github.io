@@ -132,3 +132,39 @@ body.cosmic-home #selected-work .work-card>figure img{display:block;width:100%;h
 :root[data-theme="dark"] body.cosmic-home #selected-work .work-card .work-result{border-top-color:var(--cosmic-line,#79677d)}
 @media(min-width:761px){body.cosmic-home #selected-work .work-card h3{min-height:3.25rem}body.cosmic-home #selected-work .work-card .project-meta{min-height:2rem}}
 @media(max-width:760px){body.cosmic-home #selected-work .work-card>figure{height:clamp(200px,52vw,245px)}body.cosmic-home #selected-work .work-card h3{min-height:0}body.cosmic-home #selected-work .work-card-content{padding:21px}}
+
+
+/* Recent work and inline experience links: shared light/dark palette. */
+.cosmic-home #selected-work .recent-work {
+  margin-top: 30px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--cosmic-line);
+  border-radius: 16px;
+  background: var(--cosmic-soft);
+  color: var(--cosmic-ink);
+}
+.cosmic-home .recent-work header h3 { margin-bottom: 18px; }
+.cosmic-home .recent-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+.cosmic-home .recent-work-grid article {
+  min-width: 0;
+  border-top: 1px solid var(--cosmic-line);
+  padding-top: 14px;
+}
+.cosmic-home .recent-work-grid h4 { margin: 0 0 6px; font-size: 1rem; }
+.cosmic-home .recent-work-grid p { color: var(--cosmic-muted); margin: 0; font-size: .94rem; }
+.cosmic-home #selected-work .recent-work a,
+.cosmic-home #experience .experience-copy a {
+  color: var(--cosmic-accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.cosmic-home #selected-work .recent-work a:hover,
+.cosmic-home #experience .experience-copy a:hover { color: var(--cosmic-accent-hover); }
+.cosmic-home .recent-work-link { display: inline-block; margin-top: 18px; font-weight: 700; font-size: .9rem; }
+@media (max-width: 650px) {
+  .cosmic-home .recent-work-grid { grid-template-columns: 1fr; }
+}

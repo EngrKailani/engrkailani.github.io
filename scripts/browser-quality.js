@@ -596,6 +596,17 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
           const broken=await page.locator('img').evaluateAll(imgs=>imgs.filter(x=>x.complete && x.naturalWidth===0).map(x=>x.getAttribute('src')));
           if(broken.length)note(name+': image failed to load: '+broken.slice(0,4).join(', '));
         }
+        if(test.path==='/resume.html'){
+          const sheet=page.locator('.resume-sheet');
+          if(!await sheet.isVisible())note(name+': web résumé must be readable without opening a PDF');
+          if(!await page.locator('button[data-print-page]').isVisible())note(name+': web résumé print button is not visible');
+          if(await page.locator('.resume-archive').getAttribute('open')!==null)
+            note(name+': previous PDF archive should be collapsed on initial load');
+        }
+        if(test.path==='/'){
+          if(await page.locator('.recent-work-grid article').count()!==2)
+            note(name+': recent NASA work should have two clearly organized project summaries');
+        }
         await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
         const axe=await page.evaluate(async()=>{
           const r=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});

@@ -12,12 +12,12 @@ A public engineering portfolio documenting NASA internship work, faculty-mentore
 | Searchable archive of 16 project case studies plus four additional CV/résumé project briefs | `projects/index.html`, `projects/*.html` |
 | Research focus, documented investigations, industry papers, and proposed studies | `research.html` |
 | Academic CV and downloadable PDF | `academic-cv.html`, `assets/Kailani_Alarcon_CV.pdf` |
-| Current résumé and downloadable PDF | `resume.html`, `assets/Kailani_Alarcon_Master_Resume.pdf` |
+| Current web résumé, print-to-PDF and earlier public PDF | `resume.html`, `assets/Kailani_Alarcon_Master_Resume.pdf` |
 | Optional browser-only interactive models | `workbench.html`, `workbench.js` |
 | Reproducible synthetic sensing and robotics trial experiment | `robotics-experiment.html`, `robotics-experiment-model.js`, `robotics-experiment.js` |
 | Custom not-found page | `404.html` |
 
-Styles are intentionally modular. Unused pre-space-theme navigation selectors were retired from `professional-home.css`; `professional-home.css` provides the homepage foundations; `cosmic-theme.css` supplies the shared space/pink design and accessible mobile navigation; research, workbench, PDF-only document pages, and project case studies load only their currently needed stylesheets. The site is hosted on GitHub Pages from `main`, with `CNAME` configured for `kailanialarcon.com`.
+Styles are intentionally modular. Unused pre-space-theme navigation selectors were retired from `professional-home.css`; `professional-home.css` provides the homepage foundations; `cosmic-theme.css` supplies the shared space/pink design and accessible mobile navigation; research, workbench, the academic CV PDF viewer, the web résumé, and project case studies load only their currently needed stylesheets. The site is hosted on GitHub Pages from `main`, with `CNAME` configured for `kailanialarcon.com`.
 
 Image previews in the 20-entry archive stay lazy-loaded, and the 13 illustrations below the initial robotics group explicitly use low network priority; this reduces competition for critical text and stylesheet requests without changing any scientific figure or evidence label. Lighthouse scores must be verified against a completed lab run, not inferred from image attributes.
 
@@ -47,7 +47,9 @@ Published homepage styles use `professional-home.css` and `cosmic-theme.css`. Th
 
 The nine authored source stylesheets in `build-css.js` still rebuild the legacy `portfolio.css` bundle. The project archive and 16 case studies now load **`portfolio-projects.css`**, built from only five of those sources (`styles.css`, `enhancements.css`, `engineering.css`, `case-studies.css`, and `project-pages.css`) in their original cascade order. The dedicated project bundle excludes bookshelf, ambient, botanical, and homepage UX styles. The unchanged homepage continues to load its smaller standalone stylesheets. Do not remove source files needed to reproduce either bundle. Flagship technical notes retain their page-scoped stylesheet. CSS and JS asset URLs use Git blob SHA cache fingerprints, enforced by CI.
 
-**Performance scope:** The project CSS source shrinks from roughly 127.7 KB to 53.3 KB of uncompressed bytes before transfer compression, a reduction of about 58% for that single stylesheet. These are file sizes, not Lighthouse or real-user speed claims; the full CSS bundle remains in the repository for reproducibility. Browser and Lighthouse audits cover layout, dark-mode readability, and measured performance.\n\n## Two-port RF consistency verification
+**Performance scope:** The project CSS source shrinks from roughly 127.7 KB to 53.3 KB of uncompressed bytes before transfer compression, a reduction of about 58% for that single stylesheet. These are file sizes, not Lighthouse or real-user speed claims; the full CSS bundle remains in the repository for reproducibility. Browser and Lighthouse audits cover layout, dark-mode readability, and measured performance.
+
+## Two-port RF consistency verification
 
 The [VNA case study](projects/vna.html#vna-twoport-diagnostics) now links to **eleven synthetic offline tests** of its separately reconstructed Touchstone analyzer. The added diagnostics compute the maximum eigenvalue of the 2×2 matrix `SᴴS` and the reciprocal difference `|S21 − S12|`. The spectral bound detects coherent two-port gain that independent single-column checks would miss.
 
@@ -73,7 +75,7 @@ Regenerate structured data after editing project titles, summaries or archive li
 
 ## Printing research and case studies
 
-The research page and all sixteen case studies provide a visible **Print / save PDF** control that invokes the browser's print dialog. It is progressively enhanced, so without JavaScript the existing browser Print / Save as PDF command remains available. The button does not generate or replace uploaded résumé/CV files. The site also supports the browser's **Print / Save as PDF** command. The case studies use one small shared print-only `projects/case-print.css` stylesheet loaded after the screen theme. Their print-specific styles remove the site menu and navigation controls, convert the dark theme to a readable white-paper layout, and keep engineering evidence, limitations, source links and NASA affiliation disclaimers. Large technical tables are sized for printable pages. This is a browser feature, not a server-generated publication, and it does not alter the uploaded academic CV or résumé PDFs.
+The résumé, research page and all sixteen case studies provide a visible **Print / save PDF** control that invokes the browser's print dialog. It is progressively enhanced, so without JavaScript the existing browser Print / Save as PDF command remains available. The button does not generate or replace uploaded résumé/CV files. The site also supports the browser's **Print / Save as PDF** command. The case studies use one small shared print-only `projects/case-print.css` stylesheet loaded after the screen theme. Their print-specific styles remove the site menu and navigation controls, convert the dark theme to a readable white-paper layout, and keep engineering evidence, limitations, source links and NASA affiliation disclaimers. Large technical tables are sized for printable pages. This is a browser feature, not a server-generated publication, and it does not alter the uploaded academic CV or résumé PDFs.
 
 The Chromium browser audit checks print styles with saved dark-mode preferences and renders representative NASA, Honors research, and research-page PDFs to catch regressions.
 
@@ -116,7 +118,7 @@ The repository's GitHub Actions workflows test internal links, project-to-projec
 - Lead the Research page with documented engineering experience before proposed doctoral directions. Keep completed evidence, publications, and future study questions distinct.
 - Use the same six evidence-summary facets on all 16 project case studies: Problem, My contribution, Engineering tools, Validation method, Documented result, and Limitations. Use one reading-navigation bar, and make results and evidence limitations visually distinct. On flagship cases, link to inspectable source files or labeled conceptual figures without implying hardware validation.
 - Keep the NASA case study concise and avoid public numerical NASA project specifics.
-- Keep the manually maintained academic CV and résumé PDFs current, review future uploads for NASA project numbers, and ensure the public links point to the existing website filenames.
+- Keep the HTML résumé and manually maintained academic CV current. Review any replacement PDFs and public project descriptions for NASA public-release compliance; retain the earlier public résumé PDF as a clearly labeled archive until a reviewed replacement is available.
 - Never restore retired résumé/CV generators or diagrams containing project-specific NASA figures. The static checker rejects those legacy assets and the previously published PDF binaries.
 - For changes, use a branch, inspect the diff, run checks, merge a pull request, and confirm the GitHub Pages deployment.
 

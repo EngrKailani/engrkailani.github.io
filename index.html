@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://kailanialarcon.com/social/portfolio.png">
   <title>Kailani Alarcon | Space Robotics & Electrical Engineering</title>
   <script>try{const theme=localStorage.getItem('kailani-theme');document.documentElement.dataset.theme=theme==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
-  <link rel="stylesheet" href="professional-home.css?v=221461b06a">
+  <link rel="stylesheet" href="professional-home.css?v=92cc953dbb">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Kailani P. Alarcon","url":"https://kailanialarcon.com/","jobTitle":"Electrical engineering graduate student","alumniOf":{"@type":"CollegeOrUniversity","name":"University of Nevada, Reno"},"knowsAbout":["Space robotics","Robotic manipulation","Control systems","Embedded systems","Experimental validation"],"sameAs":["https://github.com/EngrKailani","https://www.linkedin.com/in/kailani-alarcon/"]}
   </script>
@@ -153,12 +153,23 @@
         </article>
       </div>
 
-      <div class="study-list" aria-label="Additional NASA engineering work">
-        <p class="eyebrow">More from NASA Marshall</p>
-        <p><strong>Non-nuclear test engineering.</strong> <a href="research.html#propulsion-testing">Contact mechanics, force modeling and CAN-controlled test software</a> connect physical modeling with experimental verification.</p>
-        <p><strong>Measurement automation.</strong> <a href="research.html#instron-processing">Instron batch processing and friction analysis</a> connect data cleaning, statistical reporting and engineering handoff.</p>
-        <p><a href="resume.html#resume-experience">See how these projects fit into my engineering experience.</a></p>
-      </div>
+      <section class="recent-work" aria-labelledby="recent-work-title">
+        <header>
+          <p class="eyebrow">More from NASA Marshall</p>
+          <h3 id="recent-work-title">Experimental engineering &amp; test automation</h3>
+        </header>
+        <div class="recent-work-grid">
+          <article>
+            <h4><a href="research.html#propulsion-testing">Contact mechanics &amp; test software</a></h4>
+            <p>Non-nuclear force modeling, CAN motor control and experimental verification.</p>
+          </article>
+          <article>
+            <h4><a href="research.html#instron-processing">Measurement &amp; data automation</a></h4>
+            <p>Instron batch processing, friction analysis, statistical reporting and engineering handoff.</p>
+          </article>
+        </div>
+        <a class="recent-work-link" href="resume.html#resume-experience">See related engineering experience</a>
+      </section>
       <p class="archive-link"><strong>Reproducible robotics example:</strong> <a href="robotics-experiment.html">Run a seeded sensing and kinematics experiment</a> with model source, quantitative plots, and CSV export. This educational demonstration is separate from the original research projects.</p>
       <p class="archive-link">Explore the <a href="projects/index.html">full project archive</a>, browse <a href="projects/index.html?area=source">projects with public code</a>, or <a href="projects/index.html?q=MATLAB">find MATLAB-based work</a>.</p>
     </div>
