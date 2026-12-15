@@ -1,0 +1,32 @@
+.resume-sheet{background:var(--cosmic-soft);border:1px solid var(--cosmic-line);border-radius:18px;padding:clamp(18px,4vw,46px);margin:24px 0;color:var(--cosmic-ink);line-height:1.65;overflow-wrap:anywhere}
+.resume-sheet a{color:var(--cosmic-accent);text-decoration:underline;text-underline-offset:.18em}
+.resume-sheet a:hover{color:var(--cosmic-accent-hover)}
+.resume-sheet a:focus-visible,.resume-print:focus-visible,.resume-archive summary:focus-visible{outline:3px solid var(--cosmic-accent);outline-offset:3px}
+.resume-intro{border-bottom:1px solid var(--cosmic-line);padding-bottom:18px}
+.resume-kicker{font-size:.77rem;font-weight:700;letter-spacing:.12em;margin:0 0 .5em;color:var(--cosmic-muted)}
+.resume-intro h2{font:600 clamp(1.9rem,4vw,3rem)/1.15 Georgia,serif;margin:0 0 .35em}
+.resume-intro p{margin:.3em 0}.resume-tagline{font-weight:700}
+.resume-contact{font-size:.95rem}
+.resume-jump{display:flex;flex-wrap:wrap;gap:10px 20px;padding:16px 0;border-bottom:1px solid var(--cosmic-line);font-weight:600;font-size:.92rem}
+.resume-section{padding:22px 0 10px;scroll-margin-top:100px}.resume-section + .resume-section{border-top:1px solid var(--cosmic-line)}
+.resume-section h2{font:600 clamp(1.35rem,2.3vw,1.8rem)/1.3 Georgia,serif;margin:0 0 14px}
+.resume-entry{margin-bottom:20px}.resume-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap}
+.resume-heading h3,.resume-project-grid h3{font-size:1.06rem;line-height:1.4;margin:0}.resume-heading span,.resume-role{font-size:.9rem;color:var(--cosmic-muted);font-weight:600}
+.resume-entry p,.resume-project-grid p{margin:.45em 0}.resume-sheet ul{padding-left:1.3em;margin:.5em 0}.resume-sheet li{margin:.35em 0}
+.resume-boundary{font-size:.88rem;color:var(--cosmic-muted)}
+.resume-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}.resume-project-grid article{border-left:2px solid var(--cosmic-line);padding-left:14px}
+.resume-skills{display:grid;grid-template-columns:minmax(120px,1fr) 3fr;gap:9px 16px;margin:0}.resume-skills dt{font-weight:700}.resume-skills dd{margin:0}
+.resume-print{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--cosmic-line);border-radius:999px;background:var(--cosmic-ink);color:var(--cosmic-bg);font:inherit;font-weight:700;cursor:pointer}.resume-print[hidden]{display:none}
+.resume-archive{margin-top:24px}.resume-archive summary{cursor:pointer;font-weight:700;padding:12px 0}.resume-archive .pdf-actions{margin-bottom:15px}
+@media(max-width:650px){.resume-project-grid,.resume-skills{grid-template-columns:1fr}.resume-skills dd{margin-bottom:8px}.resume-heading{display:block}.resume-heading span{display:block;margin-top:4px}.resume-sheet{padding:18px}.resume-jump{gap:10px 14px}}
+@media print{.cosmic-site-header,.skip-link,.pdf-top,.pdf-summary,.resume-jump,.resume-archive{display:none!important}.pdf-only{width:100%;margin:0}.resume-sheet{background:#fff!important;color:#111!important;border:0;padding:0;margin:0;font-size:10pt;line-height:1.4}.resume-sheet a,.resume-sheet .resume-role,.resume-sheet .resume-heading span,.resume-sheet .resume-kicker,.resume-sheet .resume-boundary{color:#111!important}.resume-section{padding:12px 0 4px}.resume-section h2,.resume-entry h3{break-after:avoid}.resume-entry,.resume-project-grid article{break-inside:avoid}.resume-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep print output independent of the user's screen theme. */
+@media print {
+  :root { color-scheme: light; }
+  body.cosmic-resume { background: #fff !important; color: #111 !important; }
+  .resume-intro, .resume-section + .resume-section, .resume-project-grid article { border-color: #aaa; }
+  .resume-sheet a { text-decoration: none; }
+  .resume-entry { margin-bottom: 12px; }
+  .resume-section h2 { font-size: 14pt; }
+}
