@@ -209,15 +209,19 @@ check(read('projects/case-print.css').includes('@media print') &&
 check(read('research.css').includes('@media print') &&
   read('research.css').includes('.research-publications li'),
   'Research print layout should preserve documented publications and proposal boundaries');
-check((home.match(/<article class="work-card(?:\s[^"]*)?"/g)||[]).length===6,
-  'Home: six featured projects expected');
-check(home.includes('src="projects/thermal/media/logger-interface-concept.svg"')&&
-  home.includes('<a href="projects/thermal.html">Thermal controller and logger</a>'),
-  'Home: sixth featured project should document thermal test automation');
+check((home.match(/<article class="work-card(?:\s[^"]*)?"/g)||[]).length===4,
+  'Home: four featured projects expected');
+check(home.includes('<a href="projects/thermal.html">Thermal controller and logger</a>') &&
+  home.includes('href="research.html#propulsion-testing"'),
+  'Home: recent test engineering and thermal automation should remain discoverable');
+check(require('./featured-projects.js').syncFeatured('--check'),
+  'Home: generated project cards must match the curated metadata');
+check(!home.includes('class="footer-signoff"')&&!home.includes('class="eyebrow"'),
+  'Home: decorative taglines and duplicate section labels should not return');
 
 const featureCards=[...home.matchAll(/<article class="work-card(?:\s[^"]*)?">([\s\S]*?)<\/article>/g)]
   .map(m=>m[1]);
-check(featureCards.length===6 &&
+check(featureCards.length===4 &&
   featureCards.every(card=>card.includes('<strong>My contribution:</strong>') &&
     card.includes('<strong>Methods and limits:</strong>')),
   'Home: every featured case study needs contribution and evidence-boundary summaries');
@@ -362,8 +366,8 @@ for(const [name,asset] of [
 }
 // Documented work precedes proposed faculty research directions.
 check(research.indexOf('id="investigations"') < research.indexOf('id="directions"') &&
-  research.includes('01 / DOCUMENTED ENGINEERING AND RESEARCH') &&
-  research.includes('02 / PROPOSED RESEARCH DIRECTIONS'),
+  research.includes('Documented research and engineering experience.') &&
+  research.includes('These are future research priorities, not completed studies.'),
   'Research: completed work must be presented before proposed PhD directions');
 const evidenceCases=['nasa','leg','vna','thermal'];
 for(const slug of evidenceCases) {
@@ -516,10 +520,10 @@ for(const file of retiredRuntimeFiles)
   check(!fs.existsSync(path.join(root,file)),
     'Retired interactive asset unexpectedly restored: '+file);
 const homepageMedia=[...home.matchAll(/<figcaption class="work-media-note">([^<]+)<\/figcaption>/g)].map(m=>m[1]);
-check(homepageMedia.length===6 &&
-  homepageMedia.filter(x=>x==='Instrument photo').length===1 &&
+check(homepageMedia.length===4 &&
   homepageMedia.includes('Generic schematic') &&
-  homepageMedia.includes('Synthetic interface'),
+  homepageMedia.includes('Illustrative method') &&
+  homepageMedia.includes('Model schematic'),
   'Home: every selected project needs an accurate visible visual-provenance label');
 check(read('cosmic-theme.css').includes('.cosmic-home .work-media-note'),
   'Theme: visual provenance needs visible, readable label styles');

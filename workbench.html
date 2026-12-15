@@ -51,7 +51,6 @@
   <div class="wb-breadcrumb"><a href="index.html">Portfolio</a><span aria-hidden="true">/</span><span aria-current="page">Engineering Workbench</span></div>
   <section class="wb-intro" aria-labelledby="wb-title">
     <div>
-      <p class="wb-eyebrow">INTERACTIVE ENGINEERING MODELS</p>
       <h1 id="wb-title">Simulate signals, robot poses, and thermal response.</h1>
       <p class="wb-intro-copy">Use four browser-based models to adjust signal triggers, solve a three-link robot pose, mix virtual lighting, and test a thermal response.</p>
       <div class="wb-intro-actions">
@@ -64,7 +63,7 @@
   <div class="wb-disclaimer" role="note"><strong>Demonstration mode.</strong> These instruments run entirely in your browser. Traces, temperatures, arm geometry, and DMX values are educational simulations, not physical measurements, calibrated models, or connected hardware.</div>
 
   <section id="instruments" class="wb-instruments" aria-labelledby="wb-instruments-title">
-    <div class="wb-section-heading"><div><p class="wb-eyebrow">SELECT AN INSTRUMENT</p><h2 id="wb-instruments-title">Choose your experiment.</h2></div><span class="wb-session"><span class="wb-session-light"></span> Browser-only interactive demos</span></div>
+    <div class="wb-section-heading"><div><h2 id="wb-instruments-title">Choose your experiment.</h2></div><span class="wb-session"><span class="wb-session-light"></span> Browser-only interactive demos</span></div>
     <div class="wb-tabs" role="tablist" aria-label="Workbench instruments">
       <button class="wb-tab" id="wb-tab-scope" role="tab" aria-selected="true" aria-controls="wb-panel-scope" tabindex="0" data-instrument="scope"><span class="wb-tab-number">01 / SIGNALS</span><strong>Oscilloscope</strong><span>Triggers &amp; cursors</span></button>
       <button class="wb-tab" id="wb-tab-robot" role="tab" aria-selected="false" aria-controls="wb-panel-robot" tabindex="-1" data-instrument="robot"><span class="wb-tab-number">02 / ROBOTICS</span><strong>Robot arm</strong><span>Forward &amp; inverse kinematics</span></button>
@@ -73,7 +72,7 @@
     </div>
 
     <section id="wb-panel-scope" class="wb-panel" role="tabpanel" aria-labelledby="wb-tab-scope">
-      <div class="wb-panel-heading"><div><p class="wb-eyebrow">MODULE 01 / INSTRUMENTATION</p><h3>Virtual oscilloscope</h3><p>Set time and voltage divisions independently, align a simulated trigger crossing, and compare two waveform cursors.</p></div><span class="wb-mode-label">SYNTHETIC SIGNAL</span></div>
+      <div class="wb-panel-heading"><div><h3>Virtual oscilloscope</h3><p>Set time and voltage divisions independently, align a simulated trigger crossing, and compare two waveform cursors.</p></div><span class="wb-mode-label">SYNTHETIC SIGNAL</span></div>
       <div class="wb-instrument-grid">
         <div class="wb-display-column">
           <div class="wb-instrument-screen">
@@ -123,7 +122,7 @@
     </section>
 
     <section id="wb-panel-robot" class="wb-panel" role="tabpanel" aria-labelledby="wb-tab-robot" hidden>
-      <div class="wb-panel-heading"><div><p class="wb-eyebrow">MODULE 02 / ROBOTICS</p><h3>Three-link kinematics</h3><p>Move the joints, or set a tool target to solve planar inverse kinematics with explicit joint limits and elbow-branch choices.</p></div><span class="wb-mode-label">PLANAR MODEL / NOT TO SCALE</span></div>
+      <div class="wb-panel-heading"><div><h3>Three-link kinematics</h3><p>Move the joints, or set a tool target to solve planar inverse kinematics with explicit joint limits and elbow-branch choices.</p></div><span class="wb-mode-label">PLANAR MODEL / NOT TO SCALE</span></div>
       <div class="wb-instrument-grid">
         <div class="wb-display-column">
           <div class="wb-instrument-screen">
@@ -165,7 +164,7 @@
     </section>
 
     <section id="wb-panel-lights" class="wb-panel" role="tabpanel" aria-labelledby="wb-tab-lights" hidden>
-      <div class="wb-panel-heading"><div><p class="wb-eyebrow">MODULE 03 / EMBEDDED CONTROL</p><h3>Virtual DMX lighting studio</h3><p>Mix RGB values, adjust brightness, and test presets across four virtual fixtures.</p></div><span class="wb-mode-label">VIRTUAL FIXTURES / NO DMX OUTPUT</span></div>
+      <div class="wb-panel-heading"><div><h3>Virtual DMX lighting studio</h3><p>Mix RGB values, adjust brightness, and test presets across four virtual fixtures.</p></div><span class="wb-mode-label">VIRTUAL FIXTURES / NO DMX OUTPUT</span></div>
       <div class="wb-instrument-grid">
         <div class="wb-display-column">
           <div class="wb-light-stage" role="img" aria-label="Four virtual LED light fixtures showing the selected lighting color">
@@ -196,7 +195,7 @@
     </section>
 
     <section id="wb-panel-thermal" class="wb-panel" role="tabpanel" aria-labelledby="wb-tab-thermal" hidden>
-      <div class="wb-panel-heading"><div><p class="wb-eyebrow">MODULE 04 / TEST AUTOMATION</p><h3>Thermal response explorer</h3><p>Change simulated heater power and airflow to see four thermocouple traces over a 120-minute run.</p></div><span class="wb-mode-label">GENERATED DATA / NOT BENCH TESTS</span></div>
+      <div class="wb-panel-heading"><div><h3>Thermal response explorer</h3><p>Change simulated heater power and airflow to see four thermocouple traces over a 120-minute run.</p></div><span class="wb-mode-label">GENERATED DATA / NOT BENCH TESTS</span></div>
       <div class="wb-instrument-grid">
         <div class="wb-display-column">
           <div class="wb-instrument-screen">
@@ -222,7 +221,7 @@
       <div class="wb-project-link">Related work <a href="projects/thermal.html">Thermal Controller &amp; Logger <span aria-hidden="true">↗</span></a></div>
     </section>
   </section>
-  <section class="wb-method" aria-labelledby="wb-method-title"><div><p class="wb-eyebrow">DESIGN PHILOSOPHY</p><h2 id="wb-method-title">Experiment first. <em>Evidence always.</em></h2></div><p>The workbench is a hands-on introduction to signals, kinematics, lighting, and thermal dynamics. For project context, engineering methods, and evidence limitations, visit the linked case studies. Each demo runs locally in the browser without collecting sensor data or contacting hardware.</p></section>
+  <section class="wb-method" aria-labelledby="wb-method-title"><div><h2 id="wb-method-title">Experiment first. <em>Evidence always.</em></h2></div><p>The workbench is a hands-on introduction to signals, kinematics, lighting, and thermal dynamics. For project context, engineering methods, and evidence limitations, visit the linked case studies. Each demo runs locally in the browser without collecting sensor data or contacting hardware.</p></section>
 </main>
 <footer class="wb-footer"><div class="wb-container wb-footer-inner"><a class="wb-brand" href="index.html">kailani<span>.</span></a><p>Interactive engineering workbench · © 2026</p><a href="index.html">Return to portfolio ↑</a></div></footer>
 <script src="unified-theme.js?v=83cfaac609" defer></script>

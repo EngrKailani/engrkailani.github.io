@@ -10,7 +10,7 @@ This document describes repeatable accessibility, mobile, and performance checks
 - Engineering project directory: `/projects/`.
 - Engineering Workbench: `/workbench.html`.
 - Reproducible educational robotics experiment: `/robotics-experiment.html`.
-- All sixteen case studies, the PDF-based CV and résumé viewers, the custom 404 page, and responsive navigation are included in the Chromium/axe test suite.
+- All sixteen case studies, the PDF-based academic CV viewer and printable web résumé, the custom 404 page, and responsive navigation are included in the Chromium/axe test suite.
 
 ## Reconstructed two-port VNA consistency checks
 

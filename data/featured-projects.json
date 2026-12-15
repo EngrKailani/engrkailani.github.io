@@ -1,0 +1,55 @@
+[
+  {
+    "title": "High-vacuum robotic manipulation",
+    "href": "projects/nasa.html",
+    "image": "projects/nasa-figures/robotic-arm-geometry.svg",
+    "alt": "Generic illustration of a robotic arm within a conceptual enclosure, not NASA hardware geometry",
+    "width": 1200,
+    "height": 760,
+    "provenance": "Generic schematic",
+    "context": "NASA Marshall · Space robotics",
+    "contribution": "Evaluated requirements, workspace, structural loading, actuation and thermal constraints; developed preliminary simulation and control tools.",
+    "evidence": "Feasibility assessment and verification planning; no vacuum qualification.",
+    "action": "Explore case study",
+    "spotlight": true
+  },
+  {
+    "title": "Lunar-regolith computer vision",
+    "href": "research.html#regolith-analysis",
+    "image": "projects/directory-thumbnails/regolith-method.svg",
+    "alt": "Conceptual illustration of granular image registration and segmentation; fabricated shapes are not microscopy data",
+    "width": 960,
+    "height": 540,
+    "provenance": "Illustrative method",
+    "context": "NASA Marshall · Computer vision",
+    "contribution": "Developed Fiji/ImageJ and Python workflows for image alignment, exposure fusion, segmentation, particle metrology and uncertainty analysis.",
+    "evidence": "Image-processing methods documented; original imagery and measurements are not public.",
+    "action": "Explore research"
+  },
+  {
+    "title": "Contact mechanics and experimental test software",
+    "href": "research.html#propulsion-testing",
+    "image": "projects/directory-thumbnails/contact-method.svg",
+    "alt": "Generic schematic of force sensing, a specimen and an actuator connected to a computer; not project-specific hardware",
+    "width": 960,
+    "height": 540,
+    "provenance": "Generic schematic",
+    "context": "NASA Marshall · Test engineering",
+    "contribution": "Developed non-nuclear force and friction models, CAN motor-control software, automated test workflows and statistical analysis.",
+    "evidence": "Modeling and test automation contributions; internal results and hardware details are not public.",
+    "action": "Explore research"
+  },
+  {
+    "title": "Three-link leg dynamics and simulation",
+    "href": "projects/leg.html",
+    "image": "projects/directory-thumbnails/leg.svg",
+    "alt": "Schematic illustration of a modeled three-link leg",
+    "width": 960,
+    "height": 540,
+    "provenance": "Model schematic",
+    "context": "UNR · Faculty-mentored Honors research",
+    "contribution": "Independently modeled three-link leg kinematics and approximate dynamics in MATLAB and Simulink.",
+    "evidence": "Public source gives position, Jacobian velocity and partial torque; no full inverse dynamics or measured gait.",
+    "action": "Explore case study"
+  }
+]

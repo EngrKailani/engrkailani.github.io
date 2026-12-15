@@ -168,3 +168,12 @@ body.cosmic-home #selected-work .work-card>figure img{display:block;width:100%;h
 @media (max-width: 650px) {
   .cosmic-home .recent-work-grid { grid-template-columns: 1fr; }
 }
+
+/* Focused homepage: preserve the shared palette and remove redundant visual labels. */
+.cosmic-home .hero h1 { margin-top: 0; }
+.cosmic-home .work-card .project-meta { text-transform: none; letter-spacing: 0; font-size: .84rem; }
+.cosmic-home .recent-work h3 { margin: 0 0 16px; }
+.cosmic-home .recent-work-grid { gap: 14px 24px; }
+.cosmic-home .about-grid .skill-list { margin-top: 0; }
+.cosmic-home .contact-section h2 { margin-top: 0; }
+.cosmic-home .work-card .case-link { text-underline-offset: .18em; }
