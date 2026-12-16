@@ -15,7 +15,7 @@
   },
   {
     "title": "Lunar-regolith computer vision",
-    "href": "research.html#regolith-analysis",
+    "href": "projects/regolith.html",
     "image": "projects/directory-thumbnails/regolith-method.svg",
     "alt": "Conceptual illustration of granular image registration and segmentation; fabricated shapes are not microscopy data",
     "width": 960,
@@ -24,11 +24,11 @@
     "context": "NASA Marshall · Computer vision",
     "contribution": "Built Fiji/ImageJ and Python workflows for segmentation, exposure fusion and particle metrology.",
     "evidence": "Methods documented; original imagery and measurements are not public.",
-    "action": "Explore research"
+    "action": "Explore case study"
   },
   {
     "title": "Contact mechanics and experimental test software",
-    "href": "research.html#propulsion-testing",
+    "href": "projects/contact-mechanics.html",
     "image": "projects/directory-thumbnails/contact-method.svg",
     "alt": "Generic schematic of force sensing, a specimen and an actuator connected to a computer; not project-specific hardware",
     "width": 960,
@@ -37,7 +37,7 @@
     "context": "NASA Marshall · Test engineering",
     "contribution": "Developed force models, CAN motor control and automated test workflows.",
     "evidence": "Internal test results and hardware details are not public.",
-    "action": "Explore research"
+    "action": "Explore case study"
   },
   {
     "title": "Three-link leg dynamics and simulation",

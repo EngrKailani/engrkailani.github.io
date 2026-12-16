@@ -22,7 +22,8 @@ check(slugs.length === 16 && new Set(slugs).size === 16,
 const pages = [
   'index.html', 'research.html', 'about.html', 'academic-cv.html', 'resume.html',
   'workbench.html', 'robotics-experiment.html', 'projects/index.html',
-  ...slugs.map(slug => 'projects/' + slug + '.html')
+  ...slugs.map(slug => 'projects/' + slug + '.html'),
+  ...['regolith','contact-mechanics','instron'].map(slug=>'projects/'+slug+'.html')
 ];
 for (let index = 0; index < slugs.length; index++) {
   const slug = slugs[index];

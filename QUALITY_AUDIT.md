@@ -128,3 +128,7 @@ The static suite checks all public pages for the shared design asset and footer.
 ## December 2026 maintenance review
 
 The PR #48 static suite and visual regression passed; Chromium reported a dark-mode heading contrast issue in the experiment page (three headings). This fix explicitly uses the existing theme-aware experiment ink token rather than inheriting the light heading color. The previous homepage Lighthouse lab results were 99 mobile and 100 desktop performance, and 100 in accessibility, best practices and SEO. These measurements are not a claim that all pages or the live deployment passed. The public smoke check now covers every ordinary HTML route, the shared style version, current recognition text and configured NASA galleries. Empty galleries are intentional until the reviewed image assets are uploaded. The new browser and deployment results must be checked separately.
+
+## Research detail pages and educational models
+
+The three supplemental NASA detail pages use the shared navigation, print controls, metadata, image galleries and screen styles. Static and browser checks now cover the new routes; the browser test changes a slider and verifies its numerical output. The research hero secondary action has an explicit dark-mode foreground/background pair, addressing the contrast failure in PR #49. Results remain pending until CI completes. NASA photo uploads remain absent; no broken media links are introduced.
