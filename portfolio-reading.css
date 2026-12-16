@@ -37,3 +37,12 @@ body.project-page .detail-jump>span:first-child,body.project-page .project-readi
 .portfolio-demo-result{font-variant-numeric:tabular-nums}
 .portfolio-demo-boundary{color:var(--cosmic-muted);font-size:.9rem}
 @media print{.portfolio-preview,.portfolio-demo-controls{display:none!important}.portfolio-demo{break-inside:avoid;background:#fff!important}.portfolio-demo-boundary,.portfolio-demo-result{color:#111!important}}
+
+/* Keep photographs and diagrams color-accurate in both themes. */
+body.cosmic-home #selected-work .work-card>figure,
+:root[data-theme="dark"] body.cosmic-home #selected-work .work-card>figure,
+body.project-page .project-directory-grid .directory-card-visual,
+:root[data-theme="dark"] body.project-page .project-directory-grid .directory-card-visual,
+:root[data-theme="dark"] body.project-page .project-directory-grid .directory-card-visual--paper{background:#f2f2f2}
+.portfolio-gallery img,.portfolio-preview-viewport,.portfolio-demo svg{background:#f2f2f2}
+.portfolio-gallery img,.portfolio-preview-viewport img,.hero-photo img,.work-card img,.directory-card-visual img{filter:none;mix-blend-mode:normal;opacity:1}
