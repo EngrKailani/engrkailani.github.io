@@ -49,7 +49,7 @@
     "provenance": "Model schematic",
     "context": "UNR · Faculty-mentored Honors research",
     "contribution": "Independently modeled three-link kinematics and approximate dynamics in MATLAB.",
-    "evidence": "Position, velocity and partial torque model; no measured gait.",
+    "evidence": "Position, velocity and partial torque model; no full inverse dynamics or measured gait.",
     "action": "Explore case study"
   }
 ]

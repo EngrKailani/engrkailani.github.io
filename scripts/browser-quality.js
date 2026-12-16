@@ -11,6 +11,8 @@ const origin=process.env.SITE_URL || 'http://127.0.0.1:4173';
 const slugs=['nasa','leg','thermal','vna','iverify','ur3e','fingerprint',
   'alu','controls','dmx','hall','huemotion','motor','powershell','prodriver','vhdl'];
 const cases=[
+  {path:'/selected-portfolio.html',width:1440,images:true},
+  {path:'/selected-portfolio.html',width:390,theme:'dark',images:true},
   ...['regolith','contact-mechanics','instron'].flatMap(slug=>[{path:'/projects/'+slug+'.html',width:1440},{path:'/projects/'+slug+'.html',width:390,theme:'dark'}]),
   {path:'/',width:1440,screenshot:true,images:true},
   {path:'/404.html',width:390,screenshot:true},
