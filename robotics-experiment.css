@@ -81,3 +81,7 @@
 .experiment-page .exp-chart-wrap:focus-visible,.experiment-page .exp-table-wrap:focus-visible{outline:3px solid var(--ex-alt);outline-offset:3px}
 .experiment-page .exp-scroll-help{font-size:.9rem;color:var(--ex-muted);margin:12px 0 18px}
 @media (min-width:701px){.experiment-page .exp-scroll-help{display:none}}
+
+/* Use the theme-aware heading color even when the shared homepage heading rules apply. */
+body.cosmic-home.experiment-page .exp-panel h2{color:var(--ex-ink)}
+:root[data-theme="dark"] body.cosmic-home.experiment-page .exp-panel h2{color:var(--ex-ink)}

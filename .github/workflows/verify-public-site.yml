@@ -4,7 +4,12 @@ on:
   push:
     branches: [main]
     paths:
-      - index.html
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - 'projects/**'
+      - 'assets/**'
+      - 'data/**'
       - robotics-experiment.html
       - robotics-experiment.css
       - robotics-experiment.js
