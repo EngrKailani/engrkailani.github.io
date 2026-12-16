@@ -24,4 +24,9 @@ for(const {page,pdf,title} of docs){
   console.log('PASS '+title+' PDF asset: '+bytes.length+' bytes, matching open/download/embed links');
 }
 assert.notEqual(docs[0].pdf,docs[1].pdf,'CV and résumé must not point to the same PDF');
+const concise='assets/Kailani_Alarcon_Public_Resume.pdf';
+const conciseBytes=fs.readFileSync(concise);
+assert(conciseBytes.length>5000&&conciseBytes.subarray(0,5).toString('ascii')==='%PDF-'&&conciseBytes.subarray(-1024).toString('latin1').includes('%%EOF'),'Current one-page résumé PDF is invalid');
+assert(fs.readFileSync('resume.html','utf8').includes('href="'+concise+'" download'),'Current one-page résumé download link missing');
+console.log('PASS current one-page résumé: '+conciseBytes.length+' bytes');
 console.log('PDF link checks passed. This script does not verify PDF content or rendered typography.');

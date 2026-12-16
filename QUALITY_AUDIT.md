@@ -116,3 +116,7 @@ checks do not by themselves prove that the newest revision is live.
 ## Organization and optional media
 
 The static layout checker verifies consistent navigation and exact gallery markup generated from `data/media-slots.json`. Browser tests check the About page at desktop and mobile widths, its image links, and the computer vision filter. Empty slots are source comments, not public placeholder cards. Newly supplied images must be reviewed for accuracy, rights, alt text, and release clearance before adding them to metadata.
+
+The browser suite verifies the About photo preview, zoom, next image, and keyboard dismissal. The scheduled external-link workflow separately records remote reference image HTTP responses and content types. Source URLs remain available if a third party blocks embedded images; this is not a guarantee of third-party availability.
+
+The current one-page résumé PDF was rendered and visually inspected; its exact Git blob was checked against the rendered copy. The new PDF check verifies the header, EOF and download link; original document checks remain intact.

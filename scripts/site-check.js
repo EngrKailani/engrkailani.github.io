@@ -489,7 +489,8 @@ const expectedHomeOrder=['selected-work','research','experience','about','contac
 check(expectedHomeOrder.every((id,i)=>home.indexOf('id="'+id+'"')>=0&&
   (i===0||home.indexOf('id="'+id+'"')>home.indexOf('id="'+expectedHomeOrder[i-1]+'"'))),
   'Home: research, experience and education sections should follow expected order');
-const expectedResearchOrder=['investigations','directions','writing','questions','research-concept'];
+check(read('projects/leg.html').includes('id="leg-interactive-demo"')&&read('leg-interactive-demo.js').includes('model.forward3'),'Leg research: interactive educational model should reuse tested workbench equations');
+const expectedResearchOrder=['investigations','writing','directions','questions','research-concept'];
 check(expectedResearchOrder.every((id,i)=>research.indexOf('id="'+id+'"')>=0&&
   (i===0||research.indexOf('id="'+id+'"')>research.indexOf('id="'+expectedResearchOrder[i-1]+'"'))),
   'Research: evidence and publications should precede future proposals');

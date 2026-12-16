@@ -1,0 +1,101 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 4934 >>
+stream
+0.145 0.129 0.165 rg
+BT /F2 19 Tf 1 0 0 1 195 749 Tm (KAILANI P. ALARCON) Tj ET
+BT /F1 11 Tf 1 0 0 1 132 731 Tm (Electrical engineering graduate student | Robotics, controls and computer vision) Tj ET
+BT /F1 10 Tf 1 0 0 1 144 717 Tm (kailanip.alarcon@gmail.com | kailanialarcon.com | github.com/EngrKailani) Tj ET
+BT /F2 11 Tf 1 0 0 1 44 695 Tm (EDUCATION) Tj ET
+0.42 0.40 0.45 RG 0.45 w 44 691 m 568 691 l S
+BT /F2 11 Tf 1 0 0 1 44 678 Tm (University of Nevada, Reno | M.S. Electrical Engineering) Tj ET
+BT /F1 10 Tf 1 0 0 1 452 678 Tm (Fall 2026 - Present) Tj ET
+BT /F1 11 Tf 1 0 0 1 44 664 Tm (Spring 2027 registered: Digital Control Engineering, Computer Vision, Fundamentals of Deep Learning.) Tj ET
+BT /F2 11 Tf 1 0 0 1 44 648 Tm (University of Nevada, Reno | B.S. Electrical Engineering) Tj ET
+BT /F1 10 Tf 1 0 0 1 452 648 Tm (Aug 2026) Tj ET
+BT /F1 11 Tf 1 0 0 1 44 634 Tm (Honors Baccalaureate; Mathematics minor.) Tj ET
+BT /F2 11 Tf 1 0 0 1 44 606 Tm (ENGINEERING EXPERIENCE) Tj ET
+0.42 0.40 0.45 RG 0.45 w 44 602 m 568 602 l S
+BT /F2 11 Tf 1 0 0 1 44 589 Tm (NASA Marshall Space Flight Center | OSTEM Intern) Tj ET
+BT /F1 10 Tf 1 0 0 1 452 589 Tm (Fall 2026) Tj ET
+0.145 0.129 0.165 rg 44 577 3 3 re f
+BT /F1 11 Tf 1 0 0 1 54 575 Tm (Contributed to high-vacuum manipulator requirements, workspace and actuator trade analysis,) Tj ET
+BT /F1 11 Tf 1 0 0 1 54 561 Tm (ROS 2/MoveIt 2 simulation and verification planning.) Tj ET
+0.145 0.129 0.165 rg 44 547 3 3 re f
+BT /F1 11 Tf 1 0 0 1 54 545 Tm (Developed Fiji/ImageJ and Python workflows for image registration, exposure fusion, segmentation,) Tj ET
+BT /F1 11 Tf 1 0 0 1 54 531 Tm (particle metrology and uncertainty analysis.) Tj ET
+0.145 0.129 0.165 rg 44 517 3 3 re f
+BT /F1 11 Tf 1 0 0 1 54 515 Tm (Developed non-nuclear contact and force models, CAN motor-control interfaces, Python test tools,) Tj ET
+BT /F1 11 Tf 1 0 0 1 54 501 Tm (and Excel/VBA force-displacement data processing.) Tj ET
+BT /F2 11 Tf 1 0 0 1 44 485 Tm (LUX Dynamics | Product Development Intern) Tj ET
+BT /F1 10 Tf 1 0 0 1 452 485 Tm (Sep 2023 - Aug 2026) Tj ET
+0.145 0.129 0.165 rg 44 473 3 3 re f
+BT /F1 11 Tf 1 0 0 1 54 471 Tm (Validated more than 12 LED products through electrical, thermal and photometric testing.) Tj ET
+0.145 0.129 0.165 rg 44 457 3 3 re f
+BT /F1 11 Tf 1 0 0 1 54 455 Tm (Developed a team-adopted Python/Arduino thermal test workflow and DMX512 lighting interface;) Tj ET
+BT /F1 11 Tf 1 0 0 1 54 441 Tm (managed four to five concurrent engineering projects.) Tj ET
+BT /F2 11 Tf 1 0 0 1 44 425 Tm (University of Nevada, Reno | Engineering Peer Tutor) Tj ET
+BT /F1 10 Tf 1 0 0 1 452 425 Tm (Aug 2024 - May 2026) Tj ET
+0.145 0.129 0.165 rg 44 413 3 3 re f
+BT /F1 11 Tf 1 0 0 1 54 411 Tm (Supported approximately 12 to 15 students weekly in circuits, controls, embedded programming,) Tj ET
+BT /F1 11 Tf 1 0 0 1 54 397 Tm (MATLAB and Simulink.) Tj ET
+BT /F2 11 Tf 1 0 0 1 44 369 Tm (SELECTED RESEARCH AND PROJECTS) Tj ET
+0.42 0.40 0.45 RG 0.45 w 44 365 m 568 365 l S
+BT /F2 11 Tf 1 0 0 1 44 352 Tm (Three-Link Human-Leg Dynamics | Honors Research) Tj ET
+BT /F1 10 Tf 1 0 0 1 452 352 Tm (Jan - May 2025) Tj ET
+0.145 0.129 0.165 rg 44 340 3 3 re f
+BT /F1 11 Tf 1 0 0 1 54 338 Tm (Developed MATLAB/Simulink model for forward kinematics, Jacobian velocity mapping and) Tj ET
+BT /F1 11 Tf 1 0 0 1 54 324 Tm (approximate joint torque; no physical gait validation.) Tj ET
+BT /F2 11 Tf 1 0 0 1 44 308 Tm (Virtual Vector Network Analyzer | Honors Research) Tj ET
+BT /F1 10 Tf 1 0 0 1 452 308 Tm (Jan - May 2025) Tj ET
+0.145 0.129 0.165 rg 44 296 3 3 re f
+BT /F1 11 Tf 1 0 0 1 54 294 Tm (Developed MATLAB two-port workflow with S-parameter visualization, SOLT calibration) Tj ET
+BT /F1 11 Tf 1 0 0 1 54 280 Tm (methodology and Touchstone exports.) Tj ET
+BT /F2 11 Tf 1 0 0 1 44 264 Tm (IVerify | Senior Capstone) Tj ET
+BT /F1 10 Tf 1 0 0 1 452 264 Tm (Spring 2026) Tj ET
+0.145 0.129 0.165 rg 44 252 3 3 re f
+BT /F1 11 Tf 1 0 0 1 54 250 Tm (Led requirements, architecture, integration and verification for a noninvasive IV occlusion detection) Tj ET
+BT /F1 11 Tf 1 0 0 1 54 236 Tm (prototype; no clinical validation claimed.) Tj ET
+BT /F2 11 Tf 1 0 0 1 44 208 Tm (TECHNICAL SKILLS) Tj ET
+0.42 0.40 0.45 RG 0.45 w 44 204 m 568 204 l S
+BT /F1 11 Tf 1 0 0 1 44 191 Tm (Python, C/C++, MATLAB, Simulink, ROS 2, MoveIt 2, Fiji/ImageJ, PyQt6, SQLite, Excel/VBA,) Tj ET
+BT /F1 11 Tf 1 0 0 1 44 177 Tm (VHDL, Git, Linux, STM32, Arduino, FPGA, CAN, UART, SPI, I2C, PWM, Creo, kinematics and PI/PID control.) Tj ET
+BT /F2 11 Tf 1 0 0 1 44 149 Tm (HONORS AND TECHNICAL WRITING) Tj ET
+0.42 0.40 0.45 RG 0.45 w 44 145 m 568 145 l S
+BT /F1 11 Tf 1 0 0 1 44 132 Tm (2026 College of Engineering and Electrical Engineering Outstanding Service Awards; Innovation Day) Tj ET
+BT /F1 11 Tf 1 0 0 1 44 118 Tm (team finalist; TC Energy Scholarship. Two LUX Dynamics industry technical white papers \(2026\).) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (Kailani P. Alarcon - Engineering Resume) /Author (Kailani P. Alarcon) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000350 00000 n 
+0000000448 00000 n 
+0000005433 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+5532
+%%EOF

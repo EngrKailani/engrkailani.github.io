@@ -62,6 +62,7 @@
 }
 </script>
 <link rel="stylesheet" href="../portfolio-media.css?v=51ae5ed9cb">
+<link rel="stylesheet" href="../portfolio-reading.css?v=eedfaefc1a">
 </head>
 <body class="project-page">
 <a class="skip-link" href="#project-main">Skip to project details</a>
@@ -99,9 +100,25 @@
 <div class="project-evidence-first__item"><h3>Validation method</h3><p>The public equations can be independently checked with finite-difference Jacobian tests. This newer code check is not an original Honors experiment or hardware validation.</p></div>
 <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>A three-joint S-function returning modeled foot position, velocity and a partial torque expression without acceleration-dependent inertia torque.</p></div>
 <div class="project-evidence-first__item"><h3>Limitations</h3><p>No measured gait, prosthetic prototype or full acceleration-dependent inverse dynamics. The original source is not a packaged, validated Simulink model.</p></div></div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a><a href="https://github.com/EngrKailani/3link-sim" target="_blank" rel="noopener noreferrer" aria-label="View public 3link-sim source code and documentation on GitHub">Public source code ↗</a><a href="https://github.com/EngrKailani/3link-sim/blob/main/MatLabCode" target="_blank" rel="noopener noreferrer">Inspect original MATLAB implementation ↗</a><a href="../robotics-experiment.html" aria-label="Try separate educational three-link sensing and kinematics experiment">Educational robotics experiment ↗</a></p></section>
+<section class="portfolio-demo" id="leg-interactive-demo" aria-labelledby="leg-interactive-title">
+<h2 id="leg-interactive-title">Try three-link kinematics</h2>
+<p>Change the joint angles to see how the endpoint moves. Walking looks rather less mysterious until you introduce a third joint.</p>
+<p class="portfolio-demo-boundary">Educational forward-kinematics model with illustrative link lengths, not the original Honors model, inverse dynamics, or measured gait.</p>
+<div class="portfolio-demo-live" hidden>
+<svg viewBox="0 0 360 360" role="img" aria-label="Three connected planar links moving as joint angles change">
+<path d="M24 180H336 M180 24V336" stroke="currentColor" stroke-opacity=".3" fill="none"/>
+<polyline points="180,180 246,135 296,153 332,150" stroke="#b37a9c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle data-demo-joint="0" cx="180" cy="180" r="7" fill="#9a5e86" stroke="currentColor" stroke-width="1.5"/><circle data-demo-joint="1" cx="180" cy="180" r="7" fill="#9a5e86" stroke="currentColor" stroke-width="1.5"/><circle data-demo-joint="2" cx="180" cy="180" r="7" fill="#9a5e86" stroke="currentColor" stroke-width="1.5"/><circle data-demo-joint="3" cx="180" cy="180" r="5" fill="#9a5e86" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+<div class="portfolio-demo-controls">
+<label for="leg-demo-j1"><span>Joint 1</span><input id="leg-demo-j1" type="range" min="-90" max="90" step="5" value="35"><output for="leg-demo-j1">35°</output></label><label for="leg-demo-j2"><span>Joint 2</span><input id="leg-demo-j2" type="range" min="-90" max="90" step="5" value="-55"><output for="leg-demo-j2">-55°</output></label><label for="leg-demo-j3"><span>Joint 3</span><input id="leg-demo-j3" type="range" min="-90" max="90" step="5" value="25"><output for="leg-demo-j3">25°</output></label>
+<button type="button">Reset angles</button></div><p class="portfolio-demo-result" role="status" aria-live="polite"></p>
+</div>
+<p><a href="../workbench.html#wb-panel-robot">Explore the full kinematics workbench</a> · <a href="../robotics-experiment.html">Run the reproducible sensing experiment</a></p>
+</section>
 <!-- media:project-leg:start --><!-- media:project-leg:end -->
 
-<nav class="detail-jump" aria-label="Project sections"><span>EXPLORE THIS PROJECT</span><a href="#project-overview">Overview</a><a href="#project-method">Approach</a><a href="#leg-model-walkthrough">Model walkthrough</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+<nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#project-method">Approach</a><a href="#leg-interactive-demo">Interactive model</a><a href="#leg-model-walkthrough">Model walkthrough</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
 <section class="project-overview" id="project-overview" aria-label="Project overview"><span class="detail-tag">FACULTY-MENTORED HONORS RESEARCH · UNR</span><p class="detail-lead">The MATLAB/Simulink model links three-joint motion to foot-position and velocity estimates and simplified joint-torque calculations. The source calculates gravity and velocity-dependent torque terms but does not take joint acceleration as an input; this is not complete inverse dynamics or a physical assistive device.</p><p class="project-evidence-first__links"><a href="../research.html#leg-research">See this Honors Signature Experience in my research overview ↗</a></p></section>
 <article class="detail-card" aria-label="3-Link Leg Simulation engineering detail"><h2 class="project-details-title">Engineering details</h2>
 
@@ -159,4 +176,7 @@
 <footer class="footer"><div class="container footer-inner"><span class="footer-logo">kailani<span>.</span></span><p>Engineering work and project evidence · © 2026</p><a href="../index.html">Return home ↑</a></div></footer>
 <script src="../unified-theme.js?v=83cfaac609" defer></script>
 <script src="../print-document.js?v=e1c3fa873d" defer></script>
+<script src="../portfolio-reading.js?v=86d6b13158" defer></script>
+<script src="../workbench-models.js?v=c581e77d18" defer></script>
+<script src="../leg-interactive-demo.js?v=441477a127" defer></script>
 </body></html>

@@ -1,0 +1,39 @@
+/* Quiet reading layout, shared across case studies and research. */
+body.project-page :is(.detail-jump,.project-reading-shortcuts){gap:8px 14px;border-radius:8px;padding:10px 12px;background:var(--cosmic-paper);border:1px solid var(--cosmic-line)}
+body.project-page :is(.detail-jump,.project-reading-shortcuts) a{background:transparent;border:0;border-radius:0;color:var(--cosmic-accent);text-decoration:underline;text-underline-offset:.2em;min-height:36px;padding:5px 3px}
+body.project-page :is(.detail-jump,.project-reading-shortcuts) a:is(:hover,:focus-visible){color:var(--cosmic-accent-hover);background:transparent}
+body.project-page .detail-jump>span:first-child,body.project-page .project-reading-shortcuts__label{display:none}
+.research-detail-links a{color:var(--cosmic-accent);text-decoration:underline;text-underline-offset:.18em}
+@media(min-width:1000px){
+ body.project-page :is(.detail-jump,.project-reading-shortcuts){position:sticky;top:calc(var(--portfolio-header-height,76px) + 8px);z-index:30;box-shadow:0 3px 12px #211a3b12}
+ body.project-page [id^="project-"],body.project-page [id$="-visuals"],body.project-page [id$="-walkthrough"],body.project-page [id$="-method"],body.project-page [id$="-trace"],body.project-page [id$="-caveats"],body.project-page [id$="-analysis"],body.project-page [id$="-contributions"],body.project-page [id$="-interpretation"],body.project-page [id$="-reconstruction"]{scroll-margin-top:calc(var(--portfolio-header-height,76px) + var(--portfolio-reading-height,60px) + 24px)}
+}
+@media(max-width:760px){
+ body.project-page :is(.detail-jump,.project-reading-shortcuts){display:flex;flex-wrap:wrap;gap:4px 14px}
+ body.project-page :is(.detail-jump,.project-reading-shortcuts) a{flex:0 1 auto;min-height:36px}
+}
+.portfolio-gallery figure{border-radius:8px}
+.portfolio-gallery figure>a:has(img){cursor:zoom-in}
+.portfolio-preview{box-sizing:border-box;max-width:min(96vw,1100px);width:100%;max-height:94vh;margin:auto;padding:16px;background:var(--cosmic-paper,#fffbfd);color:var(--cosmic-ink,#2b2340);border:1px solid var(--cosmic-line,#ecdce8);border-radius:12px;overflow:auto}
+.portfolio-preview::backdrop{background:rgba(18,13,27,.82)}
+.portfolio-preview-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.portfolio-preview-toolbar button{font:600 .9rem/1.4 system-ui,sans-serif;padding:8px 12px;border:1px solid var(--cosmic-line);border-radius:6px;background:var(--cosmic-soft);color:var(--cosmic-ink);cursor:pointer;min-height:40px}
+.portfolio-preview-toolbar button:focus-visible,.portfolio-preview a:focus-visible{outline:2px solid var(--cosmic-accent);outline-offset:3px}
+.portfolio-preview-toolbar button:disabled{opacity:.55;cursor:default}
+.portfolio-preview-toolbar .preview-close{margin-left:auto}
+.portfolio-preview-viewport{max-height:60vh;overflow:auto;background:var(--cosmic-soft);border-radius:6px}
+.portfolio-preview-viewport img{display:block;max-width:none;max-height:none;height:auto;margin:0 auto}
+.portfolio-preview-caption{margin:12px 0 4px;font-size:.95rem;line-height:1.6}
+.portfolio-preview-source{color:var(--cosmic-accent);text-decoration:underline;text-underline-offset:.18em}
+.portfolio-demo{margin:28px 0;padding:clamp(16px,3vw,24px);border:1px solid var(--cosmic-line);border-radius:10px;color:var(--cosmic-ink);background:var(--cosmic-paper)}
+.portfolio-demo h2{margin-top:0}
+.portfolio-demo a{color:var(--cosmic-accent);text-decoration:underline;text-underline-offset:.18em}
+.portfolio-demo svg{display:block;width:100%;height:auto;max-width:500px;margin:0 auto;background:var(--cosmic-soft);border-radius:6px}
+.portfolio-demo-controls{max-width:500px;margin:16px auto;display:grid;gap:10px}
+.portfolio-demo-controls label{display:grid;grid-template-columns:70px minmax(0,1fr) 56px;align-items:center;gap:10px}
+.portfolio-demo-controls input{width:100%;accent-color:var(--cosmic-accent)}
+.portfolio-demo-controls output{text-align:right;font-variant-numeric:tabular-nums}
+.portfolio-demo-controls button{justify-self:start;font:600 .9rem system-ui,sans-serif;padding:9px 12px;border:1px solid var(--cosmic-line);border-radius:6px;color:var(--cosmic-ink);background:var(--cosmic-soft);cursor:pointer}
+.portfolio-demo-result{font-variant-numeric:tabular-nums}
+.portfolio-demo-boundary{color:var(--cosmic-muted);font-size:.9rem}
+@media print{.portfolio-preview,.portfolio-demo-controls{display:none!important}.portfolio-demo{break-inside:avoid;background:#fff!important}.portfolio-demo-boundary,.portfolio-demo-result{color:#111!important}}
