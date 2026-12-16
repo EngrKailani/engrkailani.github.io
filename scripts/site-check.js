@@ -109,6 +109,7 @@ check(read('scripts/browser-quality.js').includes("path:'/robotics-experiment.ht
   'Robotics: browser and Lighthouse coverage must be configured');
 
 const sharedCssVersion=assetVersion('cosmic-theme.css');
+const designVersion=assetVersion('site-design.css');
 const sharedThemeJsVersion=assetVersion('unified-theme.js');
 for(const file of pages){
   const full=path.join(root,file);
@@ -116,6 +117,8 @@ for(const file of pages){
   const html=read(file);
   const prefix=file.startsWith('projects/')?'../':'';
   check((html.match(/<h1(?:\s[^>]*)?>/gi)||[]).length===1,file+': expected one h1');
+  check(html.includes('href="'+prefix+'site-design.css?v='+designVersion+'"'),'Shared visual system missing or stale: '+file);
+  check((html.match(/<footer\b[^>]*class="[^"]*site-shared-footer[^"]*"/g)||[]).length===1 && html.includes('aria-label="Footer navigation"'),'Shared footer missing: '+file);
   const pageIds=[...ids(file)];
   const allIds=[...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]);
   check(pageIds.length===allIds.length,file+': duplicate element id');

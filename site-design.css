@@ -1,0 +1,65 @@
+/* Shared visual system, loaded last on every public page.
+   Screen-only to preserve the original document and engineering print layouts. */
+:root{
+ --site-width:1160px;
+ --site-gutter:clamp(16px,3vw,32px);
+ --site-radius:12px;
+ --site-panel-padding:clamp(20px,3vw,32px);
+ --site-title-size:clamp(2rem,4vw,3.3rem);
+ --site-heading-size:clamp(1.45rem,2.6vw,2.05rem);
+ --site-body-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ --site-heading-font:Georgia,"Times New Roman",serif;
+ --site-image-bg:#f3f3f3;
+}
+@media screen{
+ /* Keep the established palette in a single theme source. */
+ body{font-family:var(--site-body-font);background:var(--cosmic-bg);color:var(--cosmic-ink);min-height:100vh}
+ body .cosmic-site-nav{width:min(var(--site-width),calc(100% - 2 * var(--site-gutter)))}
+ body.cosmic-home .container,body.project-page .detail-container,body.research-page .research-container,body.wb-page .wb-container,body.experiment-page .exp-wrap,body.cosmic-resume .pdf-only{width:min(var(--site-width),calc(100% - 2 * var(--site-gutter)));margin-inline:auto}
+ body main{min-width:0}
+ body main :is(h1,h2,h3){font-family:var(--site-heading-font);font-weight:600;letter-spacing:-.025em}
+ body main :is(h2,h3){text-wrap:balance}
+ body main h1{line-height:1.14}
+ body main h2{line-height:1.25}
+ body main :is(p,li){line-height:1.7}
+ /* A common interior-page header treatment, distinct from the homepage hero. */
+ body.project-page .detail-heading,body.research-page:not(.cv-page) .research-hero,body.wb-page .wb-intro,body.experiment-page .exp-intro,body .about-content .site-page-heading,body.cosmic-resume .site-page-heading{
+  background:var(--cosmic-soft);color:var(--cosmic-ink);border:1px solid var(--cosmic-line);border-radius:var(--site-radius);padding:var(--site-panel-padding);box-shadow:none;
+ }
+ :root[data-theme="dark"] body.project-page .detail-heading,:root[data-theme="dark"] body.research-page:not(.cv-page) .research-hero,:root[data-theme="dark"] body.wb-page .wb-intro{background:var(--cosmic-soft);border-color:var(--cosmic-line)}
+ body.project-page .detail-heading::after{display:none}
+ body.project-page .detail-heading h1,body.research-page .research-hero h1,body.wb-page .wb-intro h1,body.experiment-page .exp-intro h1,body .about-content .site-page-heading h1,body.cosmic-resume .pdf-top h1{font-family:var(--site-heading-font);font-size:var(--site-title-size);line-height:1.14;letter-spacing:-.035em;font-weight:600;color:var(--cosmic-ink)}
+ body.project-page .detail-heading>p:last-child,body.research-page .research-deck,body.experiment-page .exp-intro p{color:var(--cosmic-muted)}
+ body .site-page-heading{margin:0 0 24px}
+ body .about-content .site-page-heading h1{margin:0}
+ body.cosmic-resume .site-page-heading .pdf-top{margin-bottom:12px}
+ body.cosmic-resume .site-page-heading .pdf-summary{margin-bottom:0}
+ body.experiment-page .exp-intro{max-width:none}
+ /* Keep section titles consistent without changing dense instrument labels. */
+ body.cosmic-home .section h2,body.research-page .research-section-heading h2,body.project-page .project-details-title,body.project-page .project-evidence-first h2,body.experiment-page .exp-panel h2,body.wb-page #wb-instruments-title,body .about-content>h2{font-size:var(--site-heading-size);font-weight:600}
+ /* Common panel geometry. Technical plots keep their original scale and layout. */
+ body.cosmic-home .work-card,body.project-page .featured-project-card,body.project-page .detail-card,body.project-page .project-evidence-first,body.project-page .project-visual-gallery__figure,body.research-page .research-study,body.research-page .research-theme-card,body.research-page .research-writing-card,body.wb-page .wb-panel,body.experiment-page .exp-panel,body .portfolio-gallery figure,body.cosmic-resume .pdf-frame{border-radius:var(--site-radius);border-color:var(--cosmic-line)}
+ body.project-page .project-evidence-first,body.research-page .research-study,body.research-page .research-theme-card,body.research-page .research-writing-card,body.experiment-page .exp-panel{background:var(--cosmic-paper);color:var(--cosmic-ink)}
+ /* Standard control shape; semantic colors, focus states and disabled states remain. */
+ body :is(.button,.btn,.portfolio-print-button,.resume-print,.pdf-actions a,.exp-button,.directory-copy-link,.directory-clear,.cosmic-theme-switch,.cosmic-mobile-menu summary,.cosmic-nav-contact){border-radius:9px;font-family:var(--site-body-font)}
+ body .cosmic-site-header .cosmic-site-brand{font-family:var(--site-body-font)}
+ body .cosmic-site-header :is(.cosmic-desktop-links a,.cosmic-mobile-links a){font-family:var(--site-body-font)}
+ body :is(a,button,input,summary,select):focus-visible{outline:2px solid var(--cosmic-accent);outline-offset:3px}
+ /* No aesthetic tint on photos or diagrams, regardless of page or theme. */
+ body main img,body .portfolio-preview img{filter:none;mix-blend-mode:normal;opacity:1}
+ body #selected-work .work-card>figure,body .project-directory-grid .directory-card-visual,body .portfolio-gallery img,body .portfolio-preview-viewport{background:var(--site-image-bg)}
+ :root[data-theme="dark"] body.cosmic-home #selected-work .work-card>figure,:root[data-theme="dark"] body.project-page .directory-card-visual,:root[data-theme="dark"] body.project-page .directory-card-visual--paper{background:var(--site-image-bg)}
+ body .directory-card-visual--paper::after,body .selected-project-preview--paper::after{display:none}
+ /* Same footer on every page, including CV and résumé. */
+ body footer.site-shared-footer{background:var(--cosmic-bg);color:var(--cosmic-muted);border-top:1px solid var(--cosmic-line);padding:24px 0;margin-top:40px}
+ body footer.site-shared-footer .site-footer-layout{width:min(var(--site-width),calc(100% - 2 * var(--site-gutter)));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+ body footer.site-shared-footer p{margin:0;font:400 .84rem/1.6 var(--site-body-font);color:var(--cosmic-muted)}
+ body footer.site-shared-footer .site-footer-navigation{display:flex;flex-wrap:wrap;gap:10px 18px}
+ body footer.site-shared-footer a{color:var(--cosmic-accent);font:600 .84rem/1.6 var(--site-body-font);text-decoration:underline;text-underline-offset:3px}
+ body footer.site-shared-footer a:hover{color:var(--cosmic-accent-hover)}
+}
+@media screen and (max-width:540px){
+ body footer.site-shared-footer .site-footer-layout{align-items:flex-start;flex-direction:column}
+ body .site-page-heading{margin-bottom:18px}
+}
+@media print{footer.site-shared-footer{display:none!important}}

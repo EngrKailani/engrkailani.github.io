@@ -169,6 +169,14 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
           const h1=document.querySelectorAll('h1').length;
           return {viewport,full,h1,bodyText:document.body.innerText.length};
         });
+        const design=await page.evaluate(()=>{
+          const root=getComputedStyle(document.documentElement),foot=document.querySelector('footer.site-shared-footer');
+          const links=foot?.querySelectorAll('nav[aria-label="Footer navigation"] a').length||0;
+          const tint=document.querySelector('.directory-card-visual--paper');
+          return {radius:root.getPropertyValue('--site-radius').trim(),links,tint:tint?getComputedStyle(tint,'::after').display:null};
+        });
+        if(design.radius!=='12px'||design.links!==5)note(name+': common visual system or shared footer missing');
+        if(design.tint&&design.tint!=='none')note(name+': directory image tint must stay disabled');
         if(state.full>state.viewport+3)note(name+': horizontal overflow '+state.full+'px / '+state.viewport+'px');
         if(state.h1!==1)note(name+': expected one page-level heading, found '+state.h1);
         if(state.bodyText<150)note(name+': unexpectedly little readable content');
@@ -508,8 +516,8 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
           }
           const sections=await page.locator('main.research-container > section.research-section[id]')
             .evaluateAll(els=>els.map(el=>el.id));
-          if(sections[0]!=='investigations' || sections[1]!=='directions')
-            note(name+': documented research should precede proposed directions');
+          if(sections[0]!=='investigations' || sections[1]!=='writing' || sections[2]!=='directions')
+            note(name+': completed work and publications should precede proposed directions');
           if(!await page.locator('#investigations .research-study').count())
             note(name+': documented research card grid is missing');
           if(test.theme==='dark' && test.width===390)
