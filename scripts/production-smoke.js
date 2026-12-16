@@ -51,7 +51,7 @@ async function check(){
   const model=await(await retrieve('/robotics-experiment-model.js')).text();
   assert(model.includes('runTrials')&&model.includes('runSensitivity'),
     'Published robotics experiment model is stale');
-  for(const path of ['/assets/Kailani_Alarcon_CV.pdf','/assets/Kailani_Alarcon_Master_Resume.pdf']){
+  for(const path of ['/assets/Kailani_Alarcon_CV.pdf','/assets/Kailani_Alarcon_Master_Resume.pdf','/assets/Kailani_Alarcon_Public_Resume.pdf']){
     const response=await retrieve(path);
     const bytes=new Uint8Array(await response.arrayBuffer());
     assert(bytes.length>3000&&String.fromCharCode(...bytes.slice(0,5))==='%PDF-',
