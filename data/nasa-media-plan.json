@@ -1,0 +1,92 @@
+[
+  {
+    "slot": "hero",
+    "src": "assets/nasa-2026/human-landing-system.webp",
+    "width": 1047,
+    "height": 1280,
+    "alt": "Kailani standing in front of the Human Landing System Program emblem",
+    "caption": "At the Human Landing System display, Fall 2026",
+    "sha256": "51f306af358f1d9da5d72fa507c0d04ca3f0592941b068d76333421654afa513"
+  },
+  {
+    "slot": "about-photos",
+    "src": "assets/nasa-2026/marshall-spider-man.webp",
+    "width": 1280,
+    "height": 960,
+    "alt": "Kailani wearing a Spider-Man shirt and pointing to a Marshall Space Flight Center sign",
+    "caption": "Space and Spider-Man, two rather persistent interests.",
+    "sha256": "ee3e42b06cd23e31c61bccd5fa2e9ba6bf453ae6c430a0d31383109ab435f340"
+  },
+  {
+    "slot": "about-photos",
+    "src": "assets/nasa-2026/sls-rocket-model.webp",
+    "width": 960,
+    "height": 1280,
+    "alt": "Kailani beside a Space Launch System rocket model",
+    "caption": "Space Launch System model",
+    "sha256": "98e1a3df034f2d180f61ed4950730489cc0a8bbb9c67341362b37fc30362cdc8"
+  },
+  {
+    "slot": "about-photos",
+    "src": "assets/nasa-2026/rocket-engine-display.webp",
+    "width": 960,
+    "height": 1280,
+    "alt": "Kailani beside an outdoor rocket engine display",
+    "caption": "A rocket engine display",
+    "sha256": "49f1628e413174458f68aa9d8fc3d4ed144782880110da9623857fdd5382c604"
+  },
+  {
+    "slot": "nasa-internship-photos",
+    "src": "assets/nasa-2026/marshall-backdrop.webp",
+    "width": 1280,
+    "height": 959,
+    "alt": "Kailani standing in front of a Marshall Space Flight Center display",
+    "caption": "Marshall Space Flight Center, Fall 2026",
+    "sha256": "3cf20651e3a02a59538f1833222812195ac5bd32b3520e078d48fb811286dff1"
+  },
+  {
+    "slot": "nasa-internship-photos",
+    "src": "assets/nasa-2026/nasa-sign.webp",
+    "width": 1280,
+    "height": 960,
+    "alt": "Kailani beside large red NASA lettering",
+    "caption": "NASA internship memories",
+    "sha256": "39e81fac2460cc9e948744782b3f861cc6c9e73398250a7b7d01502277a8b5c7"
+  },
+  {
+    "slot": "nasa-internship-photos",
+    "src": "assets/nasa-2026/rocket-garden.webp",
+    "width": 960,
+    "height": 1280,
+    "alt": "Kailani standing among historic rocket displays",
+    "caption": "Historic rocket displays",
+    "sha256": "dc18057107f0ef1745de580eae585fd8c93ac48a910e5aa5a3cd75bc356486eb"
+  },
+  {
+    "slot": "nasa-presentation",
+    "src": "assets/nasa-2026/personal-story-presentation.webp",
+    "width": 1280,
+    "height": 960,
+    "alt": "Kailani beside slides showing her personal story and engineering awards",
+    "caption": "NASA OSTEM personal story presentation",
+    "sha256": "ce849a1ef0d964065966d3ae7f337e7d35be35afc9e2372b4a2f19fb3736422e"
+  },
+  {
+    "slot": "nasa-certificates",
+    "src": "assets/nasa-2026/dust-mite-recognition.webp",
+    "width": 1600,
+    "height": 653,
+    "alt": "Certificate of Achievement titled Secret Weapon, presented to Kailani Alarcon for contributions to the Dust MitE PVT Team",
+    "caption": "Dust MitE PVT Team Certificate of Achievement: “Secret Weapon,” Fall 2026. Cropped to omit handwritten signatures.",
+    "sha256": "460cba7d2ad00697106ec94c936051cde157b1b78644c177c44013628faadeee"
+  },
+  {
+    "slot": "nasa-certificates",
+    "src": "assets/nasa-2026/internship-completion.webp",
+    "width": 1600,
+    "height": 1200,
+    "alt": "NASA Marshall Space Flight Center certificate recognizing Kailani Alarcon for successful completion of the Fall 2026 internship",
+    "caption": "NASA Office of STEM Engagement internship completion certificate, Fall 2026",
+    "sha256": "c902d75d54da7bc0ae1aa0c89764d751de36bb377cbd3842a6a662d2cb1073fa"
+  }
+]

@@ -244,5 +244,26 @@
         "reference": true
       }
     ]
+  },
+  {
+    "id": "nasa-internship-photos",
+    "page": "about.html",
+    "title": "Internship photographs",
+    "level": 2,
+    "items": []
+  },
+  {
+    "id": "nasa-certificates",
+    "page": "about.html",
+    "title": "Certificates",
+    "level": 3,
+    "items": []
+  },
+  {
+    "id": "nasa-presentation",
+    "page": "research.html",
+    "title": "Personal story presentation",
+    "level": 3,
+    "items": []
   }
 ]
