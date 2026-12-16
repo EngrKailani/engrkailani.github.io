@@ -318,6 +318,10 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             note(name+': project styles should load the dedicated lean bundle without hiding content');
         }
         if(test.path==='/projects/index.html') {
+          const more=page.locator('#directory-more');
+          if(await more.evaluate(el=>el.open)||await page.locator('.directory-research-path').isVisible())note(name+': secondary browsing controls must start collapsed');
+          if(await page.locator('.detail-heading h1').textContent()!=='Engineering projects')note(name+': archive heading should be compact');
+          await more.locator('summary').click();
           const badges=await page.locator('[data-gallery-filter]').evaluateAll(buttons=>
             Object.fromEntries(buttons.map(button=>[
               button.dataset.galleryFilter,

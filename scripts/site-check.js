@@ -176,7 +176,7 @@ check(archive.includes('href="../portfolio-projects.css?v='+assetVersion(project
 
 const researchStartingPoints=['nasa.html','leg.html','vna.html','ur3e.html'];
 const researchPath=archive.split('<nav class="directory-research-path"')[1]?.split('</nav>')[0]||'';
-check(researchPath.includes('Research-focused starting points') &&
+check(archive.includes('<details class="directory-more" id="directory-more">') && researchPath.includes('Research-focused starting points') &&
   researchStartingPoints.every(p=>researchPath.includes('href="'+p+'"')) &&
   (researchPath.match(/<a href=/g)||[]).length===4,
   'Project archive: a concise four-project research-first reading path must be present');
@@ -443,7 +443,7 @@ check((archive.match(/data-brief-category="[^"]+" data-brief-keywords="[^"]+"/g)
   'Project search: all four briefs need filter metadata and a visible result count');
 check(read('project-directory.js').includes('briefs.forEach(brief=>') &&
   read('project-directory.js').includes('visible+visibleBriefs!==0') &&
-  archive.includes('The archive includes 16 case studies and four'),
+  archive.includes('Search all 20 projects.'),
   'Project search: archive must include shorter CV and résumé briefs, not just full case studies');
 check(archive.includes('id="additional-project-briefs"') &&
   archive.includes('href="instron.html"') &&

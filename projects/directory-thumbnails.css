@@ -251,3 +251,34 @@
   .directory-research-path__links{grid-template-columns:minmax(0,1fr)}
 }
 @media print{.project-page .directory-research-path{display:none!important}}
+
+/* Archive only: let the work, rather than the controls, occupy the first screen. */
+body.project-page.directory-page .project-paper{padding-top:clamp(24px,3vw,38px);background:var(--cosmic-bg)}
+body.project-page.directory-page .project-paper::before{display:none}
+body.project-page.directory-page .directory-breadcrumb{margin:0 0 12px}
+body.project-page.directory-page .detail-heading{max-width:none;margin:0 0 24px;padding:0;background:transparent;border:0;box-shadow:none}
+body.project-page.directory-page .detail-heading h1{font-size:clamp(2rem,3.6vw,2.75rem);line-height:1.15;margin:0 0 8px}
+body.project-page.directory-page .detail-heading>p:last-child{max-width:none;margin:0;color:var(--cosmic-muted);font-size:1rem;line-height:1.6}
+body.project-page.directory-page .directory-toolbar{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0 0 10px;padding:0;border:0;background:transparent;box-shadow:none}
+body.project-page.directory-page .directory-toolbar>label{display:block;width:100%;max-width:none;margin:0;color:var(--cosmic-ink);font-size:.84rem;font-weight:600}
+body.project-page.directory-page .directory-toolbar input{display:block;width:100%;min-height:46px;margin-top:5px;background:var(--cosmic-paper);color:var(--cosmic-ink);border:1px solid var(--cosmic-line);border-radius:9px}
+body.project-page.directory-page .directory-toolbar input::placeholder{color:var(--cosmic-muted);opacity:1}
+body.project-page.directory-page .directory-search-help{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body.project-page.directory-page .directory-filter-set{display:flex;flex-wrap:wrap;gap:2px 6px;margin:0;align-items:center}
+body.project-page.directory-page .directory-filter-set button[data-gallery-filter]{min-height:40px;border:1px solid transparent;border-radius:7px;padding:7px 10px;background:transparent;color:var(--cosmic-muted);font-size:.81rem;box-shadow:none}
+body.project-page.directory-page .directory-filter-set button[data-gallery-filter]:hover{color:var(--cosmic-ink);background:var(--cosmic-soft)}
+body.project-page.directory-page .directory-filter-set button[aria-pressed="true"]{background:var(--cosmic-soft);border-color:var(--cosmic-line);color:var(--cosmic-accent)}
+body.project-page.directory-page .directory-filter-count{display:none}
+body.project-page.directory-page .directory-results-row{margin:0 0 5px;gap:6px 12px}
+body.project-page.directory-page .directory-result-count{font-size:.82rem;color:var(--cosmic-muted)}
+body.project-page.directory-page .directory-copy-link{background:transparent;border:0;border-radius:4px;color:var(--cosmic-accent);text-decoration:underline;text-underline-offset:3px;padding:6px 0;font-weight:600;min-height:40px}
+body.project-page.directory-page .directory-more{margin:0 0 22px;border-bottom:1px solid var(--cosmic-line);padding:0 0 8px}
+body.project-page.directory-page .directory-more summary{display:list-item;width:fit-content;cursor:pointer;min-height:40px;padding:10px 0;color:var(--cosmic-accent);font-size:.84rem;font-weight:600}
+body.project-page.directory-page .directory-research-path{background:transparent;border:0;padding:0;margin:8px 0 12px}
+body.project-page.directory-page .directory-research-path__links{display:flex;flex-wrap:wrap;gap:4px 20px}
+body.project-page.directory-page .directory-research-path__links a,body.project-page.directory-page .directory-jump a{padding:6px 0;border:0;background:transparent;min-height:40px;color:var(--cosmic-accent);text-align:left;text-decoration:underline;text-underline-offset:3px}
+body.project-page.directory-page .directory-jump{padding:0;margin:0 0 8px;border:0;gap:4px 16px}
+body.project-page.directory-page .directory-jump__count{display:none}
+body.project-page.directory-page .directory-demo-links{margin:0 0 8px;font-size:.84rem}
+body.project-page.directory-page .directory-demo-links a{color:var(--cosmic-accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:540px){body.project-page.directory-page .detail-heading{margin-bottom:18px}body.project-page.directory-page .directory-filter-set button[data-gallery-filter]{padding:6px 8px;font-size:.77rem}}
