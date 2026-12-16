@@ -258,3 +258,7 @@ html{scroll-padding-top:98px;scroll-behavior:smooth}
     break-inside:avoid;page-break-inside:avoid;
   }
 }
+
+/* Explicitly preserve readable secondary actions across both themes. */
+body.research-page .research-hero a.research-action:not(.research-action--primary){color:var(--cosmic-ink);background:var(--cosmic-paper);border-color:var(--cosmic-line)}
+:root[data-theme="dark"] body.research-page .research-hero a.research-action:not(.research-action--primary){color:#faeff8!important;background:#33283f;border-color:var(--cosmic-line)}

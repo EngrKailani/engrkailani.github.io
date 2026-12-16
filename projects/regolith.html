@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcfaf8">
+<link rel="canonical" href="https://kailanialarcon.com/projects/regolith.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="NASA Marshall internship contribution: Fiji/ImageJ and Python workflows for dust segmentation, particle metrology and spatial contamination analysis.">
+<meta property="og:type" content="article"><meta property="og:title" content="Lunar-regolith computer vision | Kailani Alarcon">
+<meta property="og:description" content="NASA Marshall internship contribution: Fiji/ImageJ and Python workflows for dust segmentation, particle metrology and spatial contamination analysis."><meta property="og:url" content="https://kailanialarcon.com/projects/regolith.html">
+<title>Lunar-regolith computer vision | Kailani Alarcon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<script>try{const theme=localStorage.getItem('kailani-theme');document.documentElement.dataset.theme=theme==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="../portfolio-projects.css?v=0f6318eba3">
+<link rel="stylesheet" href="../portfolio-upgrade.css?v=7b3390696d">
+<link rel="stylesheet" href="case-study-summary.css?v=19eb3c13ac">
+<link rel="stylesheet" href="evidence-enhancements.css?v=4526e24daf">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="technical-methods.css?v=2f9b0f4edb">
+<link rel="stylesheet" href="../cosmic-theme.css?v=5ec1d70a13">
+<link rel="stylesheet" href="case-print.css?v=ffb5d2ca8f" media="print">
+<script type="application/ld+json" data-portfolio-structured>
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://kailanialarcon.com/projects/regolith.html#webpage",
+  "url": "https://kailanialarcon.com/projects/regolith.html",
+  "name": "Lunar-regolith computer vision | Kailani Alarcon",
+  "description": "NASA Marshall internship contribution: Fiji/ImageJ and Python workflows for dust segmentation, particle metrology and spatial contamination analysis.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Kailani Alarcon engineering portfolio",
+    "url": "https://kailanialarcon.com/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Portfolio",
+        "item": "https://kailanialarcon.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Engineering projects",
+        "item": "https://kailanialarcon.com/projects/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Lunar-regolith computer vision",
+        "item": "https://kailanialarcon.com/projects/regolith.html"
+      }
+    ]
+  }
+}
+</script>
+<link rel="stylesheet" href="../portfolio-media.css?v=51ae5ed9cb">
+<link rel="stylesheet" href="../portfolio-reading.css?v=457c7b345a">
+<link rel="stylesheet" href="../site-design.css?v=9b480a7f06">
+<link rel="stylesheet" href="../portfolio-reference.css?v=d4be36b54f">
+<link rel="stylesheet" href="../research-teaching-demo.css?v=3bacfe8df9">
+</head>
+<body class="project-page">
+<a class="skip-link" href="#project-main">Skip to project details</a>
+<header class="cosmic-site-header">
+  <nav class="cosmic-site-nav" aria-label="Main navigation">
+    <a class="cosmic-site-brand" href="../index.html" aria-label="Kailani Alarcon portfolio home">Kailani Alarcon</a>
+    <div class="cosmic-desktop-links">
+      <a href="../projects/index.html">Projects</a>
+      <a href="../research.html">Research</a>
+      <a href="../about.html">About</a>
+      <a href="../resume.html">CV &amp; Résumé</a>
+      <a href="../index.html#contact" class="cosmic-nav-contact">Contact</a>
+    </div>
+    <button type="button" class="cosmic-theme-switch cosmic-shared-toggle" aria-label="Switch to dark mode" aria-pressed="false">☾ Dark mode</button>
+    <details class="cosmic-mobile-menu">
+      <summary aria-label="Open site navigation">Menu <span aria-hidden="true">☰</span></summary>
+      <div class="cosmic-mobile-links">
+      <a href="../projects/index.html">Projects</a>
+      <a href="../research.html">Research</a>
+      <a href="../about.html">About</a>
+      <a href="../resume.html">CV &amp; Résumé</a>
+      <a href="../index.html#contact" class="cosmic-nav-contact">Contact</a>
+    </div>
+    </details>
+  </nav>
+</header>
+<main class="project-paper" id="project-main" tabindex="-1"><div class="detail-container">
+<nav class="case-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a> / <a href="index.html">All projects</a> / <span aria-current="page">Lunar-regolith computer vision</span></nav>
+<header class="detail-heading"><h1>Lunar-regolith computer vision</h1><p>NASA Marshall internship, Fall 2026. Dust is a remarkably effective way of turning a straightforward image-processing problem into an argument with the lighting.</p></header>
+<nav class="detail-jump" aria-label="On this page"><a href="#contribution">Contribution</a><a href="#methods">Methods</a><a href="#demonstration">Demonstration</a><a href="#limitations">Limitations</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+<section class="project-evidence-first" id="contribution" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid"><div class="project-evidence-first__item"><h3>Problem</h3><p>Quantify deposited dust consistently despite variable illumination and particle morphology.</p></div><div class="project-evidence-first__item"><h3>My contribution</h3><p>Developed microscopy image-processing workflows, including segmentation, particle metrology and spatial contamination analysis.</p></div><div class="project-evidence-first__item"><h3>Engineering tools</h3><p>Fiji/ImageJ, Python, image registration, exposure fusion, thresholding and morphological filtering.</p></div><div class="project-evidence-first__item"><h3>Validation method</h3><p>Quality-control overlays and spatial sampling support review of segmentation and contamination patterns.</p></div><div class="project-evidence-first__item"><h3>Documented result</h3><p>Structured reporting workflows and complementary coverage and optical-darkening measures.</p></div><div class="project-evidence-first__item"><h3>Limitations</h3><p>Original NASA imagery, measurements and quantitative performance comparisons are not public.</p></div></div></section>
+<section class="detail-card" id="methods"><h2>Engineering workflow</h2><p>Quantify surface contamination consistently rather than relying on subjective inspection.</p><p>Developed a repeatable Fiji/ImageJ microscopy analysis pipeline with corrected illumination, threshold segmentation, and morphological filtering. Assessed deposited dust using complementary area-coverage and optical-darkening measures, along with particle-shape descriptors such as Feret diameter, aspect ratio, circularity, and solidity.</p>
+<p><strong>Computer vision development:</strong> Extended the workflow in Python using image registration, multi-exposure fusion, adaptive thresholding and particle-size analysis to improve measurement across varying illumination and particle characteristics.</p>
+<p><strong>Particle metrology:</strong> Worked on automated particulate deposition and microscopy acquisition workflows, alongside particle morphology, spatial sampling, confidence intervals and quality-control overlays.</p>
+<p class="research-result"><strong>Evidence boundary:</strong> Structured reports and quality-control outputs supported comparisons of contamination patterns. Original NASA imagery, measurements, equipment parameters and performance claims are not public.</p><h3>Image preparation</h3><p>Correct uneven illumination; register images and combine exposures. The Fiji/ImageJ workflow was subsequently extended in Python.</p>
+<h3>Segmentation and metrology</h3><p>Threshold and morphologically filter candidate particles. Measure area coverage, optical darkening, Feret diameter, aspect ratio, circularity and solidity.</p>
+<h3>Spatial sampling and reporting</h3><p>Use sectioned sampling, confidence intervals and quality-control overlays to examine deposition patterns. Keep the two contamination measures distinct.</p></section>
+<section class="research-teaching-demo" id="demonstration" data-research-demo="segmentation" aria-labelledby="demo-title"><h2 id="demo-title">Try an illustrative model</h2><p>Adjust a threshold on fabricated grayscale particles and compare the mask to synthetic truth. This illustrates a simple segmentation principle, not my NASA algorithm or measured performance.</p><div data-demo-live hidden><label for="demo-input">Intensity threshold <input id="demo-input" type="range" min="20" max="220" step="5" value="85"><output for="demo-input">85</output></label><p>Left: synthetic grayscale image. Right: binary mask.</p><canvas width="192" height="64" role="img" aria-label="Fabricated grayscale particles and thresholded binary mask"></canvas><p data-demo-summary role="status" aria-live="polite"></p></div><p><a href="../workbench.html">Explore other educational models</a> · <a href="../robotics-experiment.html">Sensing uncertainty experiment</a></p></section>
+<!-- media:regolith-analysis:start -->
+<section class="portfolio-gallery portfolio-gallery--references" aria-labelledby="media-regolith-analysis"><h2 id="media-regolith-analysis">Reference imagery</h2><div class="portfolio-gallery-grid">
+<figure class="portfolio-reference"><a class="reference-image-link" href="https://commons.wikimedia.org/wiki/File:Dust_-_Figure_13-1.jpg" data-reference-src="https://upload.wikimedia.org/wikipedia/commons/1/13/Dust_-_Figure_13-1.jpg" data-reference-alt="Two scanning electron micrographs of irregular lunar dust agglutinates" data-reference-width="657" data-reference-height="284"><span class="reference-image-fallback">View original image</span></a><figcaption>SEM examples of lunar dust morphology from NASA&#39;s published report. External reference, not my analyzed imagery or measurements. <span class="reference-credit">NASA, via Wikimedia Commons · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">Public domain (U.S.)</a> · <a href="https://commons.wikimedia.org/wiki/File:Dust_-_Figure_13-1.jpg">Source</a></span></figcaption></figure>
+<figure class="portfolio-reference"><a class="reference-image-link" href="https://www.nasa.gov/missions/artemis/advanced-modeling-enhances-gateway-lunar-dust-defense/" data-reference-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Jsc2024e063114_--_Advanced_Modeling_Enhances_Gateway%E2%80%99s_Lunar_Dust_Defense_%28jsc2024e063114_alt%29.jpg/960px-Jsc2024e063114_--_Advanced_Modeling_Enhances_Gateway%E2%80%99s_Lunar_Dust_Defense_%28jsc2024e063114_alt%29.jpg" data-reference-alt="NASA Johnson researcher Josh Litofsky preparing lunar dust simulant for adhesion testing" data-reference-width="960" data-reference-height="768"><span class="reference-image-fallback">View original image</span></a><figcaption>A separate Gateway lunar-dust adhesion study at Johnson Space Center. External reference, not my experiment. <span class="reference-credit">NASA/Bill Stafford · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA media guidelines; public domain (U.S.)</a> · <a href="https://www.nasa.gov/missions/artemis/advanced-modeling-enhances-gateway-lunar-dust-defense/">Source</a></span></figcaption></figure>
+</div></section>
+<!-- media:regolith-analysis:end -->
+<section class="detail-card" id="limitations"><h2>Public evidence and next steps</h2><p>Original NASA imagery, test files, equipment parameters, measurements and performance comparisons are not public.</p><p>The interactive example is an independent portfolio illustration. It does not reproduce an internal workflow, verify original results or imply NASA endorsement.</p><p><a href="../research.html#regolith-analysis">Research overview</a> · <a href="../about.html#nasa-recognition">Internship recognition</a></p></section>
+<nav class="detail-footer" aria-label="Project navigation"><a class="case-archive-return" href="index.html">All projects</a> · <a href="../research.html#investigations">Completed research</a></nav></div></main>
+<footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../projects/index.html">Projects</a><a href="../research.html">Research</a><a href="../resume.html">CV &amp; Résumé</a><a href="../workbench.html">Engineering demos</a><a href="#project-main">Back to top</a></nav></div></footer>
+<script src="../unified-theme.js?v=83cfaac609" defer></script><script src="../print-document.js?v=e1c3fa873d" defer></script><script src="../reference-images.js?v=eac13c406c" defer></script><script src="../portfolio-reading.js?v=86d6b13158" defer></script><script src="../research-demo-models.js?v=02c85089af" defer></script><script src="../research-demo-ui.js?v=547b9d7b2f" defer></script></body></html>

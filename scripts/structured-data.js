@@ -8,7 +8,7 @@ const root=path.resolve(__dirname,'..');
 const site='https://kailanialarcon.com';
 const slugs=['alu','controls','dmx','fingerprint','hall','huemotion','iverify','leg',
   'motor','nasa','powershell','prodriver','thermal','ur3e','vhdl','vna'];
-const pages=['research.html','projects/index.html',...slugs.map(slug=>'projects/'+slug+'.html')];
+const pages=['research.html','projects/index.html',...slugs.map(slug=>'projects/'+slug+'.html'),...['regolith','contact-mechanics','instron'].map(slug=>'projects/'+slug+'.html')];
 const marker='data-portfolio-structured';
 function decode(s){
   return String(s).replace(/<[^>]+>/g,'').replace(/&(?:amp|lt|gt|quot|apos|nbsp|ndash|mdash);/g,m=>({

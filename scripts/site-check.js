@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,'..');
 const slugs=['alu','controls','dmx','fingerprint','hall','huemotion','iverify','leg',
   'motor','nasa','powershell','prodriver','thermal','ur3e','vhdl','vna'];
 const pages=['index.html','404.html','research.html','about.html','academic-cv.html','resume.html',
-  'workbench.html','robotics-experiment.html','projects/index.html',...slugs.map(name=>'projects/'+name+'.html')];
+  'workbench.html','robotics-experiment.html','projects/index.html',...slugs.map(name=>'projects/'+name+'.html'),...['regolith','contact-mechanics','instron'].map(name=>'projects/'+name+'.html')];
 const domain='https://kailanialarcon.com';
 const violations=[];
 let assertions=0;
@@ -219,7 +219,7 @@ check(read('research.css').includes('@media print') &&
 check((home.match(/<article class="work-card(?:\s[^"]*)?"/g)||[]).length===4,
   'Home: four featured projects expected');
 check(home.includes('<a href="projects/thermal.html">Thermal controller and logger</a>') &&
-  home.includes('href="research.html#propulsion-testing"'),
+  home.includes('href="projects/contact-mechanics.html"'),
   'Home: recent test engineering and thermal automation should remain discoverable');
 check(require('./featured-projects.js').syncFeatured('--check'),
   'Home: generated project cards must match the curated metadata');
@@ -255,7 +255,7 @@ check(read('cosmic-theme.css').includes('.cosmic-home .evidence-links a') &&
 
 
 for(const link of ['projects/nasa.html','projects/ur3e.html','projects/leg.html',
-  'projects/vna.html','projects/thermal.html','research.html#regolith-analysis'])
+  'projects/vna.html','projects/thermal.html','projects/regolith.html'])
   check(home.includes('href="'+link+'"'),'Home: missing priority project '+link);
 for(const link of ['research.html','academic-cv.html','#selected-work'])
   check(home.includes('href="'+link+'"'),'Home: missing navigation '+link);
@@ -263,7 +263,7 @@ check(!/34 hierarchical requirements|3\.1\s*N[·.]?m|12-document/.test(home+rese
   'Public NASA summaries should not include numeric project findings');
 
 const nasaPublicText=[home,research,archive,read('projects/nasa.html'),
-  read('docs/portfolio-history.md')].join('\n');
+  read('projects/regolith.html'),read('projects/contact-mechanics.html'),read('projects/instron.html'),read('docs/portfolio-history.md')].join('\n');
 const privateNASAQuantities=[
   /\b34\s+(?:hierarchical\s+|system\s+)?requirements\b/i,
   /\b(?:six|6)\s+(?:planned\s+|operational\s+|operating\s+|proposed\s+)?scenarios\b/i,
@@ -446,7 +446,7 @@ check(read('project-directory.js').includes('briefs.forEach(brief=>') &&
   archive.includes('The archive includes 16 case studies and four'),
   'Project search: archive must include shorter CV and résumé briefs, not just full case studies');
 check(archive.includes('id="additional-project-briefs"') &&
-  archive.includes('href="../research.html#instron-processing"') &&
+  archive.includes('href="instron.html"') &&
   archive.includes('href="motor.html#arduino-pi-control"') &&
   home.includes('href="projects/index.html#additional-project-briefs"'),
   'CV/resume: additional briefs need direct links from project archive and homepage');
@@ -596,3 +596,5 @@ check(read('unified-theme.js').includes("themeMeta.content = dark ? '#211a3b' : 
 for(const message of violations)console.error('FAIL '+message);
 console.log((assertions-violations.length)+'/'+assertions+' checks passed');
 if(violations.length)process.exitCode=1;
+
+require('./research-demo-check.js');

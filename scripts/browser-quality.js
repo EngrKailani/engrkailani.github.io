@@ -11,6 +11,7 @@ const origin=process.env.SITE_URL || 'http://127.0.0.1:4173';
 const slugs=['nasa','leg','thermal','vna','iverify','ur3e','fingerprint',
   'alu','controls','dmx','hall','huemotion','motor','powershell','prodriver','vhdl'];
 const cases=[
+  ...['regolith','contact-mechanics','instron'].flatMap(slug=>[{path:'/projects/'+slug+'.html',width:1440},{path:'/projects/'+slug+'.html',width:390,theme:'dark'}]),
   {path:'/',width:1440,screenshot:true,images:true},
   {path:'/404.html',width:390,screenshot:true},
   {path:'/',width:768},
@@ -215,6 +216,11 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             }
           }
         }
+        if(/\/projects\/(regolith|contact-mechanics|instron)\.html$/.test(test.path)){
+          const demo=page.locator('[data-research-demo]');
+          if(!await demo.locator('[data-demo-live]').isVisible())note(name+': educational model not initialized');
+          else{const before=await demo.locator('[data-demo-summary]').textContent();await demo.locator('input').focus();await page.keyboard.press('ArrowRight');if(await demo.locator('[data-demo-summary]').textContent()===before)note(name+': model did not update');}
+        }
         if(test.path==='/robotics-experiment.html'){
           const summary=page.locator('#exp-batch-summary .exp-metric');
           await page.locator('#exp-status').filter({hasText:'Simulation complete'}).waitFor();
@@ -354,8 +360,8 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             const briefUrls=await briefs.locator('a').evaluateAll(links=>
               links.map(link=>link.getAttribute('href')));
             for(const target of [
-              '../research.html#regolith-analysis','../research.html#propulsion-testing',
-              '../research.html#instron-processing','motor.html#arduino-pi-control'
+              'regolith.html','contact-mechanics.html',
+              'instron.html','motor.html#arduino-pi-control'
             ]) if(!briefUrls.includes(target))note(name+': project brief missing destination '+target);
             const gridColumns=await page.locator('#additional-project-briefs .directory-brief-grid')
               .evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);

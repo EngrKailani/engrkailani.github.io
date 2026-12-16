@@ -168,9 +168,9 @@
   },
   {
     "id": "regolith-analysis",
-    "page": "research.html",
+    "page": "projects/regolith.html",
     "title": "Reference imagery",
-    "level": 4,
+    "level": 2,
     "items": [
       {
         "src": "https://upload.wikimedia.org/wikipedia/commons/1/13/Dust_-_Figure_13-1.jpg",
@@ -200,16 +200,16 @@
   },
   {
     "id": "propulsion-testing",
-    "page": "research.html",
+    "page": "projects/contact-mechanics.html",
     "title": "Supporting images and diagrams",
-    "level": 4,
+    "level": 2,
     "items": []
   },
   {
     "id": "instron-processing",
-    "page": "research.html",
+    "page": "projects/instron.html",
     "title": "Reference imagery",
-    "level": 4,
+    "level": 2,
     "items": [
       {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Universal_testing_machine_%2820364859449%29.jpg/500px-Universal_testing_machine_%2820364859449%29.jpg",
