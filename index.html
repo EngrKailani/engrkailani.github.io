@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="cosmic-theme.css?v=5ec1d70a13">
 <link rel="stylesheet" href="portfolio-reading.css?v=457c7b345a">
 <link rel="stylesheet" href="site-design.css?v=9b480a7f06">
+<link rel="stylesheet" href="visual-portfolio.css?v=e5c0c4895f">
 </head>
 <body class="cosmic-home">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -82,7 +83,7 @@
           <h2 id="selected-title">Selected projects</h2>
           <p>Getting something to move is satisfying. Getting it to move the way you intended is an entirely different achievement.</p>
         </div>
-        <a href="projects/index.html" aria-label="Browse the full engineering project archive">Browse all projects</a>
+        <div><a href="projects/index.html" aria-label="Browse the full engineering project archive">Browse all projects</a><p><a class="portfolio-download-link" href="selected-portfolio.html">Printable portfolio</a></p></div>
       </div>
 
       <div class="work-grid">
@@ -93,7 +94,7 @@
             <p class="project-meta">NASA Marshall · Space robotics</p>
             <h3><a href="projects/nasa.html">High-vacuum robotic manipulation</a></h3>
             <p class="work-overview"><strong>My contribution:</strong> Assessed requirements, workspace, loading and thermal constraints; prepared simulation and controls.</p>
-            <p class="work-result"><strong>Methods and limits:</strong> Feasibility and verification planning; no vacuum qualification.</p>
+            <p class="work-result"><strong>Outcome:</strong> Feasibility assessment and verification plan; no vacuum qualification.</p>
             <a class="case-link" href="projects/nasa.html">Explore case study <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -104,7 +105,7 @@
             <p class="project-meta">NASA Marshall · Computer vision</p>
             <h3><a href="projects/regolith.html">Lunar-regolith computer vision</a></h3>
             <p class="work-overview"><strong>My contribution:</strong> Built Fiji/ImageJ and Python workflows for segmentation, exposure fusion and particle metrology.</p>
-            <p class="work-result"><strong>Methods and limits:</strong> Methods documented; original imagery and measurements are not public.</p>
+            <p class="work-result"><strong>Outcome:</strong> Repeatable contamination measures and structured reports; no public NASA data.</p>
             <a class="case-link" href="projects/regolith.html">Explore case study <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -115,7 +116,7 @@
             <p class="project-meta">NASA Marshall · Test engineering</p>
             <h3><a href="projects/contact-mechanics.html">Contact mechanics and experimental test software</a></h3>
             <p class="work-overview"><strong>My contribution:</strong> Developed force models, CAN motor control and automated test workflows.</p>
-            <p class="work-result"><strong>Methods and limits:</strong> Internal test results and hardware details are not public.</p>
+            <p class="work-result"><strong>Outcome:</strong> Force models and test interfaces; no public test results.</p>
             <a class="case-link" href="projects/contact-mechanics.html">Explore case study <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -126,14 +127,14 @@
             <p class="project-meta">UNR · Faculty-mentored Honors research</p>
             <h3><a href="projects/leg.html">Three-link leg dynamics and simulation</a></h3>
             <p class="work-overview"><strong>My contribution:</strong> Independently modeled three-link kinematics and approximate dynamics in MATLAB.</p>
-            <p class="work-result"><strong>Methods and limits:</strong> Partial torque model; no full inverse dynamics or measured gait.</p>
+            <p class="work-result"><strong>Outcome:</strong> Position, velocity and partial torque model; no full inverse dynamics or measured gait.</p>
             <a class="case-link" href="projects/leg.html">Explore case study <span aria-hidden="true">→</span></a>
           </div>
         </article>
       <!-- featured-projects:end -->
       </div>
 
-      <section class="recent-work" aria-labelledby="recent-work-title">
+      <details class="recent-work-disclosure"><summary>More engineering projects</summary><section class="recent-work" aria-labelledby="recent-work-title">
         <h3 id="recent-work-title">More engineering projects</h3>
         <div class="recent-work-grid">
           <article><h4><a href="projects/ur3e.html">UR3e manipulator kinematics</a></h4><p>Team kinematics and singularities.</p></article>
@@ -141,7 +142,7 @@
           <article><h4><a href="projects/thermal.html">Thermal controller and logger</a></h4><p>Public source; trend-label edge cases.</p></article>
           <article><h4><a href="projects/instron.html">Instron data automation</a></h4><p>Force data and friction metrics.</p></article>
         </div>
-      </section>
+      </section></details>
       <p class="archive-link"><a href="robotics-experiment.html">Run an interactive robotics experiment</a> with reproducible synthetic data, or explore <a href="projects/index.html?area=source">projects with public code</a> in the <a href="projects/index.html">full archive</a>.</p>
     </div>
   </section>

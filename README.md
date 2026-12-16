@@ -177,3 +177,7 @@ NASA internship recognition is documented on the About page and web résumé. Se
 ## Extended NASA research case studies
 
 The research overview links to three dedicated pages: `projects/regolith.html`, `projects/contact-mechanics.html`, and `projects/instron.html`. The archive retains its 20 distinct entries (16 featured and four supplemental entries). Each new page includes a clearly labeled educational model based on fabricated inputs, not NASA source code, hardware or test data. Run `node scripts/research-demo-check.js` to check the deterministic model calculations. The new detail pages retain the reference-image credit and source links.
+
+## Curated visual portfolio
+
+The four selected case studies present the outcome, individual contribution and a technical figure first, followed by an engineering process graphic and expandable detailed evidence. These changes follow the [MIT MechE Communication Lab portfolio guide](https://mitcommlab.mit.edu/meche/commkit/portfolio/). The original technical details, source links, images and evidence boundaries remain accessible. `selected-portfolio.html` is a five-sheet print-ready portfolio linked from the homepage and résumé. Use its Print / save portfolio PDF control to export a copy. Its cover uses the existing public SLS portrait; do not substitute unreviewed photos or internal NASA material.

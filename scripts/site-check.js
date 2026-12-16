@@ -6,7 +6,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const slugs=['alu','controls','dmx','fingerprint','hall','huemotion','iverify','leg',
   'motor','nasa','powershell','prodriver','thermal','ur3e','vhdl','vna'];
-const pages=['index.html','404.html','research.html','about.html','academic-cv.html','resume.html',
+const pages=['index.html','404.html','research.html','about.html','academic-cv.html','resume.html','selected-portfolio.html',
   'workbench.html','robotics-experiment.html','projects/index.html',...slugs.map(name=>'projects/'+name+'.html'),...['regolith','contact-mechanics','instron'].map(name=>'projects/'+name+'.html')];
 const domain='https://kailanialarcon.com';
 const violations=[];
@@ -230,7 +230,7 @@ const featureCards=[...home.matchAll(/<article class="work-card(?:\s[^"]*)?">([\
   .map(m=>m[1]);
 check(featureCards.length===4 &&
   featureCards.every(card=>card.includes('<strong>My contribution:</strong>') &&
-    card.includes('<strong>Methods and limits:</strong>')),
+    card.includes('<strong>Outcome:</strong>')),
   'Home: every featured case study needs contribution and evidence-boundary summaries');
 check(home.includes('My engineering work spans') &&
   home.includes('I plan to pursue doctoral research') &&
@@ -593,6 +593,13 @@ check(read('project-directory.js').includes("saveDirectoryToUrl('push')") &&
   'Directory: filter selection should add navigable history entries');
 check(read('unified-theme.js').includes("themeMeta.content = dark ? '#211a3b' : '#fffbfd'"),
   'Theme: browser chrome should follow the selected palette');
+
+for(const slug of ['nasa','regolith','contact-mechanics','leg']){
+ const page=read('projects/'+slug+'.html');
+ check(page.includes('class="featured-case-overview"')&&page.includes('class="case-workflow"')&&page.indexOf('class="featured-case-overview"')<page.indexOf('class="project-evidence-first"'),'Featured project: show visual outcome before detailed evidence: '+slug);
+}
+
+check((read('selected-portfolio.html').match(/<article class="selected-sheet"/g)||[]).length===5 && home.includes('href="selected-portfolio.html"'),'Selected portfolio must include five sheets and a homepage link');
 for(const message of violations)console.error('FAIL '+message);
 console.log((assertions-violations.length)+'/'+assertions+' checks passed');
 if(violations.length)process.exitCode=1;

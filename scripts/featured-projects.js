@@ -10,7 +10,7 @@ function card(p){const e=escapeHtml;return `        <article class="work-card${p
             <p class="project-meta">${e(p.context)}</p>
             <h3><a href="${e(p.href)}">${e(p.title)}</a></h3>
             <p class="work-overview"><strong>My contribution:</strong> ${e(p.contribution)}</p>
-            <p class="work-result"><strong>Methods and limits:</strong> ${e(p.evidence)}</p>
+            <p class="work-result"><strong>Outcome:</strong> ${e(p.evidence)}</p>
             <a class="case-link" href="${e(p.href)}">${e(p.action)} <span aria-hidden="true">→</span></a>
           </div>
         </article>`}
