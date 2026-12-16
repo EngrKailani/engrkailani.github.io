@@ -250,9 +250,9 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
           const resultBorders=await page.locator('#selected-work .work-card').evaluateAll(cards=>
             cards.every(card=>{
               const style=getComputedStyle(card.querySelector('.work-result'));
-              return parseFloat(style.borderTopWidth)>=1 && parseFloat(style.lineHeight)>20;
+              return parseFloat(style.lineHeight)>=18 && parseFloat(style.fontSize)>=13;
             }));
-          if(!resultBorders)note(name+': project evidence needs readable separators');
+          if(!resultBorders)note(name+': project outcomes need readable text');
           const gridLayout=await page.locator('#selected-work .work-grid').evaluate(grid=>{
             const list=[...grid.querySelectorAll('.work-card')];
             const media=list.map(card=>card.querySelector('figure')?.getBoundingClientRect().height||0);

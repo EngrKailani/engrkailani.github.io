@@ -62,8 +62,9 @@
 <link rel="stylesheet" href="../site-design.css?v=9b480a7f06">
 <link rel="stylesheet" href="../portfolio-reference.css?v=d4be36b54f">
 <link rel="stylesheet" href="../research-teaching-demo.css?v=3bacfe8df9">
+<link rel="stylesheet" href="../visual-portfolio.css?v=e5c0c4895f">
 </head>
-<body class="project-page">
+<body class="project-page featured-case">
 <a class="skip-link" href="#project-main">Skip to project details</a>
 <header class="cosmic-site-header">
   <nav class="cosmic-site-nav" aria-label="Main navigation">
@@ -91,8 +92,15 @@
 <main class="project-paper" id="project-main" tabindex="-1"><div class="detail-container">
 <nav class="case-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a> / <a href="index.html">All projects</a> / <span aria-current="page">Contact mechanics and test software</span></nav>
 <header class="detail-heading"><h1>Contact mechanics and test software</h1><p>NASA Marshall internship, Fall 2026. Getting a motor to move is one thing. Persuading it to tell you why it is having difficulty is another.</p></header>
+<section class="featured-case-overview" aria-labelledby="case-outcome-title">
+ <div class="case-visual-row"><figure><img src="directory-thumbnails/contact-method.svg" alt="Generic schematic connecting specimen, actuator, force sensor and computer" width="960" height="540" loading="eager" decoding="async"><figcaption>Generic test-system concept, not original test hardware or a measured result.</figcaption></figure><div class="case-outcome"><h2 id="case-outcome-title">Outcome</h2><p>I developed force models and test software to support repeatable non-nuclear analog testing.</p><p><strong>My contribution:</strong> Contact-mechanics modeling, CAN motor control, Python/PyQt6 trial sequencing, force-displacement visualization and SQLite storage.</p><p class="case-boundary">Internal results and hardware specifications are not public. No flight-hardware validation.</p></div></div>
+ <ol class="case-workflow" aria-label="Engineering process"><li>Force contributions</li><li>Motor &amp; sensing</li><li>Trial sequencing</li><li>Analysis &amp; storage</li></ol><p class="case-workflow-caption">Workflow summary, not an experimental result.</p>
+ </section>
 <nav class="detail-jump" aria-label="On this page"><a href="#contribution">Contribution</a><a href="#methods">Methods</a><a href="#demonstration">Demonstration</a><a href="#limitations">Limitations</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+
+<details class="case-detail-disclosure"><summary>Detailed engineering evidence</summary>
 <section class="project-evidence-first" id="contribution" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid"><div class="project-evidence-first__item"><h3>Problem</h3><p>Understand extraction-force contributions and support repeatable non-nuclear analog testing.</p></div><div class="project-evidence-first__item"><h3>My contribution</h3><p>Modeled force contributions and developed motor-control and data-collection interfaces.</p></div><div class="project-evidence-first__item"><h3>Engineering tools</h3><p>Python, PyQt6, CAN, SQLite, hardware-free simulation and force-displacement analysis.</p></div><div class="project-evidence-first__item"><h3>Validation method</h3><p>Comparative test planning and statistical review of test conditions; no public quantitative validation is claimed.</p></div><div class="project-evidence-first__item"><h3>Documented result</h3><p>Contact-mechanics models and test software supporting controlled comparative analysis.</p></div><div class="project-evidence-first__item"><h3>Limitations</h3><p>No internal test files, flight-hardware validation or nuclear-system design is published.</p></div></div></section>
+</details>
 <section class="detail-card" id="methods"><h2>Engineering workflow</h2><p>Model extraction-force contributions in non-nuclear wire and channel analogs and support repeatable testing.</p><p>Modeled extraction-force contributions in non-nuclear wire and channel analogs, including channel friction, spool-curl effects, capstan-type edge friction, and tare. Developed Python/PyQt6 tools for force-displacement visualization, CAN-based motor-control interfaces, trial sequencing, SQLite results storage, and hardware-free simulation.</p>
 <p class="research-result"><strong>Engineering contribution:</strong> Supported comparative test planning, contact-mechanics modeling, force-displacement analysis, statistical comparison of test conditions and identification of potential low-force instrumentation limits. This is a portfolio-level description of analog test engineering, not an experimental dataset or flight-hardware validation.</p><h3>Modeling</h3><p>Consider channel friction, spool curl, capstan-type edge friction and tare as distinct contributions to extraction force.</p>
 <h3>Control and instrumentation</h3><p>Develop Python/PyQt6 interfaces for CAN motor control, trial sequencing and force-displacement visualization.</p>

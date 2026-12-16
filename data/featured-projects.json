@@ -9,7 +9,7 @@
     "provenance": "Generic schematic",
     "context": "NASA Marshall · Space robotics",
     "contribution": "Assessed requirements, workspace, loading and thermal constraints; prepared simulation and controls.",
-    "evidence": "Feasibility and verification planning; no vacuum qualification.",
+    "evidence": "Feasibility assessment and verification plan; no vacuum qualification.",
     "action": "Explore case study",
     "spotlight": true
   },
@@ -23,7 +23,7 @@
     "provenance": "Illustrative method",
     "context": "NASA Marshall · Computer vision",
     "contribution": "Built Fiji/ImageJ and Python workflows for segmentation, exposure fusion and particle metrology.",
-    "evidence": "Methods documented; original imagery and measurements are not public.",
+    "evidence": "Repeatable contamination measures and structured reports; no public NASA data.",
     "action": "Explore case study"
   },
   {
@@ -36,7 +36,7 @@
     "provenance": "Generic schematic",
     "context": "NASA Marshall · Test engineering",
     "contribution": "Developed force models, CAN motor control and automated test workflows.",
-    "evidence": "Internal test results and hardware details are not public.",
+    "evidence": "Force models and test interfaces; no public test results.",
     "action": "Explore case study"
   },
   {
@@ -49,7 +49,7 @@
     "provenance": "Model schematic",
     "context": "UNR · Faculty-mentored Honors research",
     "contribution": "Independently modeled three-link kinematics and approximate dynamics in MATLAB.",
-    "evidence": "Partial torque model; no full inverse dynamics or measured gait.",
+    "evidence": "Position, velocity and partial torque model; no measured gait.",
     "action": "Explore case study"
   }
 ]

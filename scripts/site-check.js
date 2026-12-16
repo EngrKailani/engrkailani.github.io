@@ -230,7 +230,7 @@ const featureCards=[...home.matchAll(/<article class="work-card(?:\s[^"]*)?">([\
   .map(m=>m[1]);
 check(featureCards.length===4 &&
   featureCards.every(card=>card.includes('<strong>My contribution:</strong>') &&
-    card.includes('<strong>Methods and limits:</strong>')),
+    card.includes('<strong>Outcome:</strong>')),
   'Home: every featured case study needs contribution and evidence-boundary summaries');
 check(home.includes('My engineering work spans') &&
   home.includes('I plan to pursue doctoral research') &&
@@ -598,3 +598,8 @@ console.log((assertions-violations.length)+'/'+assertions+' checks passed');
 if(violations.length)process.exitCode=1;
 
 require('./research-demo-check.js');
+
+for(const slug of ['nasa','regolith','contact-mechanics','leg']){
+ const page=read('projects/'+slug+'.html');
+ check(page.includes('class="featured-case-overview"')&&page.includes('class="case-workflow"')&&page.indexOf('class="featured-case-overview"')<page.indexOf('class="project-evidence-first"'),'Featured project: show visual outcome before detailed evidence: '+slug);
+}

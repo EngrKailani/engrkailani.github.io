@@ -1,0 +1,40 @@
+/* Visual-first featured projects; original colors, quiet hierarchy. */
+@media screen {
+body.project-page.featured-case .project-paper{background:var(--cosmic-bg);padding-top:clamp(22px,3vw,40px)}
+body.project-page.featured-case .project-paper::before{display:none}
+body.project-page.featured-case .detail-heading{background:transparent;border:0;box-shadow:none;padding:0;margin:0 0 20px;max-width:none}
+body.project-page.featured-case .detail-heading h1{font-size:clamp(2rem,4vw,3rem);margin:0 0 8px}
+body.project-page.featured-case .detail-heading .eyebrow{font:500 .82rem/1.5 var(--site-body-font,system-ui);letter-spacing:0;text-transform:none;color:var(--cosmic-muted);margin:0 0 8px}
+body.project-page.featured-case .detail-heading>p:last-child{margin:0;max-width:85ch;font-size:1rem}
+.featured-case-overview{margin:0 0 26px}
+.featured-case-overview .case-visual-row{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:start}
+.featured-case-overview .case-visual-row figure{margin:0;padding:0;border:0;background:transparent;min-width:0;box-shadow:none}
+.featured-case-overview figure img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;background:#f3f3f3;border-radius:8px;filter:none;mix-blend-mode:normal;opacity:1}
+.featured-case-overview figure figcaption{color:var(--cosmic-muted);font-size:.84rem;line-height:1.5;padding:8px 0 0;background:transparent}
+.featured-case-overview .case-outcome{border:0;padding:0;background:transparent;color:var(--cosmic-ink)}
+.featured-case-overview .case-outcome h2{font-size:clamp(1.4rem,2.3vw,1.8rem);margin:0 0 8px}
+.featured-case-overview .case-outcome p{font-size:.98rem;line-height:1.6;margin:0 0 12px}
+.featured-case-overview .case-outcome .case-boundary{font-size:.86rem;color:var(--cosmic-muted)}
+.case-workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 10px;padding:0;list-style:none}
+.case-workflow li{position:relative;border-top:2px solid var(--cosmic-accent);padding:10px 6px 4px;font-weight:600;font-size:.86rem;line-height:1.5;color:var(--cosmic-ink)}
+.case-workflow li:not(:last-child)::after{content:'→';position:absolute;right:-11px;top:8px;color:var(--cosmic-accent)}
+.case-workflow-caption{font-size:.82rem;color:var(--cosmic-muted);margin:0}
+.case-extra-visual{margin:20px 0 0;max-width:680px}
+body.project-page.featured-case details.case-detail-disclosure{margin:18px 0 24px;border-top:1px solid var(--cosmic-line);border-bottom:1px solid var(--cosmic-line);padding:0}
+.case-detail-disclosure>summary{cursor:pointer;font-weight:600;color:var(--cosmic-accent);padding:14px 0;min-height:44px}
+body.project-page.featured-case .case-detail-disclosure .project-evidence-first{margin:0 0 16px;box-shadow:none}
+body.project-page.featured-case .nasa-disclaimer{padding:14px 0;background:transparent;border:0;box-shadow:none}
+body.project-page.featured-case .nasa-disclaimer h2{font:600 .93rem/1.5 var(--site-body-font,system-ui)}
+body.project-page.featured-case .nasa-disclaimer p{font-size:.86rem}
+body.project-page.featured-case .nasa-disclaimer__eyebrow,body.project-page.featured-case .nasa-figure__top{display:none}
+body.project-page.featured-case :is(.detail-jump,.project-reading-shortcuts){position:static;margin:12px 0 20px;box-shadow:none;background:transparent;border:0;padding:0}
+body.cosmic-home #selected-work .work-card .work-result{border:0;padding-top:0;font-size:.87rem;line-height:1.5}
+body.cosmic-home #selected-work .work-card .work-overview{line-height:1.5}
+body.cosmic-home #selected-work .work-card .work-card-content{gap:6px}
+body.cosmic-home #selected-work .work-card>figure img{object-fit:contain}
+body.cosmic-home #selected-work .recent-work-disclosure{margin-top:22px;border-top:1px solid var(--cosmic-line)}
+body.cosmic-home #selected-work .recent-work-disclosure>summary{cursor:pointer;padding:12px 0;color:var(--cosmic-accent);font-weight:600}
+body.cosmic-home .portfolio-download-link{color:var(--cosmic-accent);font-weight:600;text-underline-offset:3px}
+}
+@media screen and (max-width:760px){.featured-case-overview .case-visual-row{grid-template-columns:1fr}.case-workflow{grid-template-columns:repeat(2,minmax(0,1fr))}.case-workflow li:nth-child(2)::after{display:none}}
+@media print{.case-detail-disclosure>summary{display:none}.case-detail-disclosure:not([open])>*:not(summary){display:block!important}.featured-case-overview{break-inside:avoid}.case-workflow{display:flex;gap:18px}.case-visual-row figure img{max-height:220px;max-width:100%;height:auto}.case-extra-visual img{max-height:220px;max-width:100%;height:auto}}

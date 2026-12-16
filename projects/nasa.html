@@ -67,6 +67,7 @@
 <link rel="stylesheet" href="../portfolio-reference.css?v=d4be36b54f">
 <link rel="stylesheet" href="../portfolio-reading.css?v=457c7b345a">
 <link rel="stylesheet" href="../site-design.css?v=9b480a7f06">
+<link rel="stylesheet" href="../visual-portfolio.css?v=e5c0c4895f">
 </head>
 <body class="project-page featured-case">
 <a class="skip-link" href="#project-main">Skip to project details</a>
@@ -98,6 +99,18 @@
 <header class="detail-heading">
 <p class="eyebrow">NASA MARSHALL · OSTEM · 2026 · INDEPENDENT ENGINEERING ASSESSMENT</p><h1>NASA Robotic-Arm Assessment</h1><p>Connecting robotic motion, actuation, thermal behavior, and verification planning for lunar-dust testing. A robot must contend with the actual environment, not the considerably more agreeable one in its simulation.</p>
 </header>
+<section class="featured-case-overview" aria-labelledby="case-outcome-title">
+ <div class="case-visual-row"><figure class="nasa-figure" id="nasa-fig-01">
+      <div class="nasa-figure__top"><span>ROBOTIC-ARM CONCEPT</span><span>GENERIC · NOT TO SCALE</span></div>
+      <img src="nasa-figures/robotic-arm-geometry.svg?v=20261013-no-numbers" alt="Illustrative robotic-arm concept without NASA project dimensions or verified hardware geometry" width="1200" height="760" loading="lazy" decoding="async">
+      <figcaption>Generic robotic-arm representation, not an official hardware drawing or validated CAD model.</figcaption>
+    </figure><div class="case-outcome"><h2 id="case-outcome-title">Outcome</h2><p>I developed a feasibility assessment and verification plan for robotic tool handling in a proposed high-vacuum lunar-dust test environment.</p><p><strong>My contribution:</strong> Requirements, workspace, loading, thermal constraints and simulation/control preparation under mentor oversight.</p><p class="case-boundary">Preliminary assessment only. No qualified vacuum-ready system or hardware performance is claimed.</p></div></div>
+ <ol class="case-workflow" aria-label="Engineering process"><li>Requirements</li><li>Workspace &amp; loading</li><li>Controls &amp; thermal review</li><li>Verification plan</li></ol><p class="case-workflow-caption">Workflow summary, not an experimental result.</p>
+ <div class="case-extra-visual" id="nasa-figures" aria-labelledby="nasa-figures-title"><h3 id="nasa-figures-title">Thermal-analysis context</h3><figure class="nasa-figure" id="nasa-fig-thermal">
+      <div class="nasa-figure__top"><span>THERMAL ANALYSIS</span><span>QUALITATIVE ILLUSTRATION</span></div>
+      <img src="nasa-figures/thermal-analysis-concept.svg?v=20261013-generic-geometry" alt="Generic thermal-analysis diagram without project data or measured temperature values" width="1200" height="760" loading="lazy" decoding="async">
+      <figcaption>Illustrative thermal-analysis workflow, not a measured or qualified thermal result.</figcaption>
+    </figure></div></section>
 <nav class="project-reading-shortcuts" aria-label="Read this assessment">
   
   <a href="#project-overview">Overview <span aria-hidden="true">↗</span></a>
@@ -107,12 +120,14 @@
   <a href="#project-results">Outcomes &amp; limitations <span aria-hidden="true">↗</span></a>
   <a href="#project-evidence">Evidence boundary <span aria-hidden="true">↗</span></a>
 <button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+
 <aside class="nasa-disclaimer" aria-label="NASA affiliation disclaimer">
   <span class="nasa-disclaimer__eyebrow">NASA AFFILIATION DISCLAIMER</span>
   <h2>Independent portfolio summary. Not an official NASA publication.</h2>
   <p>This page describes my individual internship work under NASA mentor oversight. It is not a NASA statement, endorsement, released hardware specification, or evidence of completed flight or vacuum qualification. The figures are generic illustrations, not agency engineering drawings or measured project data.</p>
 </aside>
 
+<details class="case-detail-disclosure"><summary>Detailed engineering evidence</summary>
 <section class="project-evidence-first" id="project-overview" aria-labelledby="evidence-summary-title">
   <h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2>
   <div class="project-evidence-first__grid">
@@ -125,6 +140,7 @@
   </div>
   <p class="project-evidence-first__links"><a href="#nasa-contributions">Review my contributions ↗</a><a href="#project-results">Read outcomes and next verification ↗</a><a href="#project-evidence">Understand the evidence boundary ↗</a></p>
 </section>
+</details>
 <section class="portfolio-demo" aria-label="Related interactive demonstration"><h2>Try an interactive model</h2><p>This separate educational model illustrates related concepts, not the original project hardware or measurements.</p><p><a href="../workbench.html#wb-panel-robot">Explore a generic robotic workspace</a></p></section>
 <!-- media:project-nasa:start -->
 <section class="portfolio-gallery portfolio-gallery--references" aria-labelledby="media-project-nasa"><h2 id="media-project-nasa">Reference imagery</h2><div class="portfolio-gallery-grid">
@@ -185,23 +201,7 @@
   <p class="technical-methods__boundary"><strong>Verification status:</strong> The <a href="#nasa-evidence-map">requirements-to-verification table</a> distinguishes preliminary analyses from outstanding tests. No chamber geometry, component dimensions, measured margins, or NASA qualification results are supplied here.</p>
 </section>
 
-  <div class="nasa-figures" id="nasa-figures" aria-labelledby="nasa-figures-title">
-    <header class="nasa-figures__intro">
-      <p class="nasa-figures__eyebrow">ILLUSTRATIVE ENGINEERING CONTEXT</p>
-      <h3 id="nasa-figures-title">Generic concept illustrations</h3>
-      <p>These visuals explain the engineering categories without disclosing project-specific dimensions, chamber geometry, mechanical configuration, or test measurements.</p>
-    </header>
-    <figure class="nasa-figure" id="nasa-fig-01">
-      <div class="nasa-figure__top"><span>ROBOTIC-ARM CONCEPT</span><span>GENERIC · NOT TO SCALE</span></div>
-      <img src="nasa-figures/robotic-arm-geometry.svg?v=20261013-no-numbers" alt="Illustrative robotic-arm concept without NASA project dimensions or verified hardware geometry" width="1200" height="760" loading="lazy" decoding="async">
-      <figcaption>Generic robotic-arm representation, not an official hardware drawing or validated CAD model.</figcaption>
-    </figure>
-    <figure class="nasa-figure" id="nasa-fig-thermal">
-      <div class="nasa-figure__top"><span>THERMAL ANALYSIS</span><span>QUALITATIVE ILLUSTRATION</span></div>
-      <img src="nasa-figures/thermal-analysis-concept.svg?v=20261013-generic-geometry" alt="Generic thermal-analysis diagram without project data or measured temperature values" width="1200" height="760" loading="lazy" decoding="async">
-      <figcaption>Illustrative thermal-analysis workflow, not a measured or qualified thermal result.</figcaption>
-    </figure>
-  </div>
+  <p>See the <a href="#nasa-fig-01">robotic-arm illustration</a> and <a href="#nasa-fig-thermal">thermal-analysis illustration</a> above.</p>
 </section>
 
 <section class="nasa-evidence-map" id="project-results" aria-labelledby="project-results-title">
