@@ -120,3 +120,7 @@ The static layout checker verifies consistent navigation and exact gallery marku
 The browser suite verifies the About photo preview, zoom, next image, and keyboard dismissal. The scheduled external-link workflow separately records remote reference image HTTP responses and content types. Source URLs remain available if a third party blocks embedded images; this is not a guarantee of third-party availability.
 
 The current one-page résumé PDF was rendered and visually inspected; its exact Git blob was checked against the rendered copy. The new PDF check verifies the header, EOF and download link; original document checks remain intact.
+
+## Consistent screen styling
+
+The static suite checks all public pages for the shared design asset and footer. The browser suite checks the shared design token, five footer links and disabled image tint. The old browser research-order assertion now matches the intentional completed-work, publications, future-directions sequence. Screen-only design rules do not replace engineering print styles.
