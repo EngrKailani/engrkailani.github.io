@@ -27,7 +27,8 @@
     "check:vna": "python3 -m unittest discover -s projects/vna/analysis -p 'test_*.py' -v",
     "sync:layout": "node scripts/portfolio-layout.js --write",
     "check:layout": "node scripts/portfolio-layout.js --check",
-    "check:reference-images": "node scripts/check-reference-images.js"
+    "check:reference-images": "node scripts/check-reference-images.js",
+    "activate:nasa-media": "node scripts/activate-nasa-media.js"
   },
   "devDependencies": {
     "axe-core": "4.10.3",

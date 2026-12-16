@@ -171,3 +171,5 @@ The current one-page public engineering résumé (`assets/Kailani_Alarcon_Public
 ## Shared visual system
 
 All 25 pages load `site-design.css` last, using the palette from `cosmic-theme.css`. The common layer defines consistent page widths, type hierarchy, interior heading surfaces, card radii, control styling, image backgrounds and footer layout. The homepage keeps its space-themed hero; instrument and plot layouts and PDF print rules are intentionally distinct. Every page has the same footer navigation. Use `npm run sync:assets` after shared stylesheet changes and keep the site-design link last in each HTML head.
+
+NASA internship recognition is documented on the About page and web résumé. See [the media upload guide](docs/nasa-media-upload.md) for activating the prepared personal photos and certificates; empty galleries remain invisible until verified files are uploaded.

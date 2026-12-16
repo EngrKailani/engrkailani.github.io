@@ -1,0 +1,5 @@
+# Activate the prepared NASA internship photographs
+
+The recognition text is published independently of the image files. No new image is linked until the exact prepared files have been uploaded. Download the prepared ZIP supplied in the conversation, extract it, and upload the ten `.webp` files in `assets/nasa-2026/` to that same repository directory. Review the photos for public-release clearance before uploading. The package excludes group photos, employee badges, internal workplaces and equipment views that need review.
+
+After uploading the assets, run `npm run activate:nasa-media` from the repository root and commit the regenerated HTML and metadata. The command verifies each file against the SHA-256 of the prepared, reviewed copy before publishing it, then fills the About galleries, research presentation, certificate gallery and homepage portrait. It will refuse to link incomplete or substituted files. Alternatively, ask ChatGPT to activate and merge the uploaded files. Existing project evidence, PDF documents, and natural image colors remain unchanged.
