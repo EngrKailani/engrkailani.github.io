@@ -124,3 +124,7 @@ The current one-page résumé PDF was rendered and visually inspected; its exact
 ## Consistent screen styling
 
 The static suite checks all public pages for the shared design asset and footer. The browser suite checks the shared design token, five footer links and disabled image tint. The old browser research-order assertion now matches the intentional completed-work, publications, future-directions sequence. Screen-only design rules do not replace engineering print styles.
+
+## December 2026 maintenance review
+
+The PR #48 static suite and visual regression passed; Chromium reported a dark-mode heading contrast issue in the experiment page (three headings). This fix explicitly uses the existing theme-aware experiment ink token rather than inheriting the light heading color. The previous homepage Lighthouse lab results were 99 mobile and 100 desktop performance, and 100 in accessibility, best practices and SEO. These measurements are not a claim that all pages or the live deployment passed. The public smoke check now covers every ordinary HTML route, the shared style version, current recognition text and configured NASA galleries. Empty galleries are intentional until the reviewed image assets are uploaded. The new browser and deployment results must be checked separately.

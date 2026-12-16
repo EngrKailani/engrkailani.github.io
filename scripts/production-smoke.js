@@ -16,6 +16,22 @@ async function retrieve(path){
 async function check(){
   assert.equal(fs.readFileSync('CNAME','utf8').trim(),'kailanialarcon.com',
     'Repository CNAME must match canonical hostname');
+  // Compare every public page's shared-design asset version with the checked-out source.
+  const pages=[...fs.readdirSync('.').filter(p=>p.endsWith('.html')&&p!=='404.html'),
+    ...fs.readdirSync('projects').filter(p=>p.endsWith('.html')).map(p=>'projects/'+p)];
+  for(let offset=0;offset<pages.length;offset+=4){
+    await Promise.all(pages.slice(offset,offset+4).map(async page=>{
+      const local=fs.readFileSync(page,'utf8');
+      const published=await(await retrieve('/'+page)).text();
+      const version=local.match(/site-design\.css\?v=([a-f0-9]+)/)?.[1];
+      assert(version&&published.includes('site-design.css?v='+version),page+': outdated shared design');
+      assert(published.includes('site-shared-footer'),page+': shared footer missing');
+      if(page==='robotics-experiment.html'){
+        const version=local.match(/robotics-experiment\.css\?v=([a-f0-9]+)/)?.[1];
+        assert(version&&published.includes('robotics-experiment.css?v='+version),'Experiment contrast fix is not deployed');
+      }
+    }));
+  }
   const home=await(await retrieve('/')).text();
   assert(home.includes('id="selected-work"')&&home.includes('Selected projects'),
     'Published homepage does not contain the expected project showcase');
@@ -42,6 +58,17 @@ async function check(){
     'Published Honors case study is missing source-based torque limitations or audit link');
   const about=await(await retrieve('/about.html')).text();
   assert(about.includes('id="media-about-photos"'),'Published About page is missing its photograph gallery');
+  assert(about.includes('Secret Weapon')&&about.includes('NASA internship recognition'),'Published About page lacks current internship recognition');
+  const resume=await(await retrieve('/resume.html')).text();
+  assert(resume.includes('Secret Weapon'),'Published résumé lacks current recognition');
+  const slots=JSON.parse(fs.readFileSync('data/media-slots.json','utf8'));
+  for(const slot of slots.filter(s=>['nasa-internship-photos','nasa-certificates','nasa-presentation'].includes(s.id))){
+    for(const item of slot.items){
+      if(item.reference)continue;
+      const response=await retrieve('/'+item.src);
+      assert((response.headers.get('content-type')||'').startsWith('image/'),item.src+': expected a published image');
+    }
+  }
   const research=await(await retrieve('/research.html')).text();
   assert(research.includes('does not include the joint-acceleration term'),
     'Published research page has an outdated full-dynamics description');
