@@ -48,7 +48,36 @@
     "page": "projects/controls.html",
     "title": "Project photographs and diagrams",
     "level": 2,
-    "items": []
+    "items": [
+      {
+        "src": "assets/lab-opamp-breadboard.webp",
+        "alt": "Op-amp circuit wired on a yellow solderless breadboard with probe clips",
+        "caption": "Op-amp circuit on the breadboard",
+        "width": 883,
+        "height": 746
+      },
+      {
+        "src": "assets/lab-oscilloscope.webp",
+        "alt": "Keysight oscilloscope showing a distorted periodic waveform",
+        "caption": "Checking the waveform on the oscilloscope",
+        "width": 743,
+        "height": 525
+      },
+      {
+        "src": "assets/lab-controller-board.webp",
+        "alt": "Analog control-system trainer board patched with red and black leads",
+        "caption": "Controller patched on the analog trainer board",
+        "width": 537,
+        "height": 357
+      },
+      {
+        "src": "assets/lab-pid-step.webp",
+        "alt": "Plot of five PID-tuned DC motor step responses settling at one",
+        "caption": "PID step responses for five gain sets (MATLAB)",
+        "width": 492,
+        "height": 420
+      }
+    ]
   },
   {
     "id": "project-dmx",
@@ -309,6 +338,42 @@
         "caption": "Team poster on the societal impacts of LEGO bricks, ENGR 301",
         "width": 1050,
         "height": 1400
+      }
+    ]
+  },
+  {
+    "id": "fabrication-lab",
+    "page": "about.html",
+    "title": "Fabrication lab, Fall 2025",
+    "level": 3,
+    "items": [
+      {
+        "src": "assets/fab-patterned-wafer.webp",
+        "alt": "Silicon wafer with a developed photoresist pattern under amber light",
+        "caption": "My developed photoresist pattern",
+        "width": 440,
+        "height": 407
+      },
+      {
+        "src": "assets/fab-wafers.webp",
+        "alt": "Three wafers on a tray under amber clean-room light",
+        "caption": "Wafers in the fabrication lab",
+        "width": 479,
+        "height": 492
+      },
+      {
+        "src": "assets/fab-linewidth.webp",
+        "alt": "Microscope image of patterned lines with a 2.21 micrometer measurement",
+        "caption": "Line-width measurement: 2.21 µm",
+        "width": 729,
+        "height": 544
+      },
+      {
+        "src": "assets/fab-equipment.webp",
+        "alt": "Gloved hands loading the asher, a clean-room machine with a copper coil",
+        "caption": "Stripping photoresist in the asher",
+        "width": 730,
+        "height": 748
       }
     ]
   }
