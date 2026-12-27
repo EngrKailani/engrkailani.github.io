@@ -94,7 +94,7 @@
   <section class="research-hero" aria-labelledby="research-title">
     <div>
       <h1 id="research-title">Space robotics research: manipulation, sensing, and control.</h1>
-      <p class="research-deck">Space is a rather inconvenient place for a robot to discover that its assumptions were wrong. I want robots to recognize unreliable feedback and adapt to uncertain contact while working alongside astronauts. My NASA internship and faculty-mentored research motivate three connected interests: perception and estimation, dynamics and control, and astronaut-robot interaction.</p>
+      <p class="research-deck">Space is a rather inconvenient place for a robot to discover that its assumptions were wrong. My NASA and faculty-mentored research motivates my interest in perception, control, and robotic partners that recognize unreliable feedback and adapt to uncertain contact while working alongside astronauts.</p>
       <div class="research-actions">
         <a class="research-action research-action--primary" href="#investigations">Explore documented work <span aria-hidden="true">↗</span></a>
         <a class="research-action" href="#writing">Technical writing <span aria-hidden="true">↗</span></a>
@@ -106,7 +106,7 @@
       <div class="research-visual-caption">Illustrative manipulator model, not hardware geometry</div>
     </div>
   </section>
-  <div class="research-disclosure" role="note"><strong>Evidence and status.</strong> Completed engineering, proposed doctoral research, and publication types are identified separately throughout this page.</div>
+  <div class="research-disclosure" role="note"><strong>Evidence and status.</strong> Completed engineering and proposed research are distinguished below. NASA summaries describe my individual contributions; internal imagery, equipment specifications, test data and performance comparisons are not public.</div>
   <nav class="research-jumps" aria-label="Research page sections"><a href="#investigations">Completed work</a><a href="#writing">Publications &amp; presentations</a><a href="#directions">Research interests</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
 
   <section id="investigations" class="research-section" aria-labelledby="investigations-title">
@@ -118,29 +118,29 @@
       <article class="research-study">
         <p class="research-meta">NASA MARSHALL / ROBOTIC SYSTEMS / INTERNSHIP ENGINEERING</p>
         <h3>High-vacuum robotic-arm feasibility</h3>
-        <p>Independently developed requirements, evaluated robotic-arm workspace and preliminary loading, and prepared simulation and controls workflows for a proposed lunar-dust testing application with NASA mentorship.</p>
-        <p class="research-result"><strong>Evidence boundary:</strong> The work supported feasibility and verification planning. It does not establish an operational or vacuum-qualified robotic system.</p>
+        <p>Developed requirements, assessed workspace and preliminary loads, and prepared ROS 2/MoveIt 2 simulations and controls for proposed lunar-dust testing under NASA mentorship.</p>
+        <p class="research-result"><strong>Evidence boundary:</strong> Feasibility assessment and verification plan, not an operational or vacuum-qualified robot.</p>
         <a href="projects/nasa.html">Read robotic-arm case study <span aria-hidden="true">↗</span></a>
       </article>
-      <article class="research-study" id="regolith-analysis"><p class="research-meta">NASA Marshall · Internship engineering</p><h3>Lunar-regolith computer vision</h3><p>Quantify surface contamination consistently rather than relying on subjective inspection.</p><p class="research-result"><strong>Evidence boundary:</strong> Original NASA imagery, test files, equipment parameters, measurements and performance comparisons are not public.</p><a href="projects/regolith.html">Read case study and try a model <span aria-hidden="true">↗</span></a></article>
+      <article class="research-study" id="regolith-analysis"><p class="research-meta">NASA Marshall · Internship engineering</p><h3>Lunar-regolith computer vision</h3><p>Built Fiji/ImageJ and Python workflows for illumination correction, segmentation, particle metrology, and spatial contamination analysis.</p><p class="research-result"><strong>Evidence boundary:</strong> Structured contamination metrics and quality-control reports; original data and performance comparisons are not public.</p><a href="projects/regolith.html">Read case study and try a model <span aria-hidden="true">↗</span></a></article>
       <article class="research-study" id="leg-research">
         <p class="research-meta">UNR / HONORS SIGNATURE EXPERIENCE / FACULTY-MENTORED RESEARCH</p>
         <h3>Three-link human-leg dynamics</h3>
-        <p>In a student-initiated Honors Signature Experience mentored by Dr. Sesh Commuri, developed a MATLAB Level-2 S-function for a planar three-link leg, computing foot position, Jacobian-mapped velocity, and a partial velocity- and gravity-related torque expression. The published source assembles an inertia matrix but does not include the joint-acceleration term in its returned torque.</p>
-        <p class="research-result"><strong>Evidence boundary:</strong> The published source and an independent equation-consistency check support the kinematic description, not complete inverse dynamics, a recovered Simulink execution, physical gait measurement, or experimental validation.</p>
+        <p>Developed a MATLAB Level-2 S-function for foot position, Jacobian-mapped velocity, and partial torque in a student-initiated Honors project mentored by Dr. Sesh Commuri. The returned torque does not include the joint-acceleration term.</p>
+        <p class="research-result"><strong>Evidence boundary:</strong> Source and independent equation checks support the kinematics, not complete inverse dynamics, recovered Simulink execution, or measured gait.</p>
         <p class="research-result"><strong>Independent source review:</strong> <a href="https://github.com/EngrKailani/engrkailani.github.io/blob/main/docs/three-link-source-audit.md" target="_blank" rel="noopener noreferrer">See the documented equation checks and dynamic-model limitation</a>. These newer checks are separate from the original Honors research.</p>
         <a href="projects/leg.html">Read Honors research case study <span aria-hidden="true">↗</span></a>
       </article>
       <article class="research-study" id="vna-research">
         <p class="research-meta">UNR / HONORS SIGNATURE EXPERIENCE / FACULTY-MENTORED RESEARCH</p>
         <h3>Virtual vector network analyzer</h3>
-        <p>In a student-initiated Honors Signature Experience mentored by Dr. Jihwan Yoon, developed a MATLAB two-port virtual VNA workflow for stepped-frequency radar analysis, with S-parameter visualization, a described SOLT calibration method, and Touchstone exports.</p>
+        <p>Developed a MATLAB two-port virtual VNA for stepped-frequency radar, with S-parameter visualization, SOLT calibration methodology, and Touchstone exports. Student-initiated Honors project mentored by Dr. Jihwan Yoon.</p>
         <p class="research-result"><strong>Evidence boundary:</strong> Original RF data and calibration coefficients are unavailable for public verification. Later illustrative plots use synthetic traces.</p>
         <p class="research-result"><strong>Separate reproducible analysis:</strong> <a href="projects/vna.html#vna-twoport-diagnostics">Review synthetic S-matrix passivity and reciprocity checks</a> implemented after the Honors study. These are teaching calculations, not recovered VNA results.</p>
         <a href="projects/vna.html">Read Honors research case study <span aria-hidden="true">↗</span></a>
       </article>
-      <article class="research-study" id="propulsion-testing"><p class="research-meta">NASA Marshall · Internship engineering</p><h3>Contact mechanics and test software</h3><p>Model extraction-force contributions in non-nuclear wire and channel analogs and support repeatable testing.</p><p class="research-result"><strong>Evidence boundary:</strong> This is a description of analog test engineering, not a released dataset, nuclear-system design or flight-hardware validation.</p><a href="projects/contact-mechanics.html">Read case study and try a model <span aria-hidden="true">↗</span></a></article>
-      <article class="research-study" id="instron-processing"><p class="research-meta">NASA Marshall · Internship engineering</p><h3>Instron test-data automation</h3><p>Turn force-displacement CSV files into consistent, traceable analysis outputs for comparative test review.</p><p class="research-result"><strong>Evidence boundary:</strong> Internal test files and proprietary results are not distributed. This workflow is not an independently calibrated measurement method.</p><a href="projects/instron.html">Read case study and try a model <span aria-hidden="true">↗</span></a></article>
+      <article class="research-study" id="propulsion-testing"><p class="research-meta">NASA Marshall · Internship engineering</p><h3>Contact mechanics and test software</h3><p>Modeled extraction-force contributions in non-nuclear wire and channel analogs and built CAN motor control and automated test software.</p><p class="research-result"><strong>Evidence boundary:</strong> Analog test engineering, not nuclear-system design or flight-hardware validation.</p><a href="projects/contact-mechanics.html">Read case study and try a model <span aria-hidden="true">↗</span></a></article>
+      <article class="research-study" id="instron-processing"><p class="research-meta">NASA Marshall · Internship engineering</p><h3>Instron test-data automation</h3><p>Built Excel/VBA batch processing for force-displacement CSV files, statistical reporting and quality checks.</p><p class="research-result"><strong>Evidence boundary:</strong> Traceable analysis outputs; not an independently calibrated measurement method.</p><a href="projects/instron.html">Read case study and try a model <span aria-hidden="true">↗</span></a></article>
     </div>
     <div class="research-related-projects">
       <h3>Additional engineering case studies</h3>
@@ -190,28 +190,28 @@
     </div>
     <div class="research-evidence-crosswalk" id="research-evidence-crosswalk" aria-labelledby="research-evidence-crosswalk-title">
       <h3 id="research-evidence-crosswalk-title">How existing work informs the next research question</h3>
-      <p class="research-evidence-crosswalk__intro">Existing engineering work informs each proposed evaluation, not a reported experiment or NASA commitment.</p>
+      <p class="research-evidence-crosswalk__intro">These evaluations are proposed, not a reported experiment or NASA commitment.</p>
       <div class="research-evidence-crosswalk__grid">
         <article class="research-evidence-crosswalk__item">
           <h4>Manipulation geometry and robustness</h4>
-          <p><strong>Experience:</strong> <a href="projects/nasa.html">Robotic-arm feasibility</a> and <a href="projects/ur3e.html">group kinematic rank analysis</a> show how workspace assumptions and robot configuration constrain tasks.</p>
-          <p><strong>Open question:</strong> How reliably can tool motion be maintained as geometric assumptions and joint-state estimates become uncertain?</p>
-          <p><strong>Proposed evaluation:</strong> Compare baseline and estimation-informed control in a generic simulation using tool-pose error and failed-motion cases.</p>
+          <p><strong>Experience:</strong> <a href="projects/nasa.html">Robotic-arm feasibility</a> and <a href="projects/ur3e.html">group kinematic rank analysis</a> demonstrate how geometry and configuration constrain tasks.</p>
+          <p><strong>Open question:</strong> How does geometric or joint-state uncertainty affect tool motion?</p>
+          <p><strong>Proposed evaluation:</strong> Compare nominal and estimation-informed control using pose error and failed motions.</p>
         </article>
         <article class="research-evidence-crosswalk__item">
           <h4>Estimation under incomplete feedback</h4>
           <p><strong>Experience:</strong> <a href="projects/leg.html">Three-link simulation</a> illustrates model dependence; <a href="projects/controls.html">control laboratories</a> documented differences between modeled and measured responses.</p>
-          <p><strong>Open question:</strong> When do delayed or missing observations make model-based predictions unreliable?</p>
-          <p><strong>Proposed evaluation:</strong> Predeclare synthetic sensor-noise and dropout scenarios and compare estimation error, recovery rate and control constraints.</p>
+          <p><strong>Open question:</strong> When do delayed or missing observations undermine prediction?</p>
+          <p><strong>Proposed evaluation:</strong> Compare estimation error, recovery rate and constraint violations under synthetic noise and dropout.</p>
         </article>
         <article class="research-evidence-crosswalk__item">
           <h4>Trustworthy sensing and verification</h4>
-          <p><strong>Experience:</strong> <a href="#regolith-analysis">Regolith image analysis</a> and <a href="projects/vna.html">RF measurement methods</a> emphasize measurement processing and the need to separate illustrations from calibrated evidence.</p>
-          <p><strong>Open question:</strong> Which uncertainties dominate decisions when perception or contact signals are only partially observed?</p>
-          <p><strong>Proposed evaluation:</strong> Define traceable inputs, uncertainty assumptions and independent reference checks before claiming reliable task outcomes.</p>
+          <p><strong>Experience:</strong> <a href="#regolith-analysis">Regolith image analysis</a> and <a href="projects/vna.html">RF measurement methods</a> demonstrate the importance of processing and reference checks.</p>
+          <p><strong>Open question:</strong> Which uncertainties dominate decisions with incomplete sensing?</p>
+          <p><strong>Proposed evaluation:</strong> Use traceable inputs, disclosed uncertainty and independent reference checks.</p>
         </article>
       </div>
-      <p class="research-evidence-crosswalk__intro"><strong>Reproducible educational example:</strong> <a href="robotics-experiment.html">Explore a seeded planar three-link sensing experiment</a> that compares raw and smoothed synthetic observations across repeated trials, plots endpoint error, and exports numerical results. This is a separate teaching model, not a recovered result from the Honors research or physical robot testing.</p>
+      <p class="research-evidence-crosswalk__intro"><strong>Reproducible educational example:</strong> <a href="robotics-experiment.html">Explore a seeded planar three-link sensing experiment</a> with paired simulated trials, endpoint-error plots and CSV export. This separate teaching model does not use Honors or physical robot test data.</p>
     </div>
   
 <!-- media:future-robotics-context:start -->
@@ -224,7 +224,7 @@
   <section id="questions" class="research-section research-questions-section" aria-labelledby="questions-title">
     <div class="research-section-heading">
       <h2 id="questions-title">Questions that can be measured and tested.</h2>
-      <p>These questions outline experiments I would like to investigate; the measures below are proposed, not reported findings.</p>
+      <p>Proposed experiments and candidate measures.</p>
     </div>
     <div class="research-questions-grid">
       <article class="research-question">
@@ -252,18 +252,18 @@
   <section id="research-concept" class="research-section research-concept" aria-labelledby="research-concept-title">
     <div class="research-section-heading">
       <h2 id="research-concept-title">Manipulation with <em>incomplete feedback.</em></h2>
-      <p>A future, independently proposed simulation study, not a completed experiment.</p>
+      <p>Independent proposed simulation study, not a completed experiment.</p>
     </div>
     <div class="research-concept__intro">
-      <p><strong>Research question.</strong> Under simulated sensing uncertainty, can estimation-informed control reduce robotic end-effector tracking error or task failures compared with an otherwise comparable nominal controller?</p>
-      <p><strong>Evaluation principle.</strong> Report conditions where estimation helps and where model mismatch or delayed feedback limits its benefit. This independent study is separate from my NASA internship work.</p>
+      <p><strong>Research question.</strong> Can estimation-informed control reduce simulated end-effector tracking error or task failures under sensing uncertainty?</p>
+      <p><strong>Evaluation principle.</strong> Report where estimation helps and where model mismatch or delayed feedback limits its benefit.</p>
     </div>
     <div class="research-concept__grid">
-      <article><h3>Generic simulation</h3><p>Use a non-project-specific manipulator model with clearly disclosed assumptions. Introduce synthetic noise, delayed measurements, and intermittent feedback. Do not use or imply unreleased NASA geometry, test conditions, or data.</p></article>
-      <article><h3>Reference versus uncertainty-aware approach</h3><p>Compare a fixed-model control baseline with an estimation-informed alternative over the same predeclared tasks and disturbance cases. Report when either approach fails, not only when it succeeds.</p></article>
-      <article><h3>Quantitative evaluation plan</h3><p>Evaluate RMS and peak tool-position error, recovery rate following simulated feedback loss, constraint violations, and computation time. These are proposed metrics—not measured results or performance targets.</p></article>
+      <article><h3>Generic simulation</h3><p>Use a generic manipulator model with disclosed assumptions, synthetic noise, delays and intermittent feedback.</p></article>
+      <article><h3>Reference versus uncertainty-aware approach</h3><p>Compare a fixed-model baseline and estimation-informed control over identical tasks and disturbances; report successes and failures.</p></article>
+      <article><h3>Quantitative evaluation plan</h3><p>Proposed measures: RMS and peak tool-position error, recovery after feedback loss, constraint violations and computation time.</p></article>
     </div>
-    <div class="research-concept__boundary" role="note"><strong>Public-data boundary:</strong> The proposed simulation would use a generic manipulator model and synthetic sensing disturbances, not unreleased NASA geometry, data, or results. <a href="projects/nasa.html">See the NASA case study and affiliation statement</a>. <a href="https://github.com/EngrKailani/engrkailani.github.io/blob/main/docs/independent-space-robotics-study-protocol.md" target="_blank" rel="noopener noreferrer">Read the proposed independent experiment protocol</a>, including comparison baselines, candidate metrics, and release criteria. The protocol is not a completed research result.</div>
+    <div class="research-concept__boundary" role="note"><strong>Public-data boundary:</strong> This independent study uses no unreleased NASA geometry, test conditions, data or results (the simulation is proposed). <a href="projects/nasa.html">See the NASA case study and affiliation statement</a>. <a href="https://github.com/EngrKailani/engrkailani.github.io/blob/main/docs/independent-space-robotics-study-protocol.md" target="_blank" rel="noopener noreferrer">Read the proposed independent experiment protocol</a>, including comparison baselines, candidate metrics, and release criteria.</div>
   </section>
 
   <section class="research-next" aria-labelledby="research-next-title">
@@ -272,7 +272,7 @@
   </section>
 </main>
 <footer class="research-footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="projects/index.html">Projects</a><a href="research.html">Research</a><a href="resume.html">CV &amp; Résumé</a><a href="workbench.html">Engineering demos</a><a href="#research-main">Back to top</a></nav></div></footer>
-<script src="print-document.js?v=e1c3fa873d" defer></script>
+<script src="print-document.js?v=9faffe9cf5" defer></script>
 <script src="reference-images.js?v=eac13c406c" defer></script>
 <script src="portfolio-reading.js?v=86d6b13158" defer></script>
 </body>
