@@ -16,7 +16,7 @@ function card(p){const e=escapeHtml;return `        <article class="work-card${p
         </article>`}
 function syncFeatured(mode='--check'){
   const projects=JSON.parse(fs.readFileSync(path.join(root,'data/featured-projects.json'),'utf8'));
-  if(projects.length!==4 || new Set(projects.map(p=>p.href)).size!==4)throw Error('Expected four unique featured projects');
+  if(projects.length!==3 || new Set(projects.map(p=>p.href)).size!==3)throw Error('Expected three unique featured projects');
   for(const p of projects){
     const dest=p.href.split('#')[0];
     if(!fs.existsSync(path.join(root,dest))||!fs.existsSync(path.join(root,p.image)))throw Error('Missing featured project asset: '+p.title);

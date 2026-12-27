@@ -177,3 +177,48 @@ body.cosmic-home #selected-work .work-card>figure img{display:block;width:100%;h
 .cosmic-home .about-grid .skill-list { margin-top: 0; }
 .cosmic-home .contact-section h2 { margin-top: 0; }
 .cosmic-home .work-card .case-link { text-underline-offset: .18em; }
+
+/* Homepage only: compact, research-first layout. Shared pages retain their existing styles. */
+@media screen {
+ body.portfolio-home #main .hero-grid{grid-template-columns:minmax(0,1.65fr) minmax(200px,.65fr);gap:clamp(24px,5vw,64px);padding-block:clamp(36px,5vw,64px)}
+ body.portfolio-home #main .hero h1{font-size:clamp(2.65rem,4.8vw,4.2rem);line-height:1.1;max-width:17ch;margin-bottom:16px}
+ body.portfolio-home #main .hero-lead{line-height:1.65;margin-bottom:18px;max-width:65ch}
+ body.portfolio-home #main .hero-photo{max-width:260px;margin:0 auto}
+ body.portfolio-home #main .hero-photo img{height:auto;max-height:340px;object-fit:contain;filter:none;mix-blend-mode:normal;opacity:1;transform:none}
+ body.portfolio-home #main .hero-photo::before{inset:-12px}
+ body.portfolio-home #main .hero-photo::after{top:-20px;right:-13px}
+ body.portfolio-home #main .hero-photo figcaption{margin-top:9px}
+ body.portfolio-home #main .hero-secondary{color:#f3e3f1;font-size:.93rem;margin:12px 0 0}
+ body.portfolio-home #main .hero-secondary a{color:#ffecf8;text-underline-offset:.2em}
+ body.portfolio-home #main .hero .button-row{margin-top:18px}
+ body.portfolio-home #main .section{padding-block:clamp(36px,4.8vw,66px)}
+ body.portfolio-home #main .section-head{margin-bottom:20px}
+ body.portfolio-home #selected-work .work-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+ body.portfolio-home #selected-work .work-card{height:100%;min-width:0}
+ body.portfolio-home #selected-work .work-card>figure{height:clamp(160px,16vw,220px);min-height:0;overflow:hidden;background:#f2f2f2}
+ body.portfolio-home #selected-work .work-card>figure img{object-fit:contain;height:100%;filter:none;mix-blend-mode:normal;opacity:1}
+ body.portfolio-home #selected-work .work-card .work-card-content{padding:20px;gap:6px}
+ body.portfolio-home #selected-work .work-card .work-result{border:0;padding-top:0;font-size:.88rem;line-height:1.5}
+ body.portfolio-home #selected-work .work-card .work-overview{line-height:1.5;margin-bottom:6px}
+ body.portfolio-home #selected-work .recent-work-disclosure{margin-top:20px;border-top:1px solid var(--cosmic-line)}
+ body.portfolio-home #selected-work .recent-work-disclosure>summary{cursor:pointer;padding:12px 0;color:var(--cosmic-accent);font-weight:600}
+ body.portfolio-home #selected-work .portfolio-download-link{color:var(--cosmic-accent);font-weight:600;text-underline-offset:3px}
+ body.portfolio-home .home-visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media screen and (max-width:980px){
+ body.portfolio-home #selected-work .work-grid{grid-template-columns:1fr}
+ body.portfolio-home #selected-work .work-card>figure{height:200px}
+}
+@media screen and (max-width:780px){
+ body.portfolio-home #main .hero-grid{grid-template-columns:1fr;gap:26px;padding-block:36px}
+ body.portfolio-home #main .hero h1{font-size:clamp(2.2rem,8.5vw,3.35rem);max-width:19ch}
+ body.portfolio-home #main .hero-photo{max-width:200px}
+ body.portfolio-home #main .hero-photo img{max-height:266px}
+ body.portfolio-home #main .hero .button-row .button{flex:1 1 100%;padding:11px 16px}
+}
+@media screen and (max-width:420px){
+ body.portfolio-home #selected-work .work-card>figure{height:170px}
+ body.portfolio-home #selected-work .work-card .work-card-content{padding:16px}
+ body.portfolio-home #main .hero-photo{max-width:170px}
+ body.portfolio-home #main .hero-photo img{max-height:226px}
+}

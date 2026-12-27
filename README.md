@@ -12,7 +12,7 @@ A public engineering portfolio documenting NASA internship work, faculty-mentore
 | Searchable archive of 16 project case studies plus four additional CV/résumé project briefs | `projects/index.html`, `projects/*.html` |
 | Research focus, documented investigations, industry papers, and proposed studies | `research.html` |
 | Academic CV and downloadable PDF | `academic-cv.html`, `assets/Kailani_Alarcon_CV.pdf` |
-| Current web résumé, print-to-PDF and earlier public PDF | `resume.html`, `assets/Kailani_Alarcon_Master_Resume.pdf` |
+| Current web résumé, print-to-PDF and research résumé PDF | `resume.html`, `assets/Kailani_Alarcon_Public_Resume.pdf` |
 | Optional browser-only interactive models | `workbench.html`, `workbench.js` |
 | Reproducible synthetic sensing and robotics trial experiment | `robotics-experiment.html`, `robotics-experiment-model.js`, `robotics-experiment.js` |
 | Custom not-found page | `404.html` |
@@ -45,7 +45,7 @@ Run `npm run check:visual` only when two preview servers are available at `SITE_
 
 Published homepage styles use `professional-home.css` and `cosmic-theme.css`. The old generated `home-css-*.css` slices were not loaded by any published page and are no longer produced by `build-css.js`. The unreferenced `critical-home.css` and `projects-menu.css` assets were also retired. This removes unused repository assets, **not a measured reduction in visitors' transfer size**.
 
-The nine authored source stylesheets in `build-css.js` still rebuild the legacy `portfolio.css` bundle. The project archive and 16 case studies now load **`portfolio-projects.css`**, built from only five of those sources (`styles.css`, `enhancements.css`, `engineering.css`, `case-studies.css`, and `project-pages.css`) in their original cascade order. The dedicated project bundle excludes bookshelf, ambient, botanical, and homepage UX styles. The unchanged homepage continues to load its smaller standalone stylesheets. Do not remove source files needed to reproduce either bundle. Flagship technical notes retain their page-scoped stylesheet. CSS and JS asset URLs use Git blob SHA cache fingerprints, enforced by CI.
+The nine authored source stylesheets in `build-css.js` still rebuild the legacy `portfolio.css` bundle. The project archive and 16 case studies now load **`portfolio-projects.css`**, built from only five of those sources (`styles.css`, `enhancements.css`, `engineering.css`, `case-studies.css`, and `project-pages.css`) in their original cascade order. The dedicated project bundle excludes bookshelf, ambient, botanical, and homepage UX styles. The compact homepage loads its foundation, shared space theme and shared design styles; unused gallery/preview assets are excluded from that page. Do not remove source files needed to reproduce either bundle. Flagship technical notes retain their page-scoped stylesheet. CSS and JS asset URLs use Git blob SHA cache fingerprints, enforced by CI.
 
 **Performance scope:** The project CSS source shrinks from roughly 127.7 KB to 53.3 KB of uncompressed bytes before transfer compression, a reduction of about 58% for that single stylesheet. These are file sizes, not Lighthouse or real-user speed claims; the full CSS bundle remains in the repository for reproducibility. Browser and Lighthouse audits cover layout, dark-mode readability, and measured performance.
 
@@ -109,7 +109,7 @@ The repository's GitHub Actions workflows test internal links, project-to-projec
 - Distinguish preliminary NASA engineering assessments from qualification results; keep NASA affiliation and image disclaimers.
 - Keep student projects and synthetic workbench models clearly distinguished from flight or clinically validated hardware.
 - Publish only materials and photos authorized for public release. Do not commit private NASA or employer information, transcripts, or internal reports.
-- Project media need a visible provenance label. Use original project images only with publication clearance; describe illustrative or synthetic figures as such. The four featured project images are labeled accordingly.
+- Project media need a visible provenance label. Use original project images only with publication clearance; describe illustrative or synthetic figures as such. The three featured project images are labeled accordingly.
 - Avoid committing unapproved employer CAD, lab hardware photos, and screenshots showing internal file paths. Previously published technical photos were removed from the current branch; Git history and caches may still retain older copies. Git history cleanup requires a separate coordinated review.
 - Keep archive keyword metadata grounded in the documented case-study technologies. Search matches multiple terms in any order; category counts reflect the search across all 20 entries, independent of the selected category. The archive's section shortcuts show only sections with visible results, while leaving the selected filter and URL query unchanged. Use the **Copy view link** control to share an active search and category.
 - Link directly to a project repository only when it is already public and verified to match the project. A source link establishes code availability, not hardware validation or authorization to reuse third-party materials.
@@ -118,7 +118,7 @@ The repository's GitHub Actions workflows test internal links, project-to-projec
 - Lead the Research page with documented engineering experience before proposed doctoral directions. Keep completed evidence, publications, and future study questions distinct.
 - Use the same six evidence-summary facets on all 16 project case studies: Problem, My contribution, Engineering tools, Validation method, Documented result, and Limitations. Use one reading-navigation bar, and make results and evidence limitations visually distinct. On flagship cases, link to inspectable source files or labeled conceptual figures without implying hardware validation.
 - Keep the NASA case study concise and avoid public numerical NASA project specifics.
-- Keep the HTML résumé and manually maintained academic CV current. Review any replacement PDFs and public project descriptions for NASA public-release compliance; retain the earlier public résumé PDF as a clearly labeled archive until a reviewed replacement is available.
+- Keep the HTML résumé and manually maintained academic CV current. Review any replacement PDFs and public project descriptions for NASA public-release compliance; replace stale public document links with the current reviewed résumé.
 - Never restore retired résumé/CV generators or diagrams containing project-specific NASA figures. The static checker rejects those legacy assets and the previously published PDF binaries.
 - For changes, use a branch, inspect the diff, run checks, merge a pull request, and confirm the GitHub Pages deployment.
 
@@ -150,11 +150,11 @@ The standalone [planar 3R sensing experiment](robotics-experiment.html) extends 
 - Identical seed, noise, smoothing weight, and sample count produce the same generated observations and computed statistics.
 - This is a new explanatory simulation, **not** recovered Honors research data, a validated UR3e robot model, NASA work, or hardware sensor measurements. Findings apply to the specified idealized model only.
 
-The homepage keeps four featured projects. Secondary work is available in compact links and the archive. The experimental page is linked separately to avoid representing the educational demo as additional completed faculty-mentored research.
+The homepage prioritizes three projects: NASA arm feasibility, regolith computer vision, and a separately labeled independent educational simulation. Secondary work remains accessible through the expandable list and full archive.
 
 ## Homepage project maintenance
 
-Edit `data/featured-projects.json` and run `node scripts/featured-projects.js --write` to regenerate the four static homepage cards. The static checker validates the generated markup and verifies that linked pages and images exist. This keeps HTML crawlable and usable without JavaScript. Project-page navigation and the full directory remain unchanged. Avoid decorative overlines and repeated taglines; preserve factual provenance captions. See `docs/independent-robotics-plan.md` for a proposed project roadmap and `docs/portfolio-evidence-checklist.md` for collecting original evidence before publication.
+Edit `data/featured-projects.json` and run `node scripts/featured-projects.js --write` to regenerate the three static homepage cards. The static checker validates the generated markup and verifies that linked pages and images exist. This keeps HTML crawlable and usable without JavaScript. Project-page navigation and the full directory remain unchanged. Avoid decorative overlines and repeated taglines; preserve factual provenance captions. See `docs/independent-robotics-plan.md` for a proposed project roadmap and `docs/portfolio-evidence-checklist.md` for collecting original evidence before publication.
 
 ## Navigation and photo spaces
 
@@ -166,7 +166,7 @@ Reference imagery is limited to attributed context on the relevant NASA project 
 
 Case studies use their existing anchor-based contents navigation with a compact desktop sticky reading bar. Images in configured galleries open in an accessible preview with next/previous, zoom, Escape and a direct original-source link. No-JavaScript visitors retain the original links. Run `npm run check:reference-images` to review remote image availability (a network or access block is reported for review rather than a claim that the source is broken). The scheduled external-link workflow saves that report. Research is grouped into completed work, publications and presentations, and future interests. Existing technical claims and original document files are preserved.
 
-The current two-page public graduate research résumé (`assets/Kailani_Alarcon_Public_Resume.pdf`) is downloadable from the résumé page. It summarizes graduate education, research, publications, engineering projects, and skills within the public-release boundaries. The public PDF omits the personal phone number. The original academic CV and earlier master résumé are preserved unchanged. Update the research résumé PDF only after reviewing public-release boundaries and rendering the new pages; never replace it with private project notes.
+The current two-page public graduate research résumé (`assets/Kailani_Alarcon_Public_Resume.pdf`) is downloadable from the résumé page. It summarizes graduate education, research, publications, engineering projects, and skills within the public-release boundaries. The public PDF omits the personal phone number. The three-page public academic CV is updated December 2026 and omits the personal phone number and internal NASA details. The retired master résumé URL serves a byte-identical copy of the current public résumé for backward compatibility; the older document is no longer linked or served by the current site. Keep private master copies outside the public repository. Update the research résumé PDF only after reviewing public-release boundaries and rendering the new pages; never replace it with private project notes.
 
 ## Shared visual system
 

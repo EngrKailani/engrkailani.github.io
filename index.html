@@ -17,16 +17,14 @@
   <meta name="twitter:image" content="https://kailanialarcon.com/social/portfolio.png">
   <title>Kailani Alarcon | Space Robotics & Electrical Engineering</title>
   <script>try{const theme=localStorage.getItem('kailani-theme');document.documentElement.dataset.theme=theme==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
-  <link rel="stylesheet" href="professional-home.css?v=5e80dedeb8">
+  <link rel="stylesheet" href="professional-home.css?v=a60884fc61">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Kailani P. Alarcon","url":"https://kailanialarcon.com/","jobTitle":"Electrical engineering graduate student","alumniOf":{"@type":"CollegeOrUniversity","name":"University of Nevada, Reno"},"knowsAbout":["Space robotics","Robotic manipulation","Control systems","Embedded systems","Experimental validation"],"sameAs":["https://github.com/EngrKailani","https://www.linkedin.com/in/kailani-alarcon/"]}
   </script>
 <link rel="stylesheet" href="cosmic-theme.css?v=5ec1d70a13">
-<link rel="stylesheet" href="portfolio-reading.css?v=457c7b345a">
 <link rel="stylesheet" href="site-design.css?v=9b480a7f06">
-<link rel="stylesheet" href="visual-portfolio.css?v=e5c0c4895f">
 </head>
-<body class="cosmic-home">
+<body class="cosmic-home portfolio-home">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="cosmic-site-header">
   <nav class="cosmic-site-nav" aria-label="Main navigation">
@@ -59,13 +57,12 @@
       <div class="hero-intro">
 
         <h1 id="hero-title">Engineering reliable robots for <span class="hero-highlight">worlds beyond ours.</span></h1>
-        <p class="hero-lead">Hi, I’m Kailani, an electrical engineering graduate student at UNR and former NASA Marshall intern. My engineering work spans robotics, computer vision and testing. I plan to pursue doctoral research in perception and contact-aware control for space operations.</p>
-        <p class="hero-personal">As a child, I considered knowing everything as a perfectly reasonable ambition. The universe, unfortunately, turned out to be rather gargantuan.</p>
+        <p class="hero-lead">I’m Kailani, an electrical engineering M.S. student at the University of Nevada, Reno and former NASA Marshall intern. My engineering work spans robotics, computer vision and testing. I plan to pursue doctoral research in perception and contact-aware control for space operations.</p>
         <div class="button-row">
-          <a class="button button-primary" href="#selected-work">View projects</a>
-          <a class="button button-outline" href="academic-cv.html">Academic CV</a>
-          <a class="button button-outline" href="research.html">Research</a>
+          <a class="button button-primary" href="research.html">Research portfolio</a>
+          <a class="button button-outline" href="assets/Kailani_Alarcon_Public_Resume.pdf" download>Download research résumé (PDF)</a>
         </div>
+        <p class="hero-secondary"><a href="#selected-work">View projects</a> · <a href="academic-cv.html">Academic CV</a></p>
         
       </div>
       <figure class="hero-photo">
@@ -81,20 +78,20 @@
         <div>
 
           <h2 id="selected-title">Selected projects</h2>
-          <p>Getting something to move is satisfying. Getting it to move the way you intended is an entirely different achievement.</p>
+          <p>Selected engineering contributions and a reproducible educational simulation.</p>
         </div>
         <div><a href="projects/index.html" aria-label="Browse the full engineering project archive">Browse all projects</a><p><a class="portfolio-download-link" href="selected-portfolio.html">Printable portfolio</a></p></div>
       </div>
 
       <div class="work-grid">
       <!-- featured-projects:start -->
-        <article class="work-card work-card--spotlight">
+        <article class="work-card">
           <figure><img class="fit-contain" src="projects/nasa-figures/robotic-arm-geometry.svg" alt="Generic illustration of a robotic arm within a conceptual enclosure, not NASA hardware geometry" width="1200" height="760" loading="lazy" decoding="async"><figcaption class="work-media-note">Generic schematic</figcaption></figure>
           <div class="work-card-content">
             <p class="project-meta">NASA Marshall · Space robotics</p>
             <h3><a href="projects/nasa.html">High-vacuum robotic manipulation</a></h3>
-            <p class="work-overview"><strong>My contribution:</strong> Mapped requirements, analyzed workspace and loads, and prepared ROS 2/MoveIt 2 simulation.</p>
-            <p class="work-result"><strong>Outcome:</strong> Feasibility assessment and verification plan; no vacuum qualification.</p>
+            <p class="work-overview"><strong>My contribution:</strong> Defined requirements, evaluated workspace and loads, and prepared ROS 2/MoveIt 2 simulations.</p>
+            <p class="work-result"><strong>Outcome:</strong> Feasibility and verification planning, not vacuum qualification.</p>
             <a class="case-link" href="projects/nasa.html">Explore case study <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -104,46 +101,37 @@
           <div class="work-card-content">
             <p class="project-meta">NASA Marshall · Computer vision</p>
             <h3><a href="projects/regolith.html">Lunar-regolith computer vision</a></h3>
-            <p class="work-overview"><strong>My contribution:</strong> Built Fiji/ImageJ and Python pipelines for image correction, segmentation and particle metrology.</p>
-            <p class="work-result"><strong>Outcome:</strong> Repeatable contamination metrics and QC reports; no public NASA data.</p>
+            <p class="work-overview"><strong>My contribution:</strong> Built Fiji/ImageJ and Python workflows for segmentation and particle metrology.</p>
+            <p class="work-result"><strong>Outcome:</strong> Repeatable contamination metrics and quality checks; original NASA data are not public.</p>
             <a class="case-link" href="projects/regolith.html">Explore case study <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
         <article class="work-card">
-          <figure><img class="fit-contain" src="projects/directory-thumbnails/contact-method.svg" alt="Generic schematic of force sensing, a specimen and an actuator connected to a computer; not project-specific hardware" width="960" height="540" loading="lazy" decoding="async"><figcaption class="work-media-note">Generic schematic</figcaption></figure>
+          <figure><img class="fit-contain" src="assets/robotics-experiment-preview.webp" alt="Synthetic planar position plot comparing the true target, noisy measurement and smoothed inverse-kinematics endpoint" width="960" height="466" loading="lazy" decoding="async"><figcaption class="work-media-note">Synthetic simulation output</figcaption></figure>
           <div class="work-card-content">
-            <p class="project-meta">NASA Marshall · Test engineering</p>
-            <h3><a href="projects/contact-mechanics.html">Contact mechanics and experimental test software</a></h3>
-            <p class="work-overview"><strong>My contribution:</strong> Modeled extraction forces and built CAN motor control and automated test tools.</p>
-            <p class="work-result"><strong>Outcome:</strong> Repeatable test workflow and force models; no public test results.</p>
-            <a class="case-link" href="projects/contact-mechanics.html">Explore case study <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="work-card">
-          <figure><img class="fit-contain" src="projects/directory-thumbnails/leg.svg" alt="Schematic illustration of a modeled three-link leg" width="960" height="540" loading="lazy" decoding="async"><figcaption class="work-media-note">Model schematic</figcaption></figure>
-          <div class="work-card-content">
-            <p class="project-meta">UNR · Faculty-mentored Honors research</p>
-            <h3><a href="projects/leg.html">Three-link leg dynamics and simulation</a></h3>
-            <p class="work-overview"><strong>My contribution:</strong> Developed a MATLAB model of three-link leg kinematics and partial joint torque.</p>
-            <p class="work-result"><strong>Outcome:</strong> Position, velocity and torque terms; no full inverse dynamics or measured gait.</p>
-            <a class="case-link" href="projects/leg.html">Explore case study <span aria-hidden="true">→</span></a>
+            <p class="project-meta">Independent educational simulation</p>
+            <h3><a href="robotics-experiment.html">Sensing uncertainty in a three-link robot</a></h3>
+            <p class="work-overview"><strong>My contribution:</strong> Built a seeded simulation comparing raw and smoothed position feedback using paired trials.</p>
+            <p class="work-result"><strong>Outcome:</strong> Reproducible synthetic error metrics and CSV exports, not physical robot validation.</p>
+            <a class="case-link" href="robotics-experiment.html">Run the experiment <span aria-hidden="true">→</span></a>
           </div>
         </article>
       <!-- featured-projects:end -->
       </div>
 
       <details class="recent-work-disclosure"><summary>More engineering projects</summary><section class="recent-work" aria-labelledby="recent-work-title">
-        <h3 id="recent-work-title">More engineering projects</h3>
+        <h3 id="recent-work-title" class="home-visually-hidden">More engineering projects</h3>
         <div class="recent-work-grid">
+          <article><h4><a href="projects/leg.html">Three-link leg dynamics</a></h4><p>Faculty-mentored Honors research; partial torque, no full inverse dynamics.</p></article>
+          <article><h4><a href="projects/contact-mechanics.html">Contact mechanics and test software</a></h4><p>NASA analog testing and automation.</p></article>
           <article><h4><a href="projects/ur3e.html">UR3e manipulator kinematics</a></h4><p>Team kinematics and singularities.</p></article>
           <article><h4><a href="projects/vna.html">Virtual network analyzer</a></h4><p>Honors research; independently tested two-port checks.</p></article>
           <article><h4><a href="projects/thermal.html">Thermal controller and logger</a></h4><p>Public source; trend-label edge cases.</p></article>
           <article><h4><a href="projects/instron.html">Instron data automation</a></h4><p>Force data and friction metrics.</p></article>
         </div>
       </section></details>
-      <p class="archive-link"><a href="robotics-experiment.html">Run an interactive robotics experiment</a> with reproducible synthetic data, or explore <a href="projects/index.html?area=source">projects with public code</a> in the <a href="projects/index.html">full archive</a>.</p>
+      <p class="archive-link"><a href="robotics-experiment.html">Run the robotics experiment</a>, explore <a href="projects/index.html?area=source">projects with public code</a>, or browse <a href="projects/index.html#additional-project-briefs">additional project briefs</a>.</p>
     </div>
   </section>
 
@@ -152,14 +140,12 @@
       <div>
 
         <h2 id="research-title">Research interests</h2>
-        <p>I want astronauts to have dependable robotic colleagues. Unfortunately, the universe is under no obligation to make sensors reliable or surfaces cooperative.</p>
+        <p>I want astronauts to have dependable robotic colleagues, even when sensor feedback and contact conditions are uncertain.</p>
         <p>These directions are research goals, not completed experiments.</p>
         <div class="research-links">
-          <a href="research.html">Research experience and interests →</a>
+          <a href="research.html#directions">Research directions →</a>
           <a href="research.html#writing">Publications and posters →</a>
-          <a href="projects/index.html?area=research">Faculty-mentored projects →</a>
-          <a href="projects/index.html#additional-project-briefs">Additional projects →</a>
-          <a href="academic-cv.html">Academic CV →</a>
+          <a href="projects/index.html?area=research">Faculty-mentored research →</a>
         </div>
       </div>
       <div>
@@ -179,21 +165,25 @@
       <div class="section-head">
         <div>
 
-          <h2 id="experience-title">Engineering experience</h2>
+          <h2 id="experience-title">Education &amp; experience</h2>
           
         </div>
       </div>
       <div class="experience-list">
         <div class="experience-row">
-          <p class="experience-date">Fall 2026</p>
+          <p class="experience-date">Fall 2026 to May 2028 (expected)</p>
+          <div class="experience-copy"><h3>University of Nevada, Reno</h3><p class="organization">M.S. in Electrical Engineering</p><p>B.S. in Electrical Engineering (Aug. 2026), Honors Baccalaureate and Mathematics minor.</p></div>
+        </div>
+        <div class="experience-row">
+          <p class="experience-date">Aug. to Dec. 2026</p>
           <div class="experience-copy">
             <h3>NASA Marshall Space Flight Center</h3>
             <p class="organization">OSTEM Intern · Huntsville, Alabama</p>
-            <p>Robotic-arm feasibility, regolith image analysis and test automation. <a href="resume.html#resume-nasa">View internship contributions</a>. Independent portfolio summary, not official NASA findings.</p>
+            <p>Robotic-arm feasibility, regolith image analysis and test automation. <a href="resume.html#resume-nasa">Internship contributions</a>.</p>
           </div>
         </div>
         <div class="experience-row">
-          <p class="experience-date">Sep 2023 – Aug 2026</p>
+          <p class="experience-date">Sep. 2023 to Aug. 2026</p>
           <div class="experience-copy">
             <h3>LUX Dynamics</h3>
             <p class="organization">Product Development Intern · Reno, Nevada</p>
@@ -201,7 +191,7 @@
           </div>
         </div>
         <div class="experience-row">
-          <p class="experience-date">Aug 2024 – May 2026</p>
+          <p class="experience-date">Aug. 2024 to May 2026</p>
           <div class="experience-copy">
             <h3>University of Nevada, Reno</h3>
             <p class="organization">Engineering Peer Tutor · Reno, Nevada</p>
@@ -216,8 +206,8 @@
   <section class="section section-soft" id="about" aria-labelledby="about-title">
     <div class="container">
       <h2 id="about-title">About me</h2>
-      <p>I am a learner before I am an engineer. I love science fiction, Spider-Man, and teaching. My ambitions involve space and, eventually, a classroom of my own.</p>
-      <div class="research-links"><a href="about.html">More about me →</a><a href="resume.html#resume-education">Education →</a></div>
+      <p>I am a learner before I am an engineer. I love science fiction, Spider-Man and teaching. As a child I considered knowing everything a reasonable ambition; the universe turned out to be rather gargantuan.</p>
+      <div class="research-links"><a href="about.html">More about me →</a></div>
     </div>
   </section>
 
@@ -237,6 +227,5 @@
 
 <footer class="site-footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="projects/index.html">Projects</a><a href="research.html">Research</a><a href="resume.html">CV &amp; Résumé</a><a href="workbench.html">Engineering demos</a><a href="#main">Back to top</a></nav></div></footer>
 <script src="unified-theme.js?v=83cfaac609" defer></script>
-<script src="portfolio-reading.js?v=86d6b13158" defer></script>
 </body>
 </html>
