@@ -25,6 +25,8 @@ async function theme(page,expected){
   assert(box&&box.width>=44&&box.height>=44,'appearance control must have a 44px target');
 }
 async function snap(page){
+  // Wait for the next two rendered frames so native controls and fonts settle.
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   return page.evaluate(()=>{
     const sel='main, main h1,main h2,main h3,main a[href],main input,main button,main select,main textarea,main summary,main img,main canvas,main iframe,.cosmic-site-header,.cosmic-site-brand,.cosmic-shared-toggle,.cosmic-desktop-links a,.cosmic-mobile-menu summary,.cosmic-mobile-links a,.site-shared-footer';
     const round=n=>Math.round(n*10)/10;
@@ -45,7 +47,8 @@ async function snap(page){
         image:isImg?[c.filter,c.mixBlendMode,c.opacity,c.objectFit]:null
       };
     });
-    return {nodes,mainText:document.querySelector('main')?.innerText,hash:location.hash,
+    const diagnostics=[...document.querySelectorAll('main,main *')].map(el=>{const r=el.getBoundingClientRect(),c=getComputedStyle(el);return {name:el.tagName+' '+(el.id||el.getAttribute('class')||el.textContent.trim().slice(0,35)),height:round(r.height),style:[c.display,c.height,c.lineHeight,c.marginTop,c.marginBottom,c.paddingTop,c.paddingBottom,c.borderTopWidth,c.borderBottomWidth]};});
+    return {nodes,diagnostics,mainText:document.querySelector('main')?.innerText,hash:location.hash,
       width:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth};
   });
 }
@@ -105,7 +108,11 @@ async function navContrast(page){
           await theme(page,'dark');
           await navContrast(page);
           const dark=await snap(page);
-          compare(light,dark);
+          try{compare(light,dark)}catch(error){
+            const differences=light.diagnostics.flatMap((x,i)=>{const y=dark.diagnostics[i];return y&&Math.abs(x.height-y.height)>0.2?[{light:x,dark:y}]:[];});
+            console.error('Height diagnostics:',JSON.stringify(differences.slice(0,20)));
+            throw error;
+          }
           assert(await page.locator(toggleSelector).evaluate(el=>document.activeElement===el),'keyboard focus lost');
           await page.locator(toggleSelector).press('Space');
           await theme(page,'light');
