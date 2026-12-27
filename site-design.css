@@ -211,3 +211,80 @@
  .cosmic-site-header .cosmic-site-brand::before{pointer-events:none}
  :root[data-theme] .cosmic-site-header .cosmic-site-brand:hover{color:var(--cosmic-accent)!important;text-decoration:underline;text-underline-offset:4px}
 }
+
+/* Shared night-sky page introductions.
+   All five top-level destinations use the same full-width band and content grid.
+   Supporting technical pages use the same palette in a compact title band. */
+@media screen{
+ :root{
+  --site-sky:radial-gradient(circle at 14px 18px,rgba(255,240,245,.50) 1px,transparent 1.7px),
+   radial-gradient(circle at 73px 61px,rgba(234,215,245,.43) .85px,transparent 1.6px),
+   radial-gradient(circle at 112px 35px,rgba(243,213,231,.37) .75px,transparent 1.55px),
+   radial-gradient(circle at 103% 16%,transparent 0 196px,#f4c5dd24 197px,transparent 198px 273px,#f4c5dd14 274px,transparent 275px),
+   radial-gradient(ellipse at 82% 20%,#7a406b71,transparent 47%),
+   radial-gradient(ellipse at 8% 92%,#7a28534a,transparent 55%),
+   linear-gradient(115deg,#17152d,#261b3f 62%,#3d254d);
+  --site-sky-size:159px 133px,211px 187px,289px 251px,100% 100%,100% 100%,100% 100%,100% 100%;
+  --site-sky-ink:#fffbff;
+  --site-sky-muted:#f3e3f1;
+  --site-sky-accent:#f8c3df;
+  --site-band-title:clamp(2rem,3.8vw,3.15rem);
+ }
+ :root[data-theme] body main.site-page-shell{width:100%;max-width:none;margin:0;padding:0;background:var(--cosmic-bg);display:block}
+ :root[data-theme] body .site-intro-band{width:100%;background-image:var(--site-sky);background-size:var(--site-sky-size);background-repeat:repeat,repeat,repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-color:#261b3f;color:var(--site-sky-ink);border-bottom:1px solid var(--cosmic-line)}
+ :root[data-theme] body .site-intro-inner,
+ :root[data-theme] body main.site-page-shell .site-page-body{width:min(var(--site-width),calc(100% - 2 * var(--site-gutter)));max-width:none;margin-inline:auto;box-sizing:border-box;min-width:0}
+ :root[data-theme] body .site-intro-inner{padding-block:clamp(24px,3.6vw,42px);min-height:200px;display:flex;flex-direction:column;justify-content:center}
+ :root[data-theme] body main.site-page-shell .site-page-body{padding-block:clamp(24px,3.5vw,42px)}
+ :root[data-theme] body .site-intro-band :is(.research-hero,.detail-heading,.site-page-heading){
+  margin:0;padding:0;border:0;background:transparent;border-radius:0;box-shadow:none;color:var(--site-sky-ink);width:100%;max-width:none
+ }
+ :root[data-theme] body .site-intro-band :is(h1,.pdf-top h1){color:var(--site-sky-ink);font-family:var(--site-heading-font);font-weight:600;font-size:var(--site-band-title);line-height:1.15;letter-spacing:-.035em;margin:0 0 12px;text-wrap:balance;max-width:29ch}
+ :root[data-theme] body .site-intro-band :is(p,.research-deck,.pdf-summary,.about-intro){color:var(--site-sky-muted);font-size:1rem;line-height:1.7;max-width:75ch;margin:0}
+ :root[data-theme] body .site-intro-band :is(.research-breadcrumb,.directory-breadcrumb){margin:0 0 12px;padding:0;font-size:.8rem;color:var(--site-sky-muted);gap:8px}
+ :root[data-theme] body .site-intro-band :is(.research-breadcrumb,.directory-breadcrumb) :is(a,span){color:var(--site-sky-muted)}
+ :root[data-theme] body .site-intro-band a:not(.pdf-actions a){color:var(--site-sky-accent);text-underline-offset:3px}
+ :root[data-theme] body .site-intro-band a:not(.pdf-actions a):hover{color:#fff}
+ :root[data-theme] body.research-page #research-main .site-intro-band .research-hero{padding:0;gap:clamp(20px,4vw,44px);grid-template-columns:minmax(0,1.65fr) minmax(180px,.65fr)}
+ :root[data-theme] body.research-page #research-main .site-intro-band .research-hero-visual{width:100%;max-width:260px;justify-self:end;background:transparent;border:0;border-radius:4px;box-shadow:none;padding:0;color:var(--site-sky-muted)}
+ :root[data-theme] body.research-page #research-main .site-intro-band .research-hero-visual::before{display:none}
+ :root[data-theme] body .site-intro-band .pdf-top{margin-bottom:8px;align-items:center}
+ :root[data-theme] body .site-intro-band .pdf-actions{margin:6px 0 10px}
+ :root[data-theme] body .site-intro-band .pdf-actions a:first-child{background:#f6c9e2;color:#2a1c35;border-color:#f6c9e2}
+ :root[data-theme] body .site-intro-band .pdf-actions a:not(:first-child),:root[data-theme] body .site-intro-band .resume-print{background:transparent;color:#fff8fc;border-color:#dca5c8;box-shadow:none}
+ :root[data-theme] body .site-intro-band .pdf-actions a:hover{filter:none;background:#ffe6f3;color:#2a1c35}
+ :root[data-theme] body .site-intro-band .resume-print:hover{background:#fff1fb1f;color:#fff}
+ :root[data-theme] body .site-intro-band .document-links{margin:0 0 10px}
+ :root[data-theme] body .site-intro-band :is(a,button):focus-visible,:root[data-theme] body .site-intro-heading :is(a,button):focus-visible{outline:2px solid #ffe6f3;outline-offset:3px}
+ :root[data-theme] body .site-page-body .about-content{margin:0 auto;width:100%;max-width:none}
+ :root[data-theme] body .site-page-body .about-content>p{max-width:78ch}
+ /* Individual case studies and tools have a shorter, inset version of the same intro. */
+ :root[data-theme] body :is(.detail-heading,.wb-intro,.exp-intro,.research-section-heading).site-intro-heading{
+  background-image:var(--site-sky);background-size:var(--site-sky-size);background-repeat:repeat,repeat,repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-color:#261b3f;
+  padding:clamp(20px,3vw,32px);border:0;border-radius:6px;box-shadow:none;color:var(--site-sky-ink)
+ }
+ :root[data-theme] body .site-intro-heading :is(h1,h2){color:var(--site-sky-ink);font-family:var(--site-heading-font)}
+ :root[data-theme] body .site-intro-heading :is(p,.detail-subtitle,.wb-intro-copy,.exp-tag){color:var(--site-sky-muted);line-height:1.7}
+ :root[data-theme] body .site-intro-heading :is(em,.eyebrow,.detail-kicker,.exp-tag){color:var(--site-sky-accent)}
+ :root[data-theme] body .site-intro-heading a:not(.wb-button){color:var(--site-sky-accent)}
+ :root[data-theme] body .site-intro-heading .wb-button-primary{background:#f6c9e2;color:#2a1c35;border-color:#f6c9e2}
+ :root[data-theme] body .site-intro-heading .wb-button-outline{background:transparent;color:#fff8fc;border-color:#dca5c8}
+ :root[data-theme] body .site-intro-heading .wb-button-primary:hover{background:#ffe6f3;color:#2a1c35}
+ :root[data-theme] body .site-intro-heading .wb-button-outline:hover{background:#fff1fb1f;color:#fff}
+}
+@media screen and (max-width:700px){
+ :root[data-theme] body .site-intro-inner{min-height:0;padding-block:26px}
+ :root[data-theme] body.research-page #research-main .site-intro-band .research-hero{grid-template-columns:1fr;gap:18px}
+ :root[data-theme] body.research-page #research-main .site-intro-band .research-hero-visual{justify-self:start;max-width:210px}
+ :root[data-theme] body .site-intro-band .pdf-top{align-items:flex-start}
+}
+@media print{
+ .site-intro-band,.site-intro-inner,.site-page-body{display:contents}
+}
+@media screen{
+ :root[data-theme] body.wb-page .site-intro-heading .wb-button-primary,
+ :root[data-theme] body.wb-page .site-intro-heading .wb-button-primary:hover,
+ :root[data-theme] body.wb-page .site-intro-heading .wb-button-primary:focus-visible{color:#2a1c35!important}
+ :root[data-theme] body.wb-page .site-intro-heading .wb-button-outline,
+ :root[data-theme] body.wb-page .site-intro-heading .wb-button-outline:hover{color:#fff8fc!important}
+}
