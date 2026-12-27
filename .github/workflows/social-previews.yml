@@ -2,6 +2,7 @@ name: Generate social sharing previews
 
 on:
   push:
+    branches: [main]
     paths:
       - scripts/build-social-previews.py
       - projects/index.html

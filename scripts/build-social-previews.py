@@ -104,6 +104,9 @@ def project_cards() -> list[tuple[str, str, Path]]:
     output = []
     for href, markup in cards:
         slug = href[:-5]
+        # These separately maintained pages already use the general portfolio preview.
+        if slug in ("../robotics-experiment", "contact-mechanics"):
+            continue
         image = re.search(r'<img src="([^"]+\.(?:svg|jpe?g|png|webp))"', markup)
         title = re.search(r'<strong>([\s\S]*?)</strong>', markup)
         if not image or not title:
@@ -129,9 +132,9 @@ def write_project(slug: str, title: str, source: Path) -> None:
 
 
 def write_directory(cards: list[tuple[str, str, Path]]) -> None:
-    im, d = base("20 Projects / Directory")
+    im, d = base("21 Projects / Directory")
     draw_lines(d, "Engineering projects.", 52, 150, 485, 53, PAPER)
-    d.text((54, 343), "Explore 20 documented projects", font=font(21), fill=MUTED)
+    d.text((54, 343), "Explore 21 documented projects", font=font(21), fill=MUTED)
     d.text((54, 377), "across robotics, sensing, digital", font=font(21), fill=MUTED)
     d.text((54, 411), "systems and test automation.", font=font(21), fill=MUTED)
     by_slug = {card[0]: card for card in cards}

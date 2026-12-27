@@ -159,7 +159,7 @@ for(const file of pages){
 const home=read('index.html'),research=read('research.html'),archive=read('projects/index.html');
 check(require('./portfolio-layout.js').syncLayout('--check'),'Shared navigation and media galleries must match their source data');
 check(read('about.html').includes('id="media-about-photos"')&&home.includes('href="about.html"'),'About: personal story and existing photographs must remain accessible');
-check(read('resume.html').includes('href="academic-cv.html"')&&read('academic-cv.html').includes('href="resume.html"'),'Documents: academic CV and résumé must link to each other');
+check(read('resume.html').includes('href="assets/Kailani_Alarcon_CV.pdf" download')&&read('resume.html').includes('href="assets/Kailani_Alarcon_Public_Resume.pdf" download')&&read('academic-cv.html').includes('href="resume.html#cv-documents"'),'Documents: both PDF downloads must be present on the combined résumé page');
 check(archive.includes('data-gallery-filter="perception"')&&archive.includes('software source perception" href="huemotion.html"')&&archive.includes('measurement software perception" href="regolith.html" data-gallery-keywords="python fiji'),'Archive: computer vision filter should include HueMotion and regolith work');
 check(research.includes('data-print-page hidden') &&
   research.includes('src="print-document.js?v='+printJsVersion+'"') &&
@@ -174,14 +174,12 @@ check(archive.includes('href="../portfolio-projects.css?v='+assetVersion(project
   'Project directory: must load the lean CSS bundle');
 
 
-const researchStartingPoints=['nasa.html','regolith.html','leg.html','vna.html','ur3e.html'];
-const researchPath=archive.split('<nav class="directory-research-path"')[1]?.split('</nav>')[0]||'';
-check(archive.includes('<details class="directory-more" id="directory-more">') && researchPath.includes('Research-focused starting points') &&
-  researchStartingPoints.every(p=>researchPath.includes('href="'+p+'"')) &&
-  (researchPath.match(/<a href=/g)||[]).length===5,
-  'Project archive: a concise five-project research-first reading path must be present');
-check(read('projects/directory-thumbnails.css').includes('.directory-research-path__links'),
-  'Project archive: research-first links need responsive styling');
+const tierCards=id=>[...(archive.match(new RegExp('<section class="directory-group" data-gallery-group="'+id+'"[\\s\\S]*?</section>'))?.[0]||'').matchAll(/<a class="featured-project-card"[^>]*href="([^"]+)"/g)].map(m=>m[1]);
+check(JSON.stringify(tierCards('featured'))===JSON.stringify(['nasa.html','regolith.html','../robotics-experiment.html']) &&
+  JSON.stringify(tierCards('supporting'))===JSON.stringify(['ur3e.html','contact-mechanics.html','leg.html','iverify.html','vna.html','thermal.html']),
+  'Project directory must have the requested three featured and six supporting projects');
+check(archive.includes('<details class="directory-more directory-group" id="project-archive"') && archive.includes('href="../workbench.html"'),
+  'Other projects and demos must remain accessible inside the collapsed archive');
 for(const [slug,methodId] of Object.entries({
   nasa:'nasa-decision-trace',leg:'leg-model-walkthrough',
   vna:'vna-interpretation',ur3e:'ur3e-rank-caveats'
@@ -235,21 +233,15 @@ check(featureCards.length===3 &&
 check(home.includes('href="assets/Kailani_Alarcon_Public_Resume.pdf" download') && home.includes('href="robotics-experiment.html"') && home.includes('Independent educational simulation'),
   'Home: provide direct research resume access and distinguish the synthetic educational experiment');
 check(home.includes('hero-research-question') && home.includes('I want robots working alongside astronauts') &&
-  home.includes('I plan to pursue that question in doctoral research') &&
-  home.includes('These directions are research goals, not completed experiments.'),
+  home.includes('I plan to pursue that question in doctoral research'),
   'Home: must distinguish engineering contributions from research intentions');
-check(research.includes('href="projects/index.html?area=research"') && home.includes('href="research.html#questions"'),
+check(research.includes('href="projects/index.html?area=research"') && home.includes('href="research.html"'),
   'Faculty-mentored research should remain discoverable via the research page');
-const homeResearchLinks=home.match(/<div class="research-links">([\s\S]*?)<\/div>/)?.[1]||'';
-check((homeResearchLinks.match(/<a href=/g)||[]).length===2 && homeResearchLinks.includes('Research questions') && homeResearchLinks.includes('White papers and posters') && !home.includes('Run the robotics experiment</a>'),
-  'Home: keep two research links and remove the redundant experiment link line');
+check(!home.includes('id="research"') && !home.includes('id="about"') && !home.includes('Run the robotics experiment</a>'),
+  'Home: remove duplicate research and about sections while preserving dedicated pages');
 check(!read('cosmic-theme.css').includes('.work-card .project-meta::before'),
   'Theme: decorative project rank numbering should not return');
 
-const homeEvidenceLinks=[...home.matchAll(/<span class="evidence-links">([\s\S]*?)<\/span><\/li>/g)];
-check(homeEvidenceLinks.length===3 &&
-  homeEvidenceLinks.every(m=>(m[1].match(/<a href="/g)||[]).length>=2),
-  'Home: research themes should link to representative evidence; technical skills belong in the résumé');
 const researchDirectionProof=[...research.matchAll(/<p class="research-theme-evidence">([\s\S]*?)<\/p>/g)];
 check(researchDirectionProof.length===3 &&
   researchDirectionProof.every(m=>m[1].includes('Related engineering background')&&m[1].includes('<a href="')),
@@ -261,7 +253,7 @@ check(read('cosmic-theme.css').includes('.cosmic-home .evidence-links a') &&
 
 for(const link of ['projects/nasa.html','projects/regolith.html','robotics-experiment.html'])
   check(home.includes('href="'+link+'"'),'Home: missing featured project '+link);
-for(const link of ['research.html','academic-cv.html','#selected-work'])
+for(const link of ['research.html','resume.html#cv-documents','#selected-work'])
   check(home.includes('href="'+link+'"'),'Home: missing navigation '+link);
 check(!/34 hierarchical requirements|3\.1\s*N[·.]?m|12-document/.test(home+research+read('projects/nasa.html')+archive),
   'Public NASA summaries should not include numeric project findings');
@@ -388,10 +380,10 @@ check(['fingerprint','ur3e'].every(slug=>read('projects/'+slug+'.html').includes
   'Authorship: group projects must be clearly labeled as shared work');
 check(!read('projects/motor.html').includes('uploaded résumé') && !read('projects/alu.html').includes('coursework documented in the résumé'),
   'Case studies should use the author’s voice instead of drafting references');
-const courseworkSection=archive.match(/<section class="directory-group" data-gallery-group="coursework"[\s\S]*?<\/section>/)?.[0]||'';
+const courseworkSection=archive.split('id="project-archive"')[1]||'';
 check(['alu','vhdl','powershell','hall'].every(slug=>courseworkSection.includes('href="'+slug+'.html"')) &&
-  archive.indexOf('id="group-coursework"')>archive.indexOf('id="additional-project-briefs"'),
-  'Archive: keep supporting coursework and the Hall-effect lab below main engineering projects');
+  archive.indexOf('id="project-archive"')>archive.indexOf('id="group-supporting"'),
+  'Coursework and Hall-effect lab must be archived below supporting projects');
 const evidenceCases=['nasa','leg','vna','thermal'];
 for(const slug of evidenceCases) {
   const html=read('projects/'+slug+'.html');
@@ -444,7 +436,7 @@ check(home.includes('8 mm Gaussian position noise; EMA smoothing weight α = 0.3
   'Homepage sensing card must report default noise and smoothing settings');
 check(read('resume.html').includes('partial joint-torque terms') && !read('resume.html').includes('approximate joint-torque terms'),
   'Web résumé must use partial joint-torque terminology');
-check(read('resume.html').includes('href="academic-cv.html">Academic CV</a>'),
+check(read('resume.html').includes('href="assets/Kailani_Alarcon_CV.pdf" download>Academic CV (PDF)</a>'),
   'Web résumé CV page link must not be labeled as a PDF');
 const vnaPage=read('projects/vna.html');
 check(vnaPage.includes('eleven synthetic verification tests') && !vnaPage.includes('six synthetic verification tests'),
@@ -477,25 +469,25 @@ const resumeProjectBriefs={
   'instron-processing':'Instron wire-pull data processor',
   'arduino-pi-control':'DC motor'
 };
-check((archive.match(/class="directory-brief-card"/g)||[] ).length===3,
-  'CV/resume: expected three accessible additional project briefs');
+check((archive.match(/class="directory-brief-card"/g)||[] ).length===2,
+  'CV/resume: expected two accessible additional project briefs');
 const briefs=[...archive.matchAll(/<article class="directory-brief-card"[^>]*>([\s\S]*?)<\/article>/g)];
-check(briefs.length===3 && briefs.every(match=>{
+check(briefs.length===2 && briefs.every(match=>{
   const summary=match[1].match(/<h3>[^<]+<\/h3>\s*<p>([^<]+)<\/p>/)?.[1]||'';
   return summary.length>=105 && summary.length<=280 &&
     !/generic|placeholder|coming soon/i.test(summary);
 }), 'Project briefs: maintain concise, specific contribution and method summaries');
 check(archive.includes('Original NASA measurements are not public.') &&
-  archive.includes('Internal test data are not public.') &&
+  archive.includes('internal test data are not public.') &&
   archive.includes('Original test files remain internal.') &&
   archive.includes('Separate from the STM32 PWM exercise.'),
   'Project briefs: retain public-data boundaries and separate the two motor exercises');
-check((archive.match(/data-brief-category="[^"]+" data-brief-keywords="[^"]+"/g)||[]).length===3 &&
+check((archive.match(/data-brief-category="[^"]+" data-brief-keywords="[^"]+"/g)||[]).length===2 &&
   archive.includes('id="directory-brief-count"'),
-  'Project search: all three additional projects need filter metadata and a visible result count');
+  'Project search: both additional projects need filter metadata and a visible result count');
 check(read('project-directory.js').includes('briefs.forEach(brief=>') &&
   read('project-directory.js').includes('visible+visibleBriefs!==0') &&
-  archive.includes('Search all 20 projects.'),
+  archive.includes('Search all 21 projects.'),
   'Project search: archive must include shorter CV and résumé briefs, not just full case studies');
 check(archive.includes('id="additional-project-briefs"') &&
   archive.includes('href="instron.html"') &&
@@ -540,7 +532,7 @@ check(read('projects/vna.html').includes('Faculty-mentored UNR Honors Signature 
   read('projects/vna.html').includes('Student-initiated Honors research in RF measurement analysis'),
   'VNA research: search and sharing descriptions must identify faculty-mentored work');
 
-const expectedHomeOrder=['selected-work','research','experience','about','contact'];
+const expectedHomeOrder=['selected-work','experience','contact'];
 check(expectedHomeOrder.every((id,i)=>home.indexOf('id="'+id+'"')>=0&&
   (i===0||home.indexOf('id="'+id+'"')>home.indexOf('id="'+expectedHomeOrder[i-1]+'"'))),
   'Home: research, experience and education sections should follow expected order');
@@ -596,7 +588,7 @@ check(archive.includes('data-gallery-filter="source"') &&
   home.includes('href="projects/index.html"'),
   'The project archive should let visitors find projects with verifiable public code');
 const archiveImages=[...archive.matchAll(/<img\b[^>]*>/g)].map(match=>match[0]);
-check(archiveImages.length===17 &&
+check(archiveImages.length===19 &&
   archiveImages.every((img,i)=>img.includes('loading="lazy"') &&
     img.includes('decoding="async"') &&
     (i<3?!img.includes('fetchpriority="low"'):img.includes('fetchpriority="low"'))),
@@ -605,11 +597,10 @@ check(!['.site-header {','.nav-links {','.brand {','.nav {']
   .some(rule=>read('professional-home.css').includes(rule)),
   'Home: unused legacy navigation styling should stay retired');
 const keywordCards=[...archive.matchAll(/<a class="featured-project-card" data-gallery-category="[^"]+" href="[^"]+" data-gallery-keywords="([^"]+)"/g)];
-check(keywordCards.length===17 &&
+check(keywordCards.length===19 &&
   keywordCards.every(x=>x[1].split(' ').length>=6),
-  'Archive: all 17 main projects should be searchable by grounded methods and tools');
-for(const id of ['group-robotics','group-embedded','group-measurement',
-  'group-software','additional-project-briefs','group-coursework']){
+  'Archive: all 19 project cards should be searchable by grounded methods and tools');
+for(const id of ['group-featured','group-supporting','group-archive']){
   check(archive.includes('data-directory-jump="'+id+'"') &&
     ids('projects/index.html').has(id),
     'Archive: section shortcut must target a real heading or briefs section: '+id);

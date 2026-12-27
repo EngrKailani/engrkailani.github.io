@@ -35,7 +35,7 @@ function collectionEntries(html){
       const href=field(m[0],/<a href="([^"]+)"/,'brief href');
       return {name,url:new URL(href,site+'/projects/').href};
     });
-  if(cards.length!==17||briefs.length!==3)throw Error('Expected 17 case-study cards and three additional projects');
+  if(cards.length!==19||briefs.length!==2)throw Error('Expected 19 project cards and two additional briefs');
   return [...cards,...briefs];
 }
 function schemaFor(file,html){
@@ -57,7 +57,7 @@ function schemaFor(file,html){
   };
   if(isArchive){
     result.mainEntity={
-      '@type':'ItemList',numberOfItems:20,
+      '@type':'ItemList',numberOfItems:21,
       itemListElement:collectionEntries(html).map((entry,index)=>({
         '@type':'ListItem',position:index+1,name:entry.name,item:entry.url
       }))
