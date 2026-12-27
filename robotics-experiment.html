@@ -47,7 +47,7 @@
 <p>How does synthetic measurement noise affect inverse-kinematics endpoint accuracy, and when does smoothing help? Run repeatable, paired multi-seed comparisons, inspect error and sensitivity charts, and export the generated observations and trial metrics.</p>
 <p><strong>Default simulation finding:</strong> Across 20 paired synthetic trials (seed 42, 240 samples per trial, 8 mm Gaussian position noise, EMA α = 0.30), mean endpoint RMSE fell from 11.41 mm to 5.19 mm (54.5% reduction).</p>
 </header>
-<p class="exp-note"><strong>Provenance:</strong> This is a supplementary educational experiment built with a public planar 3R geometry model. It is not a recovered result from my Honors leg project, a UR3e model, a NASA robot, or a physical measurement. No claim of experimentally validated control performance is made.</p>
+<p class="exp-note"><strong>Provenance:</strong> This is a supplementary educational experiment built with a public planar 3R geometry model. It is not a result from my Honors leg project, a UR3e model, a NASA robot, or a physical measurement. No claim of experimentally validated control performance is made.</p>
 <section class="exp-panel" aria-labelledby="setup-title">
 <h2 id="setup-title">Run the experiment</h2>
 <p>A moving simulated tool target is corrupted with seeded Gaussian position noise. The unfiltered and exponentially smoothed targets are independently passed through the same inverse-kinematics solver, then compared across multiple deterministic noise seeds. Their forward-kinematics endpoints are compared with the true target using planar root-mean-square position error (RMSE).</p>

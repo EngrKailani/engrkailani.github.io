@@ -96,7 +96,7 @@
 </header>
 <section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid">
     <div class="project-evidence-first__item"><h3>Problem</h3><p>Build a clocked four-bit ALU with observable inputs and outputs.</p></div>
-    <div class="project-evidence-first__item"><h3>My contribution</h3><p>Designed and tested the datapath, registered stages, operation selection and FPGA I/O described in the record.</p></div>
+    <div class="project-evidence-first__item"><h3>My contribution</h3><p>Designed and tested the datapath, registered stages, operation selection and FPGA I/O.</p></div>
     <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>A synchronous four-bit ALU with next-clock output updates; pin mapping and LED-driver conflicts were encountered.</p></div>
     <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>VHDL, full adders, flip-flops, switches, LEDs and seven-segment display.</p></div>
     <div class="project-evidence-first__item"><h3>Validation method</h3><p>Checked pass-through, increment, addition, subtraction and XOR with representative switch settings.</p></div>
@@ -122,7 +122,7 @@
   <p>A source-informed functional sketch connects the clocked four-bit arithmetic and logic paths to board-level display outputs.</p>
   <figure>
     <img src="method-visuals/alu-workflow.svg" width="1200" height="510" loading="lazy" decoding="async" alt="Conceptual five-stage workflow for registered alu signal path, with named stages and an explicit note that no original experiment data are shown.">
-    <figcaption><strong>Diagram provenance:</strong> Illustrative sequence only. No recovered RTL schematic, gate-level netlist, exhaustive testbench, or clock-timing trace.</figcaption>
+    <figcaption><strong>Diagram provenance:</strong> Illustrative sequence only. No original RTL schematic, gate-level netlist, exhaustive testbench, or clock-timing trace.</figcaption>
   </figure>
 </section>
 <div id="project-results" class="detail-results"><h2>Documented outcome</h2><p>The implemented design updated outputs after a clock edge. Pin assignments and competing LED drivers required debugging; an exhaustive timing or hardware-verification record is unavailable.</p></div>
@@ -133,15 +133,15 @@
 <section class="project-evidence" id="fpga-digital-design" aria-labelledby="fpga-digital-design-title">
   <p class="eyebrow">RELATED VHDL / FPGA COURSEWORK · FALL 2025</p>
   <h2 id="fpga-digital-design-title">Cyclone V digital system design</h2>
-  <p>Additional coursework documented in the résumé includes a clocked four-bit ALU, registers, ripple-carry arithmetic, XOR operations, and seven-segment output on a Cyclone V FPGA. Related digital-design exercises implemented clock division, a finite-state machine, pattern detection, and board-level debugging.</p>
+  <p>I implemented a clocked four-bit ALU with registers, ripple-carry arithmetic, XOR operations, and seven-segment output on a Cyclone V FPGA. In related digital-design exercises, I implemented clock division, a finite-state machine and pattern detection, and debugged board-level behavior.</p>
   <p>The ALU and the related state-machine exercises are distinct design tasks. No exhaustive timing-closure results or complete hardware verification record are presented. See also the <a href="vhdl.html">combinational VHDL logic case study</a>.</p>
 </section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
 <span aria-hidden="true"> · </span>
-<a class="detail-home-link" href="vhdl.html">← VHDL Digital Logic</a>
+<a class="detail-home-link" href="dmx.html">← DMX Controller</a>
 <span aria-hidden="true"> · </span>
-<a class="detail-home-link" href="prodriver.html">ProDriver Sim →</a>
+<a class="detail-home-link" href="vhdl.html">VHDL Digital Logic →</a>
 </nav></div></main>
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../projects/index.html">Projects</a><a href="../research.html">Research</a><a href="../resume.html">CV &amp; Résumé</a><a href="../workbench.html">Engineering demos</a><a href="#project-main">Back to top</a></nav></div></footer>
 <script src="../unified-theme.js?v=acfa1ead65" defer></script>

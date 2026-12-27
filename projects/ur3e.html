@@ -100,7 +100,7 @@
 <h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2>
 <div class="project-evidence-first__grid">
     <div class="project-evidence-first__item"><h3>Problem</h3><p>Model the pose, velocity, and singularity conditions of a six-joint UR3e robotic arm.</p></div>
-    <div class="project-evidence-first__item"><h3>My contribution</h3><p>Contributed as a member of a three-person analysis team; individual derivations are not separately attributed in the available record.</p></div>
+    <div class="project-evidence-first__item"><h3>Team contribution</h3><p>In a three-person robotics team, I contributed to Denavit–Hartenberg modeling, MATLAB Jacobian calculations and singularity analysis. The results below represent our shared work.</p></div>
     <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>The zero-angle configuration yielded Jacobian rank 5 (singular); another analyzed configuration reached full rank.</p></div>
     <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>MATLAB, Denavit–Hartenberg frames, homogeneous transformations, Jacobian analysis.</p></div>
     <div class="project-evidence-first__item"><h3>Validation method</h3><p>Evaluated Jacobian rank for multiple joint configurations using the team’s kinematic model.</p></div>
@@ -124,7 +124,7 @@
 <p>Each revolute joint contributes a rigid transformation to the modeled end-effector pose. The geometric Jacobian maps joint rates to translational and angular velocity; reduced rank identifies task-space directions that cannot be produced independently at a given configuration.</p>
 <figure class="ur-analysis__figure">
 <img src="ur3e/media/jacobian-rank-comparison.svg" width="1120" height="490" loading="lazy" decoding="async" alt="Schematic side-by-side: reported Jacobian rank 5 of 6 at the zero-angle pose compared with full rank 6 of 6 at another analyzed pose. Bars indicate rank count, not experimental values.">
-<figcaption><strong>Fig. 01 — Reported rank comparison.</strong> The three-person group's available record identifies a singular zero-angle pose (rank 5) and another evaluated pose with full rank (rank 6). The bars simply visualize that rank count; they are not singular values, measured accuracy, a reconstructed Jacobian matrix, or evidence of physical UR3e operation.</figcaption>
+<figcaption><strong>Fig. 01 — Reported rank comparison.</strong> Our three-person team identified a singular zero-angle pose (rank 5) and another evaluated pose with full rank (rank 6). The bars simply visualize that rank count; they are not singular values, measured accuracy, a reconstructed Jacobian matrix, or evidence of physical UR3e operation.</figcaption>
 </figure>
 <div class="ur-analysis__equations" aria-label="Standard kinematic relationships">
 <p><strong>Forward kinematics</strong><code>T₀⁶(q) = A₁(q₁) A₂(q₂) ⋯ A₆(q₆)</code></p>
@@ -145,7 +145,7 @@
 <li>Hardware or independent numerical comparisons if claiming physical-robot accuracy.</li>
 </ul></div>
 </div>
-<p class="ur-analysis__note"><strong>Evidence boundary:</strong> These are standard mathematical relationships and a visual explanation of the group's reported ranks. The source records do not preserve the complete numeric matrices or original code in this public case study. No new numerical rank calculation or hardware result is claimed.</p>
+<p class="ur-analysis__note"><strong>Limitations:</strong> These are standard mathematical relationships and a visual explanation of the group's reported ranks. The source records do not preserve the complete numeric matrices or original code in this public case study. No new numerical rank calculation or hardware result is claimed.</p>
 </section>
 
 <section class="technical-methods" id="ur3e-rank-caveats" aria-labelledby="ur3e-rank-caveats-title">
@@ -164,7 +164,7 @@
 
 
 </article>
-<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>Mathematical group analysis, not independently verified physical UR3e testing. Individual task ownership and original raw outputs are not fully documented.</p><p>Project methods and the reported rank comparison follow available group-work records. The original DH table, full numerical Jacobian outputs, exact nonsingular joint vector, numerical rank threshold and independently measured hardware validation are not published here. The technical diagram is a schematic explanation of a reported result, not a recovered experimental plot. Individual mathematical derivations are not separately attributed within the three-person team.</p>
+<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>Our results are mathematical team analysis, not physical UR3e testing. The original DH table, full numerical Jacobian outputs, exact nonsingular joint vector and rank threshold are not published here. The diagram illustrates the reported rank comparison rather than experimental measurements.</p>
 <div class="repro-checklist" aria-labelledby="ur3e-repro-title">
   <h3 id="ur3e-repro-title">What a reviewer can verify</h3>
   <ul>

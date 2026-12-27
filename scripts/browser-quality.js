@@ -357,12 +357,13 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
               link.dataset.directoryJump,
               Number(link.querySelector('.directory-jump__count')?.textContent)
             ])));
-          if(await jumpLinks.count()!==5 ||
+          if(await jumpLinks.count()!==6 ||
             initialJumps['group-robotics']!==6 ||
-            initialJumps['group-embedded']!==4 ||
-            initialJumps['group-measurement']!==4 ||
-            initialJumps['group-software']!==3 ||
-            initialJumps['additional-project-briefs']!==3)
+            initialJumps['group-embedded']!==2 ||
+            initialJumps['group-measurement']!==3 ||
+            initialJumps['group-software']!==2 ||
+            initialJumps['additional-project-briefs']!==3 ||
+            initialJumps['group-coursework']!==4)
             note(name+': in-page section navigation must count all 20 projects');
           await page.locator('[data-gallery-filter="perception"]').click();
           if(await page.locator('[data-gallery-category]:visible').count()!==2 || await page.locator('[data-brief-category]:visible').count()!==0)note(name+': perception filter must return HueMotion and regolith analysis');
