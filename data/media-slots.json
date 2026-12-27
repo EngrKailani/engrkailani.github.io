@@ -7,6 +7,13 @@
     "level": 2,
     "items": [
       {
+        "src": "assets/headshot-2026.webp",
+        "alt": "Portrait of Kailani in a University of Nevada, Reno College of Engineering pullover",
+        "caption": "Kailani Alarcon",
+        "width": 899,
+        "height": 1400
+      },
+      {
         "src": "assets/graduation-flowers-home.webp",
         "alt": "Kailani wearing graduation regalia and holding flowers",
         "caption": "University graduation",
@@ -230,14 +237,58 @@
     "page": "about.html",
     "title": "Internship photographs",
     "level": 2,
-    "items": []
+    "items": [
+      {
+        "src": "assets/vacuum-chamber.webp",
+        "alt": "Kailani beside a large vacuum chamber",
+        "caption": "Beside a vacuum chamber",
+        "width": 1400,
+        "height": 1050
+      },
+      {
+        "src": "assets/cleanroom.webp",
+        "alt": "Kailani in a full cleanroom garment",
+        "caption": "Dressed for the cleanroom",
+        "width": 1050,
+        "height": 1400
+      },
+      {
+        "src": "assets/ostem-presentation.webp",
+        "alt": "Kailani in front of screens showing her NASA OSTEM personal story slide",
+        "caption": "Presenting my NASA OSTEM story",
+        "width": 1400,
+        "height": 1050
+      },
+      {
+        "src": "assets/rocket-models.webp",
+        "alt": "Kailani pointing upward among launch vehicle models",
+        "caption": "Checking which way is up",
+        "width": 1400,
+        "height": 1050
+      },
+      {
+        "src": "assets/helmet.webp",
+        "alt": "Kailani holding a silver helmet with a gold visor over her head",
+        "caption": "Mostly harmless",
+        "width": 1050,
+        "height": 1400
+      }
+    ]
   },
   {
     "id": "nasa-certificates",
     "page": "about.html",
     "title": "Certificates",
     "level": 3,
-    "items": []
+    "items": [
+      {
+        "src": "assets/secret-weapon-certificate.webp",
+        "alt": "Certificate of Achievement titled Secret Weapon, presented to Kailani Alarcon by the Dust MitE PVT Team, Fall 2026",
+        "caption": "Dust MitE PVT Team certificate, Fall 2026",
+        "width": 1400,
+        "height": 777
+      }
+    ]
   },
   {
     "id": "nasa-presentation",
@@ -245,5 +296,20 @@
     "title": "Personal story presentation",
     "level": 3,
     "items": []
+  },
+  {
+    "id": "engineering-poster",
+    "page": "research.html",
+    "title": "Poster",
+    "level": 3,
+    "items": [
+      {
+        "src": "assets/lego-poster.webp",
+        "alt": "Team JAKT poster display titled Building With Legos",
+        "caption": "Team poster on the societal impacts of LEGO bricks, ENGR 301",
+        "width": 1050,
+        "height": 1400
+      }
+    ]
   }
 ]
