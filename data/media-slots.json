@@ -226,26 +226,6 @@
     ]
   },
   {
-    "id": "future-robotics-context",
-    "page": "research.html",
-    "title": "Related space robotics research",
-    "level": 3,
-    "items": [
-      {
-        "src": "https://images-assets.nasa.gov/image/iss072e593717/iss072e593717~large.jpg?crop=faces%2Cfocalpoint&fit=crop&h=1280&w=1920",
-        "source": "https://www.nasa.gov/image-article/robot-gets-a-grip/",
-        "credit": "NASA/Suni Williams",
-        "rights": "NASA media guidelines",
-        "license": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-        "alt": "Astrobee experimental blue gripper holding a gold capture cube on the International Space Station",
-        "caption": "Astrobee's experimental grippers holding a capture cube aboard the ISS. External research context for my future interests, not a project I completed.",
-        "width": 1920,
-        "height": 1280,
-        "reference": true
-      }
-    ]
-  },
-  {
     "id": "nasa-internship-photos",
     "page": "about.html",
     "title": "Internship photographs",

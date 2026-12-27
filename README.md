@@ -9,8 +9,8 @@ A public engineering portfolio documenting NASA internship work, faculty-mentore
 | Public page | Source |
 | --- | --- |
 | Homepage with curated projects, research focus, experience, education, skills, and contact | `index.html` |
-| Searchable directory of 21 projects, tiered into three featured, six supporting and twelve archived entries | `projects/index.html`, `projects/*.html` |
-| Research focus, documented investigations, industry papers, and proposed studies | `research.html` |
+| Directory of 21 projects, tiered into three featured, six supporting and twelve archived entries | `projects/index.html`, `projects/*.html` |
+| Research questions, documented investigations and industry papers; proposed study on its own page | `research.html`, `proposed-study.html` |
 | Academic CV and downloadable PDF | `academic-cv.html`, `assets/Kailani_Alarcon_CV.pdf` |
 | Current web résumé, print-to-PDF and research résumé PDF | `resume.html`, `assets/Kailani_Alarcon_Public_Resume.pdf` |
 | Optional browser-only interactive models | `workbench.html`, `workbench.js` |

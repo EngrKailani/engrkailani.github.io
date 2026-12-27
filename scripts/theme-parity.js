@@ -138,13 +138,9 @@ async function navContrast(page){
     const page=await c.newPage();
     await page.goto(origin+'/projects/index.html');
     await theme(page,'dark'); // fresh visitor follows device preference
-    await page.locator('#directory-search').fill('robot');
-    const count=await page.locator('#directory-count').innerText();
     const link=page.url();
     await page.locator(toggleSelector).click();
     await theme(page,'light');
-    assert.equal(await page.locator('#directory-search').inputValue(),'robot');
-    assert.equal(await page.locator('#directory-count').innerText(),count);
     assert.equal(page.url(),link);
     const other=await c.newPage();
     await other.goto(origin+'/workbench.html');
@@ -155,7 +151,6 @@ async function navContrast(page){
     await other.locator(toggleSelector).click();
     await theme(other,'dark');
     await theme(page,'dark'); // existing tab reacts without reloading
-    assert.equal(await page.locator('#directory-search').inputValue(),'robot');
     assert.equal(await other.locator('#lights-scene').inputValue(),scene);
     assert.equal(await other.locator('#wb-tab-lights').getAttribute('aria-selected'),'true');
     await other.goto(origin+'/robotics-experiment.html');
@@ -168,7 +163,7 @@ async function navContrast(page){
     await other.reload();
     await theme(other,'light');
     await c.close();
-    console.log('PASS fresh-device preference, saved navigation, cross-tab synchronization, filter and simulation state.');
+    console.log('PASS fresh-device preference, saved navigation, cross-tab synchronization and simulation state.');
   }catch(error){issues.push(error.message);console.error('FAIL',error.message)}
   finally{await browser.close()}
   const out=path.join(root,'quality-artifacts');fs.mkdirSync(out,{recursive:true});

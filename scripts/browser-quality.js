@@ -74,7 +74,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
       const color=isResearch?style('.research-deck'):style('.project-evidence-first__item p');
       const footer=isResearch?style('.research-footer'):style('.footer');
       const nav=style('.cosmic-site-header');
-      const critical=isResearch?style('.research-concept__boundary'):style('.project-evidence-first');
+      const critical=isResearch?style('.research-disclosure'):style('.project-evidence-first');
       return {
         title:get('h1')?.textContent.trim(),
         printMedia:matchMedia('print').matches,
@@ -85,7 +85,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
         nav:nav?.display,footer:footer?.display,
         background:getComputedStyle(document.body).backgroundColor,
         foreground:color?.color,critical:critical?.display,
-        emphasis:style('.research-concept h2 em')?.color||null,
+        emphasis:style('#writing-title em')?.color||null,
         disclaimer:style('.nasa-disclaimer')?.display||null,
         sourceLinks:document.querySelectorAll('main a[href^="https://"]').length
       };
@@ -322,221 +322,15 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             note(name+': project styles should load the dedicated lean bundle without hiding content');
         }
         if(test.path==='/projects/index.html') {
-          const toolbarGap=await page.evaluate(()=>{
-            const input=document.querySelector('#directory-search');
-            const filters=document.querySelector('.directory-filter-set');
-            return filters.getBoundingClientRect().top-input.getBoundingClientRect().bottom;
-          });
-          if(toolbarGap>30||toolbarGap<0)
-            note(name+': project search and filters should sit together, gap '+Math.round(toolbarGap)+'px');
-          const more=page.locator('#directory-more');
-          if(await more.evaluate(el=>el.open)||await page.locator('#project-archive').evaluate(el=>el.open))note(name+': secondary browsing controls must start collapsed');
-          if(await page.locator('.detail-heading h1').textContent()!=='Engineering projects')note(name+': archive heading should be compact');
-          await more.locator('summary').click();
-          const badges=await page.locator('[data-gallery-filter]').evaluateAll(buttons=>
-            Object.fromEntries(buttons.map(button=>[
-              button.dataset.galleryFilter,
-              Number(button.querySelector('.directory-filter-count')?.textContent)
-            ])));
-          if(badges.all!==21 || badges.research!==2 || badges.source!==5 || badges.perception!==2)
-            note(name+': initial discipline counts should cover all 21 indexed entries');
-          const archiveMedia=await page.locator('.project-directory-grid img')
-            .evaluateAll(imgs=>imgs.map(img=>({
-              loading:img.getAttribute('loading'),
-              priority:img.getAttribute('fetchpriority'),
-              alt:img.getAttribute('alt'),
-              width:img.getAttribute('width'),
-              height:img.getAttribute('height')
-            })));
-          if(archiveMedia.length!==19 ||
-            archiveMedia.some((m,i)=>m.loading!=='lazy' ||
-              (i>=3?m.priority!=='low':m.priority==='low') ||
-              !m.alt || !m.width || !m.height))
-            note(name+': offscreen archive illustrations should retain lazy loading, provenance and low network priority');
-          const jumpLinks=page.locator('#directory-jump [data-directory-jump]');
-          const initialJumps=await jumpLinks.evaluateAll(links=>
-            Object.fromEntries(links.map(link=>[
-              link.dataset.directoryJump,
-              Number(link.querySelector('.directory-jump__count')?.textContent)
-            ])));
-          if(await jumpLinks.count()!==3 || initialJumps['group-featured']!==3 ||
-            initialJumps['group-supporting']!==6 || initialJumps['group-archive']!==12 ||
-            await page.locator('[data-gallery-category]:visible').count()!==9)
-            note(name+': project tiers must show nine priority projects and twelve collapsed archive entries');
-          await page.locator('[data-gallery-filter="perception"]').click();
-          if(await page.locator('[data-gallery-category]:visible').count()!==2 || await page.locator('[data-brief-category]:visible').count()!==0)note(name+': perception filter must return HueMotion and regolith analysis');
-          await page.locator('#directory-clear').click();
-          const briefs=page.locator('#additional-project-briefs .directory-brief-card');
-          if(await briefs.count()!==2)note(name+': expected two archived project briefs');
-          else {
-            const briefUrls=await briefs.locator('a').evaluateAll(links=>
-              links.map(link=>link.getAttribute('href')));
-            for(const target of [
-              'instron.html','motor.html#arduino-pi-control'
-            ]) if(!briefUrls.includes(target))note(name+': project brief missing destination '+target);
-            await page.locator('#project-archive summary').click();
-            const gridColumns=await page.locator('#additional-project-briefs .directory-brief-grid')
-              .evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
-            if(test.width<=720 && gridColumns!==1)
-              note(name+': additional briefs must stack on narrow screens');
-            await page.locator('#project-archive summary').click();
-          }
-          // Both main cards and the archived project briefs participate in search.
-          const archiveSearch=page.locator('#directory-search');
-          for(const [query,title] of [
-            ['imagej contamination','Lunar-regolith'],
-            ['instron friction','Instron'],
-            ['motor generator','DC motor']
-          ]) {
-            await archiveSearch.fill(query);
-            if(query==='imagej contamination'){
-              const availableJumps=await page.locator('#directory-jump [data-directory-jump]:visible')
-                .evaluateAll(links=>links.map(link=>link.dataset.directoryJump));
-              if(availableJumps.length!==1 || availableJumps[0]!=='group-featured' ||
-                !await page.locator('#directory-jump [data-directory-jump="group-featured"]')
-                  .getAttribute('aria-label').then(text=>text?.includes('1 matching project')))
-                note(name+': section shortcuts should hide empty groups after search');
-              const counts=await page.locator('[data-gallery-filter]').evaluateAll(buttons=>
-                Object.fromEntries(buttons.map(button=>[
-                  button.dataset.galleryFilter,
-                  Number(button.querySelector('.directory-filter-count')?.textContent)
-                ])));
-              if(counts.all!==1 || counts.measurement!==1 || counts.source!==0)
-                note(name+': filter counts should respond to a live technical search');
-            }
-            const found=query==='imagej contamination'?page.locator('[data-gallery-category]:visible strong'):page.locator('#additional-project-briefs .directory-brief-card:visible h3');
-            if(await found.count()!==1 ||
-              !(await found.first().textContent()).includes(title) ||
-              await page.locator('#directory-empty').isVisible())
-              note(name+': search should find the additional brief for '+query);
-          }
-          await page.locator('[data-gallery-filter="embedded"]').click();
-          if(await page.locator('#additional-project-briefs .directory-brief-card:visible').count()!==1)
-            note(name+': category and query together should find the Arduino motor brief');
-          await page.locator('#directory-clear').click();
-          if(await page.locator('#additional-project-briefs .directory-brief-card:visible').count()!==0 || await page.locator('#project-archive').evaluate(el=>el.open))
-            note(name+': resetting search and category should collapse the archive');
-          const faculty=page.locator('[data-gallery-filter="research"]');
-          if(!await faculty.count()) {
-            note(name+': faculty research filter is missing');
-          } else {
-            await faculty.click();
-            const visible=await page.locator('[data-gallery-category]:visible').count();
-            const text=await page.locator('#directory-count').textContent();
-            const url=new URL(page.url());
-            if(visible!==2 || !text.includes('2 of 21') || url.searchParams.get('area')!=='research')
-              note(name+': faculty research filter should return two shareable results');
-            const cards=await page.locator('[data-gallery-category]:visible').allTextContents();
-            if(!cards.some(x=>x.includes('Three-Link')) || !cards.some(x=>x.includes('Virtual Network Analyzer')))
-              note(name+': faculty research filter omitted an Honors Signature Experience');
-            // Category selections create browser-history steps without one per keystroke.
-            await page.evaluate(()=>history.back());
-            await page.waitForFunction(()=>!new URLSearchParams(location.search).has('area'));
-            await page.waitForFunction(()=>[...document.querySelectorAll('[data-gallery-category]')].every(el=>!el.hidden));
-            await page.evaluate(()=>history.forward());
-            await page.waitForFunction(()=>new URLSearchParams(location.search).get('area')==='research');
-            await page.waitForFunction(()=>[...document.querySelectorAll('[data-gallery-category]')].filter(el=>!el.hidden).length===2);
-            const search=page.locator('#directory-search');
-            await search.fill('not-a-real-engineering-project-xyz');
-            if(await page.locator('[data-gallery-category]:visible').count()!==0 ||
-              await page.locator('#directory-jump').isVisible() ||
-              !await page.locator('#directory-empty').isVisible() ||
-              !new URL(page.url()).searchParams.has('q'))
-              note(name+': no-results search should display the empty state and shareable query');
-            await search.press('Escape');
-            if(await search.inputValue()!=='' ||
-              await page.locator('[data-gallery-category]:visible').count()!==2 ||
-              new URL(page.url()).searchParams.has('q'))
-              note(name+': Escape should clear only the search while retaining faculty filter');
-            await page.locator('.detail-heading h1').click();
-            await page.keyboard.press('/');
-            if(!await search.evaluate(el=>document.activeElement===el))
-              note(name+': slash shortcut did not focus project search');
-            const clear=page.locator('#directory-clear');
-            await clear.click();
-            if(await page.locator('[data-gallery-category]:visible').count()!==9 ||
-              new URL(page.url()).searchParams.has('area'))
-              note(name+': clearing faculty filter did not restore complete archive');
-            const source=page.locator('[data-gallery-filter="source"]');
-            await source.click();
-            const sourceCards=page.locator('[data-gallery-category]:visible');
-            if(await sourceCards.count()!==5 ||
-              !(await page.locator('#directory-count').textContent()).includes('5 of 21') ||
-              new URL(page.url()).searchParams.get('area')!=='source')
-              note(name+': public-code filter should show five shareable project results');
-            const projectNames=await sourceCards.locator('strong').allTextContents();
-            if(!['Three-Link Leg Dynamics','Thermal Controller & Logger','ProDriver Sim','HueMotion','DMX Controller']
-              .every(x=>projectNames.some(y=>y.replace(/\s+/g,' ').trim()===x)))
-              note(name+': public-code filter omitted a project with verified source');
-            await page.locator('#directory-clear').click();
-            if(await page.locator('[data-gallery-category]:visible').count()!==9)
-              note(name+': clearing public-code filter failed');
-            // Search verified technical methods without requiring exact phrase order.
-            await search.fill('Jacobian MATLAB');
-            const roboticsTitles=await page.locator('[data-gallery-category]:visible strong').allTextContents();
-            if(roboticsTitles.length!==2 ||
-              !roboticsTitles.some(x=>x.includes('UR3e')) ||
-              !roboticsTitles.some(x=>x.includes('Leg Dynamics')))
-              note(name+': multiword technical search did not find both kinematics projects');
-            await search.fill('python logging');
-            const logger=await page.locator('[data-gallery-category]:visible strong').allTextContents();
-            if(logger.length!==1 || !logger[0].includes('Thermal'))
-              note(name+': technical keyword search did not find Python thermal logging');
-            await search.fill('gestures webcam');
-            const gestures=await page.locator('[data-gallery-category]:visible strong').allTextContents();
-            if(gestures.length!==1 || !gestures[0].includes('HueMotion'))
-              note(name+': reordered query should match verified webcam gesture work');
-            await search.fill('SOLT S-parameters');
-            const calibration=await page.locator('[data-gallery-category]:visible strong').allTextContents();
-            if(calibration.length!==1 || !calibration[0].includes('Virtual Network Analyzer'))
-              note(name+': punctuation-aware query should find VNA calibration');
-            await search.fill('');
-            await source.click();
-            await search.fill('python');
-            const currentLink=page.url();
-            await page.context().grantPermissions(['clipboard-read','clipboard-write']);
-            await page.locator('#directory-copy-link').click();
-            // Clipboard writes are asynchronous; wait for success feedback before
-            // reading the clipboard, especially on slower mobile CI workers.
-            await page.waitForFunction(()=>
-              document.querySelector('#directory-copy-link')?.textContent?.trim()==='Link copied');
-            const copied=await page.evaluate(()=>navigator.clipboard.readText());
-            if(copied!==currentLink ||
-              (await page.locator('#directory-copy-link').textContent()).trim()!=='Link copied')
-              note(name+': copy filtered view did not preserve search and category');
-            await search.fill('matlab');
-            if((await page.locator('#directory-copy-link').textContent()).trim()!=='Copy view link')
-              note(name+': copy confirmation did not reset after changing the view');
-            await page.locator('#directory-clear').click();
-            if(await page.locator('[data-gallery-category]:visible').count()!==9)
-              note(name+': clearing combined filters failed');
-            const softwareJump=page.locator('#directory-jump [data-directory-jump="group-archive"]');
-            if(!await softwareJump.isVisible())
-              note(name+': section shortcuts should reappear when filters are cleared');
-            else{
-              await softwareJump.click();
-              if(new URL(page.url()).hash!=='#group-archive' ||
-                !await page.locator('#group-archive').isVisible() || !await page.locator('#project-archive').evaluate(el=>el.open))
-                note(name+': section shortcut did not navigate to the visible project group');
-            }
-          }
+          if(await page.locator('[data-gallery-category]:visible').count()!==9 ||
+            await page.locator('#project-archive').evaluate(el=>el.open))
+            note(name+': project tiers must show nine priority projects with the archive collapsed');
         }
         if(test.path==='/research.html') {
-          const crosswalk=page.locator('#research-evidence-crosswalk');
-          if(await crosswalk.count()!==1 ||
-            await crosswalk.locator('.research-evidence-crosswalk__item').count()!==3)
-            note(name+': research evidence-to-question crosswalk is missing');
-          else{
-            const columns=await crosswalk.locator('.research-evidence-crosswalk__grid')
-              .evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(' ').length);
-            const expected=test.width<870?1:3;
-            if(columns!==expected)
-              note(name+': research crosswalk should use '+expected+' column(s) here');
-          }
           const sections=await page.locator('main.research-container > section.research-section[id]')
             .evaluateAll(els=>els.map(el=>el.id));
-          if(!['questions','investigations','writing','directions','research-concept'].every((id,index)=>sections[index]===id))
-            note(name+': clearly labeled research questions should lead, followed by completed work, publications, and the proposed study');
+          if(!['questions','investigations','writing'].every((id,index)=>sections[index]===id))
+            note(name+': clearly labeled research questions should lead, followed by completed work and publications');
           if(!await page.locator('#investigations .research-study').count())
             note(name+': documented research card grid is missing');
           if(test.theme==='dark' && test.width===390)
