@@ -8,8 +8,9 @@
     "height": 760,
     "provenance": "Generic schematic",
     "context": "NASA Marshall · Space robotics",
-    "evidence": "Developed robotic-arm requirements under NASA mentor oversight. Evaluated workspace and loads and prepared ROS 2/MoveIt 2 simulations.",
-    "action": "Explore case study"
+    "evidence": "Developed robotic-arm requirements under NASA mentor oversight. Evaluated workspace and loads. Prepared ROS 2/MoveIt 2 simulations.",
+    "action": "Explore case study",
+    "evidenceLabel": "My contribution"
   },
   {
     "title": "Lunar-regolith computer vision",
@@ -21,7 +22,8 @@
     "provenance": "Illustrative method",
     "context": "NASA Marshall · Computer vision",
     "evidence": "Built repeatable Fiji/ImageJ and Python contamination metrics and quality checks; original NASA data are not public.",
-    "action": "Explore case study"
+    "action": "Explore case study",
+    "evidenceLabel": "My contribution"
   },
   {
     "title": "Sensing uncertainty in a three-link robot",
@@ -33,6 +35,7 @@
     "provenance": "Computed simulation results",
     "context": "Independent educational simulation",
     "evidence": "Simulation: mean endpoint RMSE fell from 11.41 to 5.19 mm across 20 paired synthetic trials (8 mm Gaussian position noise; EMA smoothing weight α = 0.30).",
-    "action": "Run the experiment"
+    "action": "Run the experiment",
+    "evidenceLabel": "Outcome"
   }
 ]
