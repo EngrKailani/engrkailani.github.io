@@ -167,3 +167,12 @@
  :root[data-theme] body.portfolio-home #selected-work .work-card>figure img{height:190px;aspect-ratio:auto}
  :root[data-theme] body.portfolio-home #selected-work .work-card h3{min-height:0}
 }
+@media screen{
+ body.portfolio-home #main .contact-section::before{display:none}
+ :root[data-theme] body.portfolio-home #main .contact-section{padding-block:clamp(28px,4vw,48px)}
+ :root[data-theme] body.portfolio-home #selected-work .work-card h3 a{color:var(--cosmic-ink)}
+ :root[data-theme] body.portfolio-home #selected-work .work-card h3 a:hover{color:var(--cosmic-accent)}
+}
+@media screen and (min-width:761px) and (max-width:980px){
+ :root[data-theme] body.portfolio-home #selected-work .work-card>figure img{height:210px;aspect-ratio:auto}
+}
