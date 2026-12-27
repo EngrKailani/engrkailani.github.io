@@ -518,6 +518,12 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
         if(test.screenshot) {
           await page.screenshot({path:path.join(screenshotDir,name+'.png'),fullPage:true,animations:'disabled'});
         }
+        if(test.width===1440 && ['/research.html','/projects/nasa.html'].includes(test.path)){
+          const brand=page.getByRole('link',{name:'Kailani Alarcon portfolio home',exact:true});
+          await brand.click();
+          await page.waitForURL(url=>url.pathname==='/');
+          if(!await page.locator('#hero-title').isVisible())note(name+': header name did not reach the homepage');
+        }
         reports.push({page:test.path,width:test.width,document:state,jsErrors:errors,axe,earlyTheme,buttonStates});
       } catch(e) {
         note(name+': '+String(e.message||e).slice(0,300));
