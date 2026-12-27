@@ -457,7 +457,7 @@ check(home.includes('How does uncertain contact affect robotic tool handling?'),
 const resumeProjectBriefs={
   'regolith-analysis':'Lunar-regolith surface contamination',
   'contact-mechanics-testing':'Wire-extraction force modeling',
-  'instron-processing':'Instron wire-pull data processor',
+  'instron-processing':'Instron test-data automation',
   'arduino-pi-control':'DC motor'
 };
 check((archive.match(/class="directory-brief-card"/g)||[] ).length===2,

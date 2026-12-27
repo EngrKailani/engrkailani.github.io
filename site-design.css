@@ -294,3 +294,7 @@
  :root[data-theme] body.project-page .site-intro-band .detail-heading>p:last-child,
  :root[data-theme] body.project-page .detail-heading.site-intro-heading>p:last-child{color:var(--site-sky-muted)}
 }
+
+/* Proposed study: match the width and title size of the other page introductions. */
+body.research-page #research-main #research-concept .research-section-heading.site-intro-heading{max-width:none}
+body.research-page #research-concept .research-section-heading.site-intro-heading h1{font-size:clamp(2rem,4vw,2.9rem);line-height:1.15;margin:0 0 13px}
