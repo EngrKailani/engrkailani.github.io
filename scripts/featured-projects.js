@@ -5,7 +5,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function card(p){const e=escapeHtml;return `        <article class="work-card${p.spotlight?" work-card--spotlight":""}">
-          <figure><img class="fit-contain" src="${e(p.image)}" alt="${e(p.alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async"><figcaption class="work-media-note">${e(p.provenance)}</figcaption></figure>
+          <figure><img class="fit-contain" src="${e(p.image)}" alt="${e(p.alt)}" width="${p.width}" height="${p.height}" loading="eager" decoding="async"><figcaption class="work-media-note">${e(p.provenance)}</figcaption></figure>
           <div class="work-card-content">
             <p class="project-meta">${e(p.context)}</p>
             <h3><a href="${e(p.href)}">${e(p.title)}</a></h3>
