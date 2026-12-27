@@ -229,17 +229,20 @@ check(!home.includes('class="footer-signoff"')&&!home.includes('class="eyebrow"'
 const featureCards=[...home.matchAll(/<article class="work-card(?:\s[^"]*)?">([\s\S]*?)<\/article>/g)]
   .map(m=>m[1]);
 check(featureCards.length===3 &&
-  featureCards.every(card=>card.includes('<strong>Outcome:</strong>') &&
+  featureCards.every((card,i)=>card.includes(i<2?'<strong>My contribution:</strong>':'<strong>Outcome:</strong>') &&
     !card.includes('class="work-overview"')),
-  'Home: every featured case study needs one concise outcome');
+  'Home: distinguish project contributions from the simulated outcome');
 check(home.includes('href="assets/Kailani_Alarcon_Public_Resume.pdf" download') && home.includes('href="robotics-experiment.html"') && home.includes('Independent educational simulation'),
   'Home: provide direct research resume access and distinguish the synthetic educational experiment');
 check(home.includes('hero-research-question') && home.includes('I want robots working alongside astronauts') &&
   home.includes('I plan to pursue that question in doctoral research') &&
   home.includes('These directions are research goals, not completed experiments.'),
   'Home: must distinguish engineering contributions from research intentions');
-check(home.includes('href="projects/index.html?area=research"'),
-  'Home: faculty-mentored research should be directly discoverable');
+check(research.includes('href="projects/index.html?area=research"') && home.includes('href="research.html#questions"'),
+  'Faculty-mentored research should remain discoverable via the research page');
+const homeResearchLinks=home.match(/<div class="research-links">([\s\S]*?)<\/div>/)?.[1]||'';
+check((homeResearchLinks.match(/<a href=/g)||[]).length===2 && homeResearchLinks.includes('Research questions') && homeResearchLinks.includes('White papers and posters') && !home.includes('Run the robotics experiment</a>'),
+  'Home: keep two research links and remove the redundant experiment link line');
 check(!read('cosmic-theme.css').includes('.work-card .project-meta::before'),
   'Theme: decorative project rank numbering should not return');
 
@@ -423,7 +426,7 @@ const defaultMetrics=require('../robotics-experiment-model.js').runTrials({seed:
 check(defaultMetrics.meanRawRmse.toFixed(2)==='11.41' && defaultMetrics.meanFilteredRmse.toFixed(2)==='5.19' &&
   home.includes('11.41 to 5.19 mm') && read('robotics-experiment.html').includes('11.41 mm to 5.19 mm'),
   'Default simulated RMSE values must match the reproducible public model');
-check(home.includes('Evaluated workspace and loads and prepared ROS 2/MoveIt 2 simulations.'),
+check(home.includes('Evaluated workspace and loads. Prepared ROS 2/MoveIt 2 simulations.'),
   'Homepage robotic-arm card must retain workspace, load and ROS 2/MoveIt 2 contributions');
 check(home.includes('8 mm Gaussian position noise; EMA smoothing weight α = 0.30'),
   'Homepage sensing card must report default noise and smoothing settings');
@@ -485,8 +488,8 @@ check(read('project-directory.js').includes('briefs.forEach(brief=>') &&
 check(archive.includes('id="additional-project-briefs"') &&
   archive.includes('href="instron.html"') &&
   archive.includes('href="motor.html#arduino-pi-control"') &&
-  home.includes('href="projects/index.html#additional-project-briefs"'),
-  'CV/resume: additional briefs need direct links from project archive and homepage');
+  home.includes('href="projects/index.html"'),
+  'CV/resume: additional briefs remain accessible via the full project archive');
 for(const [anchor,label] of Object.entries(resumeProjectBriefs)){
   const file=anchor==='arduino-pi-control'?'projects/motor.html':'research.html';
   check(read(file).includes('id="'+anchor+'"'),
@@ -578,8 +581,8 @@ for(const [slug,category] of [
 ]) check([...archive.matchAll(/data-gallery-category="([^"]+)" href="([^"]+)"/g)].some(m=>m[2]===slug+'.html' && [...category.split(' '),'source'].every(tag=>m[1].split(' ').includes(tag))),
   'Archive: missing public code filter category for '+slug);
 check(archive.includes('data-gallery-filter="source"') &&
-  home.includes('href="projects/index.html?area=source"'),
-  'Home and archive should let visitors find projects with verifiable public code');
+  home.includes('href="projects/index.html"'),
+  'The project archive should let visitors find projects with verifiable public code');
 const archiveImages=[...archive.matchAll(/<img\b[^>]*>/g)].map(match=>match[0]);
 check(archiveImages.length===17 &&
   archiveImages.every((img,i)=>img.includes('loading="lazy"') &&
