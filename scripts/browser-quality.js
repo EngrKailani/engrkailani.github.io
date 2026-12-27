@@ -521,8 +521,19 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
         if(test.width===1440 && ['/research.html','/projects/nasa.html'].includes(test.path)){
           const brand=page.getByRole('link',{name:'Kailani Alarcon portfolio home',exact:true});
           await brand.click();
-          await page.waitForURL(url=>url.pathname==='/');
+          await page.waitForURL(url=>url.pathname==='/index.html');
           if(!await page.locator('#hero-title').isVisible())note(name+': header name did not reach the homepage');
+          if(!await page.locator('.hero').evaluate(el=>getComputedStyle(el).backgroundSize.includes('159px 133px')))note(name+': missing starfield after returning home');
+        }
+        if((test.path==='/' || (test.width===1440 && ['/research.html','/projects/nasa.html'].includes(test.path))) && [390,1440].includes(test.width)){
+          const starfield=()=>page.evaluate(()=>({time:performance.timeOrigin,background:getComputedStyle(document.querySelector('.hero')).backgroundImage,size:getComputedStyle(document.querySelector('.hero')).backgroundSize}));
+          const before=await starfield();
+          if(!before.size.includes('159px 133px') || !before.size.includes('211px 187px'))note(name+': missing permanent starfield');
+          await page.getByRole('link',{name:'Kailani Alarcon portfolio home',exact:true}).click();
+          await page.waitForURL(url=>url.hash==='#top');
+          const after=await starfield();
+          if(before.time!==after.time || before.background!==after.background || before.size!==after.size)
+            note(name+': clicking the homepage name reloaded the page or altered the stars');
         }
         reports.push({page:test.path,width:test.width,document:state,jsErrors:errors,axe,earlyTheme,buttonStates});
       } catch(e) {

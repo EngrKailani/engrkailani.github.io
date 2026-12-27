@@ -117,7 +117,7 @@ for(const file of pages){
   const prefix=file.startsWith('projects/')?'../':'';
   check((html.match(/<h1(?:\s[^>]*)?>/gi)||[]).length===1,file+': expected one h1');
   check(html.includes('href="'+prefix+'site-design.css?v='+designVersion+'"'),'Shared visual system missing or stale: '+file);
-  check(html.includes('<a class="cosmic-site-brand" href="/" aria-label="Kailani Alarcon portfolio home">'),file+': header name must link to homepage');
+  check(html.includes('<a class="cosmic-site-brand" href="'+(file==='index.html'?'#top':'/index.html')+'" aria-label="Kailani Alarcon portfolio home">'),file+': header name must link to homepage');
   check((html.match(/<footer\b[^>]*class="[^"]*site-shared-footer[^"]*"/g)||[]).length===1 && html.includes('aria-label="Footer navigation"'),'Shared footer missing: '+file);
   const pageIds=[...ids(file)];
   const allIds=[...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]);
