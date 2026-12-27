@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kailanialarcon.com/social/powershell.png">
-<link rel="stylesheet" href="../cosmic-theme.css?v=07839fbd80">
+<link rel="stylesheet" href="../cosmic-theme.css?v=4e2d688b1e">
 <script type="application/ld+json" data-portfolio-structured>
 {
   "@context": "https://schema.org",
@@ -94,16 +94,18 @@
 <header class="detail-heading">
 <p class="eyebrow">CS646 · Fall 2026 · Operating systems coursework</p><h1>PowerShell Systems &amp; Concurrency</h1><p>Inventory, safe CSV processing, and synchronized parallel tasks</p>
 </header>
-<section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid"><div class="project-evidence-first__item"><h3>Problem</h3><p>Audit system resources and coordinate concurrent tasks without corrupting shared data.</p></div>
-<div class="project-evidence-first__item"><h3>My contribution</h3><p>Implemented four CS646 lab workflows: inventory, CSV sorting, bounded concurrency and memory auditing.</p></div>
-<div class="project-evidence-first__item"><h3>Engineering tools</h3><p>PowerShell 7, Debian, CSV/SHA256, file locking, parallel tasks, procfs and cgroups.</p></div>
-<div class="project-evidence-first__item"><h3>Validation method</h3><p>Used hash checks, synchronized-counter experiments, timed serial/parallel workflows and memory snapshots as reported.</p></div>
-<div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Reported 300,000-row sort: 10.04 versus 7.19 s; 102 requests: 8.69 versus 1.68 s; unlocked counter 2 versus locked 100.</p></div>
-<div class="project-evidence-first__item"><h3>Limitations</h3><p>Historical report values were not rerun; several original scripts, datasets and raw logs are missing.</p></div></div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a></p></section>
+<section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid">
+    <div class="project-evidence-first__item"><h3>Problem</h3><p>Audit system resources and coordinate concurrent tasks without corrupting shared data.</p></div>
+    <div class="project-evidence-first__item"><h3>My contribution</h3><p>Implemented four CS646 lab workflows: inventory, CSV sorting, bounded concurrency and memory auditing.</p></div>
+    <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Reported 300,000-row sort: 10.04 versus 7.19 s; 102 requests: 8.69 versus 1.68 s; unlocked counter 2 versus locked 100.</p></div>
+    <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>PowerShell 7, Debian, CSV/SHA256, file locking, parallel tasks, procfs and cgroups.</p></div>
+    <div class="project-evidence-first__item"><h3>Validation method</h3><p>Used hash checks, synchronized-counter experiments, timed serial/parallel workflows and memory snapshots as reported.</p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Read the evidence and limitations.</a></p></div>
+  </div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a></p></section>
 <!-- media:project-powershell:start --><!-- media:project-powershell:end -->
 
 <nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#powershell-visuals">Visual results</a><a href="#project-method">Approach</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
-<section class="project-overview" id="project-overview" aria-label="Project overview"><span class="detail-tag">PROJECT 16 / 16</span><p class="detail-lead">Four CS646 operating-systems labs used PowerShell on Debian to examine system resources, CSV integrity, bounded concurrency, and memory use. All four lab reports survive, but only the original memory-audit script was recovered; newly written reference examples are identified separately.</p></section>
+<section class="project-overview" id="project-overview" aria-label="Project overview"><p class="detail-lead">Four CS646 operating-systems labs used PowerShell on Debian to examine system resources, CSV integrity, bounded concurrency, and memory use. All four lab reports survive, but only the original memory-audit script was recovered; newly written reference examples are identified separately.</p></section>
 <section class="project-visual-gallery" id="powershell-visuals" aria-labelledby="powershell-visuals-title">
 <header class="project-visual-gallery__head"><p class="eyebrow">OPERATING SYSTEMS / LAB EVIDENCE</p><h2 id="powershell-visuals-title">From system observations to concurrency and memory analysis</h2><p>The original four CS646 reports document inventory, safe sorting, bounded concurrency and repeatable memory auditing. The visualizations below reproduce only reported summary results or explain known memory and OS concepts; no historical raw log or performance trace was fabricated.</p></header>
 <article class="project-visual-gallery__item" aria-labelledby="ps-labs-title"><div class="project-visual-gallery__top"><div><h3 id="ps-labs-title">Four laboratory workflows</h3><p>The work moved from observing a Linux container to preserving CSV records, coordinating shared resources and tracking process memory.</p></div><span class="project-visual-gallery__count">FIG 01 / WORKFLOW</span></div><figure class="project-visual-gallery__figure" tabindex="0"><img src="powershell/visuals/lab_workflows.svg" width="960" height="500" loading="lazy" decoding="async" alt="Four operating system lab workflows: inventory, CSV sorting, concurrency, memory audit"><figcaption>Reconstructed overview from original Fall 2026 CS646 reports.</figcaption></figure></article>
@@ -124,7 +126,7 @@
 <div id="project-results" class="detail-results"><h2>Findings from original reports</h2><p>Lab 2 recorded 300,000-row CSV sorting in 10.04 seconds (standard) and 7.19 seconds (parallel), an independently recalculated 1.40× reported speedup. Lab 3 recorded 102 requests across three services in 8.69 seconds serially versus 1.68 seconds concurrently (5.17× reported speedup). A 100-increment shared-counter experiment ended at 2 without synchronization and 100 with locking. Lab 4 documented periodic memory collection; the original memory-audit.ps1 source has now been recovered. All timings and race outcomes are historical report values, not newly rerun experiments.</p></div>
 <div class="detail-buttons"><a href="index.html">Browse all projects ↗</a></div>
 </article>
-<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>Original Lab 1–4 reports underpin the historical values, and the Lab 4 memory-audit source is preserved. Reports, screenshots, raw CSVs, missing Labs 1–3 scripts and original performance logs remain unpublished. The new computational examples and ten passing synthetic checks do not establish fresh PowerShell or OS benchmarks.</p></section>
+<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>Historical report values were not rerun; several original scripts, datasets and raw logs are missing.</p><p>Original Lab 1–4 reports underpin the historical values, and the Lab 4 memory-audit source is preserved. Reports, screenshots, raw CSVs, missing Labs 1–3 scripts and original performance logs remain unpublished. The new computational examples and ten passing synthetic checks do not establish fresh PowerShell or OS benchmarks.</p></section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
 <span aria-hidden="true"> · </span>

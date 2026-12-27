@@ -8,8 +8,7 @@
     "height": 760,
     "provenance": "Generic schematic",
     "context": "NASA Marshall · Space robotics",
-    "contribution": "Defined requirements, evaluated workspace and loads, and prepared ROS 2/MoveIt 2 simulations.",
-    "evidence": "Feasibility and verification planning, not vacuum qualification.",
+    "evidence": "Independently developed requirements and a preliminary feasibility and verification plan for proposed lunar-dust testing.",
     "action": "Explore case study"
   },
   {
@@ -21,21 +20,19 @@
     "height": 540,
     "provenance": "Illustrative method",
     "context": "NASA Marshall · Computer vision",
-    "contribution": "Built Fiji/ImageJ and Python workflows for segmentation and particle metrology.",
-    "evidence": "Repeatable contamination metrics and quality checks; original NASA data are not public.",
+    "evidence": "Built repeatable Fiji/ImageJ and Python contamination metrics and quality checks; original NASA data are not public.",
     "action": "Explore case study"
   },
   {
     "title": "Sensing uncertainty in a three-link robot",
     "href": "robotics-experiment.html",
-    "image": "assets/robotics-experiment-preview.webp",
-    "alt": "Synthetic planar position plot comparing the true target, noisy measurement and smoothed inverse-kinematics endpoint",
+    "image": "assets/robotics-default-rmse.png",
+    "alt": "Mean endpoint RMSE in the default educational simulation: unfiltered 11.41 mm and smoothed 5.19 mm across 20 paired trials",
     "width": 960,
-    "height": 466,
-    "provenance": "Synthetic simulation output",
+    "height": 480,
+    "provenance": "Computed simulation results",
     "context": "Independent educational simulation",
-    "contribution": "Built a seeded simulation comparing raw and smoothed position feedback using paired trials.",
-    "evidence": "Reproducible synthetic error metrics and CSV exports, not physical robot validation.",
+    "evidence": "Simulation: mean endpoint RMSE fell from 11.41 to 5.19 mm across 20 paired synthetic trials.",
     "action": "Run the experiment"
   }
 ]

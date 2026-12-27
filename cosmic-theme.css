@@ -316,10 +316,6 @@ body:is(.project-page,.research-page,.wb-page) :is(a:hover){text-decoration-colo
 @media(max-width:1050px){
   .cosmic-site-header .cosmic-shared-toggle{margin-left:auto}
 }
-@media(max-width:490px){
-  .cosmic-site-header .cosmic-shared-toggle{width:40px;height:42px;overflow:hidden;font-size:0}
-  .cosmic-site-header .cosmic-shared-toggle::after{content:"◐";font-size:18px}
-}
 @media print{
   body:is(.cosmic-resume,.project-page,.research-page,.wb-page){background:white;color:black}
   .cosmic-site-header,.cosmic-shared-toggle{display:none!important}

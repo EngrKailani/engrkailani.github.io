@@ -23,6 +23,13 @@ async function theme(page,expected){
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),expected==='dark'?'#211a3b':'#fffbfd');
   const box=await t.boundingBox();
   assert(box&&box.width>=44&&box.height>=44,'appearance control must have a 44px target');
+  const decoration=await t.evaluate(el=>({after:getComputedStyle(el,'::after').content,
+    before:getComputedStyle(el,'::before').content}));
+  assert(['none','normal','""'].includes(decoration.after),'legacy generated icon must not appear beside the theme icon');
+  if(page.viewportSize().width<=490){
+    const icon=await t.locator('.theme-icon').boundingBox();
+    assert(icon&&Math.abs(icon.x+icon.width/2-(box.x+box.width/2))<=1,'mobile theme icon must be centered');
+  }
 }
 async function snap(page){
   // Wait for the next two rendered frames so native controls and fonts settle.

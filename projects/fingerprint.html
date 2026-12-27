@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kailanialarcon.com/social/fingerprint.png">
-<link rel="stylesheet" href="../cosmic-theme.css?v=07839fbd80">
+<link rel="stylesheet" href="../cosmic-theme.css?v=4e2d688b1e">
 <script type="application/ld+json" data-portfolio-structured>
 {
   "@context": "https://schema.org",
@@ -94,16 +94,18 @@
 <header class="detail-heading">
 <p class="eyebrow">2025 · Embedded systems</p><h1>Fingerprint Authentication</h1><p>UART fingerprint enrollment and identification on STM32</p>
 </header>
-<section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid"><div class="project-evidence-first__item"><h3>Problem</h3><p>Enroll multiple users and search fingerprints with embedded status feedback.</p></div>
-<div class="project-evidence-first__item"><h3>My contribution</h3><p>Contributed to the team implementation of UART sensor packet handling, template enrollment and identification, serial debugging, and status indication. The available record does not separately assign all individual modules.</p></div>
-<div class="project-evidence-first__item"><h3>Engineering tools</h3><p>STM32F767ZI, embedded C, UART packet framing, optical fingerprint module and GPIO.</p></div>
-<div class="project-evidence-first__item"><h3>Validation method</h3><p>Group demonstration covered enrollment, response handling, template search and status LEDs.</p></div>
-<div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Standalone group demonstration of 24 template IDs mapped to four users.</p></div>
-<div class="project-evidence-first__item"><h3>Limitations</h3><p>No independently measured error rates, security assessment or complete preserved test logs.</p></div></div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a></p></section>
+<section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid">
+    <div class="project-evidence-first__item"><h3>Problem</h3><p>Enroll multiple users and search fingerprints with embedded status feedback.</p></div>
+    <div class="project-evidence-first__item"><h3>My contribution</h3><p>Contributed to the team implementation of UART sensor packet handling, template enrollment and identification, serial debugging, and status indication. The available record does not separately assign all individual modules.</p></div>
+    <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Standalone group demonstration of 24 template IDs mapped to four users.</p></div>
+    <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>STM32F767ZI, embedded C, UART packet framing, optical fingerprint module and GPIO.</p></div>
+    <div class="project-evidence-first__item"><h3>Validation method</h3><p>Group demonstration covered enrollment, response handling, template search and status LEDs.</p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Read the evidence and limitations.</a></p></div>
+  </div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a></p></section>
 <!-- media:project-fingerprint:start --><!-- media:project-fingerprint:end -->
 
 <nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#project-method">Approach</a><a href="#fingerprint-visual-method">Method sketch</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
-<section class="project-overview" id="project-overview" aria-label="Project overview"><span class="detail-tag">PROJECT 04 / 16</span><p class="detail-lead">Our four-person embedded-systems group built a standalone fingerprint identification system around an STM32F767ZI and an optical sensor. Instead of relying on the sensor library, the firmware uses manually constructed UART command packets and response parsing. A guided enrollment process lets users register prints, while green and red LEDs indicate matching results.</p></section>
+<section class="project-overview" id="project-overview" aria-label="Project overview"><p class="detail-lead">Our four-person embedded-systems group built a standalone fingerprint identification system around an STM32F767ZI and an optical sensor. Instead of relying on the sensor library, the firmware uses manually constructed UART command packets and response parsing. A guided enrollment process lets users register prints, while green and red LEDs indicate matching results.</p></section>
 <article class="detail-card" aria-label="Fingerprint Authentication engineering detail"><h2 class="project-details-title">Engineering details</h2>
 
 
@@ -127,11 +129,11 @@
 
 
 </article>
-<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>Project methods and findings follow the available portfolio records. Original raw data and independent test evidence are not represented where unavailable.</p></section>
+<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>No independently measured error rates, security assessment or complete preserved test logs.</p><p>Project methods and findings follow the available portfolio records. Original raw data and independent test evidence are not represented where unavailable.</p></section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
 <span aria-hidden="true"> · </span>
-<a class="detail-home-link" href="leg.html">← 3-Link Leg Simulation</a>
+<a class="detail-home-link" href="hall.html">← Hall-Effect Wafer Measurements</a>
 <span aria-hidden="true"> · </span>
 <a class="detail-home-link" href="motor.html">STM32 Motor Timing &amp; PWM →</a>
 </nav></div></main>

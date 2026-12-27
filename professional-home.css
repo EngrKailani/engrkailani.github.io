@@ -229,3 +229,9 @@ body.cosmic-home #selected-work .work-card>figure img{display:block;width:100%;h
   outline:3px solid #ffd4ec;outline-offset:3px;
  }
 }
+
+/* Highlight the research question without changing the appearance-mode layout. */
+.cosmic-home .hero .hero-research-question{color:#f8c3df;font-size:clamp(1.05rem,2.2vw,1.3rem);line-height:1.5;font-weight:650;margin:0 0 16px;max-width:670px}
+.cosmic-home .home-paper-links{margin:9px 0 0;padding-inline-start:1.25rem;display:grid;gap:6px;font-size:.92rem}
+.cosmic-home .home-paper-links a{color:var(--cosmic-accent);overflow-wrap:anywhere}
+.cosmic-home .home-paper-links a:hover{color:var(--cosmic-accent-hover)}
