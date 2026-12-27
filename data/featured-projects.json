@@ -8,10 +8,9 @@
     "height": 760,
     "provenance": "Generic schematic",
     "context": "NASA Marshall · Space robotics",
-    "contribution": "Mapped requirements, analyzed workspace and loads, and prepared ROS 2/MoveIt 2 simulation.",
-    "evidence": "Feasibility assessment and verification plan; no vacuum qualification.",
-    "action": "Explore case study",
-    "spotlight": true
+    "contribution": "Defined requirements, evaluated workspace and loads, and prepared ROS 2/MoveIt 2 simulations.",
+    "evidence": "Feasibility and verification planning, not vacuum qualification.",
+    "action": "Explore case study"
   },
   {
     "title": "Lunar-regolith computer vision",
@@ -22,34 +21,21 @@
     "height": 540,
     "provenance": "Illustrative method",
     "context": "NASA Marshall · Computer vision",
-    "contribution": "Built Fiji/ImageJ and Python pipelines for image correction, segmentation and particle metrology.",
-    "evidence": "Repeatable contamination metrics and QC reports; no public NASA data.",
+    "contribution": "Built Fiji/ImageJ and Python workflows for segmentation and particle metrology.",
+    "evidence": "Repeatable contamination metrics and quality checks; original NASA data are not public.",
     "action": "Explore case study"
   },
   {
-    "title": "Contact mechanics and experimental test software",
-    "href": "projects/contact-mechanics.html",
-    "image": "projects/directory-thumbnails/contact-method.svg",
-    "alt": "Generic schematic of force sensing, a specimen and an actuator connected to a computer; not project-specific hardware",
+    "title": "Sensing uncertainty in a three-link robot",
+    "href": "robotics-experiment.html",
+    "image": "assets/robotics-experiment-preview.webp",
+    "alt": "Synthetic planar position plot comparing the true target, noisy measurement and smoothed inverse-kinematics endpoint",
     "width": 960,
-    "height": 540,
-    "provenance": "Generic schematic",
-    "context": "NASA Marshall · Test engineering",
-    "contribution": "Modeled extraction forces and built CAN motor control and automated test tools.",
-    "evidence": "Repeatable test workflow and force models; no public test results.",
-    "action": "Explore case study"
-  },
-  {
-    "title": "Three-link leg dynamics and simulation",
-    "href": "projects/leg.html",
-    "image": "projects/directory-thumbnails/leg.svg",
-    "alt": "Schematic illustration of a modeled three-link leg",
-    "width": 960,
-    "height": 540,
-    "provenance": "Model schematic",
-    "context": "UNR · Faculty-mentored Honors research",
-    "contribution": "Developed a MATLAB model of three-link leg kinematics and partial joint torque.",
-    "evidence": "Position, velocity and torque terms; no full inverse dynamics or measured gait.",
-    "action": "Explore case study"
+    "height": 466,
+    "provenance": "Synthetic simulation output",
+    "context": "Independent educational simulation",
+    "contribution": "Built a seeded simulation comparing raw and smoothed position feedback using paired trials.",
+    "evidence": "Reproducible synthetic error metrics and CSV exports, not physical robot validation.",
+    "action": "Run the experiment"
   }
 ]

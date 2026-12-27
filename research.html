@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=optional" rel="stylesheet">
   <script>try{const theme=localStorage.getItem('kailani-theme');document.documentElement.dataset.theme=theme==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
   <link rel="stylesheet" href="portfolio-upgrade.css?v=7b3390696d">
-  <link rel="stylesheet" href="research.css?v=8918df77d0">
+  <link rel="stylesheet" href="research.css?v=41fcd03899">
   <link rel="stylesheet" href="design-refresh.css?v=5ee6e5b71b">
   <script src="unified-theme.js?v=83cfaac609" defer></script>
   <title>Space Robotics Research & Publications | Kailani Alarcon</title>
@@ -94,11 +94,8 @@
   <section class="research-hero" aria-labelledby="research-title">
     <div>
       <h1 id="research-title">Space robotics research: manipulation, sensing, and control.</h1>
-      <p class="research-deck">Space is a rather inconvenient place for a robot to discover that its assumptions were wrong. My NASA and faculty-mentored research motivates my interest in perception, control, and robotic partners that recognize unreliable feedback and adapt to uncertain contact while working alongside astronauts.</p>
-      <div class="research-actions">
-        <a class="research-action research-action--primary" href="#investigations">Explore documented work <span aria-hidden="true">↗</span></a>
-        <a class="research-action" href="#writing">Technical writing <span aria-hidden="true">↗</span></a>
-      </div>
+      <p class="research-deck">Space is a rather inconvenient place for a robot to discover that its assumptions were wrong. My NASA and faculty-mentored research motivates my interest in reliable perception and contact-aware control for robots working alongside astronauts.</p>
+      
     </div>
     <div class="research-hero-visual" aria-hidden="true">
       
@@ -106,17 +103,17 @@
       <div class="research-visual-caption">Illustrative manipulator model, not hardware geometry</div>
     </div>
   </section>
-  <div class="research-disclosure" role="note"><strong>Evidence and status.</strong> Completed engineering and proposed research are distinguished below. NASA summaries describe my individual contributions; internal imagery, equipment specifications, test data and performance comparisons are not public.</div>
   <nav class="research-jumps" aria-label="Research page sections"><a href="#investigations">Completed work</a><a href="#writing">Publications &amp; presentations</a><a href="#directions">Research interests</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+  <div class="research-disclosure" role="note"><strong>Evidence and status.</strong> Completed work and research proposals are labeled separately. NASA summaries describe my individual contributions, not official findings; internal imagery, specifications and test data are omitted.</div>
 
   <section id="investigations" class="research-section" aria-labelledby="investigations-title">
     <div class="research-section-heading">
       <h2 id="investigations-title">Documented research and engineering experience.</h2>
-      <p>I enjoy the moment when a question becomes something I can model, measure, and test. These investigations summarize internship engineering and faculty-mentored research.</p>
+      <p>Internship engineering and faculty-mentored investigations, with evidence and limitations.</p>
     </div>
     <div class="research-study-grid">
       <article class="research-study">
-        <p class="research-meta">NASA MARSHALL / ROBOTIC SYSTEMS / INTERNSHIP ENGINEERING</p>
+        <p class="research-meta">NASA Marshall · Internship engineering</p>
         <h3>High-vacuum robotic-arm feasibility</h3>
         <p>Developed requirements, assessed workspace and preliminary loads, and prepared ROS 2/MoveIt 2 simulations and controls for proposed lunar-dust testing under NASA mentorship.</p>
         <p class="research-result"><strong>Evidence boundary:</strong> Feasibility assessment and verification plan, not an operational or vacuum-qualified robot.</p>
@@ -124,7 +121,7 @@
       </article>
       <article class="research-study" id="regolith-analysis"><p class="research-meta">NASA Marshall · Internship engineering</p><h3>Lunar-regolith computer vision</h3><p>Built Fiji/ImageJ and Python workflows for illumination correction, segmentation, particle metrology, and spatial contamination analysis.</p><p class="research-result"><strong>Evidence boundary:</strong> Structured contamination metrics and quality-control reports; original data and performance comparisons are not public.</p><a href="projects/regolith.html">Read case study and try a model <span aria-hidden="true">↗</span></a></article>
       <article class="research-study" id="leg-research">
-        <p class="research-meta">UNR / HONORS SIGNATURE EXPERIENCE / FACULTY-MENTORED RESEARCH</p>
+        <p class="research-meta">UNR · Faculty-mentored Honors research</p>
         <h3>Three-link human-leg dynamics</h3>
         <p>Developed a MATLAB Level-2 S-function for foot position, Jacobian-mapped velocity, and partial torque in a student-initiated Honors project mentored by Dr. Sesh Commuri. The returned torque does not include the joint-acceleration term.</p>
         <p class="research-result"><strong>Evidence boundary:</strong> Source and independent equation checks support the kinematics, not complete inverse dynamics, recovered Simulink execution, or measured gait.</p>
@@ -132,7 +129,7 @@
         <a href="projects/leg.html">Read Honors research case study <span aria-hidden="true">↗</span></a>
       </article>
       <article class="research-study" id="vna-research">
-        <p class="research-meta">UNR / HONORS SIGNATURE EXPERIENCE / FACULTY-MENTORED RESEARCH</p>
+        <p class="research-meta">UNR · Faculty-mentored Honors research</p>
         <h3>Virtual vector network analyzer</h3>
         <p>Developed a MATLAB two-port virtual VNA for stepped-frequency radar, with S-parameter visualization, SOLT calibration methodology, and Touchstone exports. Student-initiated Honors project mentored by Dr. Jihwan Yoon.</p>
         <p class="research-result"><strong>Evidence boundary:</strong> Original RF data and calibration coefficients are unavailable for public verification. Later illustrative plots use synthetic traces.</p>
@@ -151,26 +148,23 @@
   <section id="writing" class="research-section" aria-labelledby="writing-title">
     <div class="research-section-heading">
       <h2 id="writing-title">Technical writing and <em>publications.</em></h2>
-      <p>Industry white papers, student presentations and publication status.</p>
+      <p>Industry technical publications and student posters.</p>
     </div>
     <div class="research-writing-layout">
       <article class="research-writing-card">
-        <span class="research-status">PROFESSIONAL TECHNICAL DOCUMENTATION · 2 REPORTS</span>
+        
         <h3>Industry engineering white papers</h3>
         <ul class="research-publications">
           <li><a href="https://luxdynamics.com/wp-content/uploads/2026/04/Thermal-Validation-of-Commercial-LED-Luminaires-1.pdf" target="_blank" rel="noopener noreferrer"><em>Thermal Validation of Commercial LED Luminaires</em> (PDF)</a><span>Kailani P. Alarcon · LUX Dynamics · Prepared <time datetime="2026-02-05">February 5, 2026</time> · Industry white paper</span></li>
           <li><a href="https://luxdynamics.com/wp-content/uploads/2026/04/Copy-of-Understanding-Optical-Lens-Performance-in-LED-Luminaires-1.pdf" target="_blank" rel="noopener noreferrer"><em>Understanding Optical Lens Performance in LED Luminaires</em> (PDF)</a><span>Kailani P. Alarcon · LUX Dynamics · Prepared <time datetime="2026-03-10">March 10, 2026</time> · Industry white paper</span></li>
         </ul>
-        <p>Authored industry white papers published by LUX Dynamics and reviewed by its engineering lead. These are internally reviewed technical publications, not peer-reviewed academic articles. <a href="https://luxdynamics.com/presentations/" target="_blank" rel="noopener noreferrer">View the publisher's publication directory</a>.</p>
+        <p>Published by LUX Dynamics and internally reviewed by its engineering lead, not peer-reviewed academic articles. <a href="https://luxdynamics.com/presentations/" target="_blank" rel="noopener noreferrer">View the publisher's publication directory</a>.</p>
       </article>
       <article class="research-writing-card">
-        <span class="research-status">STUDENT POSTERS</span>
-        <h3>Student posters &amp; scholarly publication record</h3>
+        
+        <h3>Student posters</h3>
         <p>Student posters include <em>IVerify: Noninvasive IV Occlusion Detection System</em> (UNR Innovation Day, May 2026) and <em>Designing LEGO: Environmental Sustainability and Engineering Design Review</em> (ENGR 301 Poster Session, May 2025). No peer-reviewed journal or conference articles are claimed. <a href="academic-cv.html">See the academic CV</a> for the full record.</p>
-        <ul>
-          <li><a href="projects/index.html">Explore the engineering project archive</a></li>
-          <li><a href="workbench.html">Try the browser-only engineering workbench</a></li>
-        </ul>
+        
       </article>
     </div>
     <!-- media:nasa-presentation:start --><!-- media:nasa-presentation:end -->
@@ -267,7 +261,7 @@
   </section>
 
   <section class="research-next" aria-labelledby="research-next-title">
-    <div><h2 id="research-next-title">From models to <em>measured evidence.</em></h2><p>The project archive documents my current engineering foundation. I hope to extend this work through doctoral research in space robotics and astronaut-relevant human–robot operations.</p></div>
+    <div><h2 id="research-next-title">From models to <em>measured evidence.</em></h2><p>Explore engineering case studies, public source code and educational models.</p></div>
     <a class="research-action research-action--primary" href="projects/index.html">Explore projects <span aria-hidden="true">↗</span></a>
   </section>
 </main>

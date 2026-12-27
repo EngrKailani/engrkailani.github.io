@@ -262,3 +262,23 @@ html{scroll-padding-top:98px;scroll-behavior:smooth}
 /* Explicitly preserve readable secondary actions across both themes. */
 body.research-page .research-hero a.research-action:not(.research-action--primary){color:var(--cosmic-ink);background:var(--cosmic-paper);border-color:var(--cosmic-line)}
 :root[data-theme="dark"] body.research-page .research-hero a.research-action:not(.research-action--primary){color:#faeff8!important;background:#33283f;border-color:var(--cosmic-line)}
+
+/* Compact reading rhythm: preserve all research anchors, evidence and printable content. */
+@media screen {
+ body.research-page:not(.cv-page) #research-main .research-hero{padding:clamp(20px,3vw,36px);gap:clamp(20px,3vw,40px)}
+ body.research-page #research-main .research-deck{margin-bottom:0;line-height:1.7}
+ body.research-page #research-main .research-hero-visual{min-height:0;padding:14px;max-width:340px;justify-self:end}
+ body.research-page #research-main .research-hero-visual svg{margin:0 0 6px}
+ body.research-page #research-main .research-jumps{margin:18px 0 14px;padding-bottom:14px}
+ body.research-page #research-main .research-section{padding-top:clamp(32px,4vw,50px)}
+ body.research-page #research-main .research-section-heading{margin-bottom:18px}
+ body.research-page #research-main .research-study{gap:8px;padding:18px}
+ body.research-page #research-main .research-study .research-result{padding:9px 12px}
+ body.research-page #research-main .research-writing-card{padding:18px}
+ body.research-page #research-main .research-next{margin-block:32px 48px}
+}
+@media screen and (max-width:700px){
+ body.research-page #research-main .research-hero-visual{justify-self:start;width:100%;max-width:260px}
+ body.research-page #research-main .research-hero h1{margin-bottom:12px}
+ body.research-page #research-main .research-section{padding-top:30px}
+}

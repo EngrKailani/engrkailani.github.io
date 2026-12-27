@@ -239,9 +239,9 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
         }
         if(test.path==='/') {
           const cards=await page.locator('.work-card').count();
-          if(cards!==4)note(name+': expected four curated project cards, found '+cards);
+          if(cards!==3)note(name+': expected three curated project cards, found '+cards);
           const mediaLabels=page.locator('.work-card figure .work-media-note');
-          if(await mediaLabels.count()!==4)note(name+': expected a visible provenance label on each project');
+          if(await mediaLabels.count()!==3)note(name+': expected a visible provenance label on each project');
           else {
             const visible=await mediaLabels.evaluateAll(els=>els.every(el=>{
               const s=getComputedStyle(el),r=el.getBoundingClientRect();
@@ -262,14 +262,14 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             return {
               columns:getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length,
               mediaRange:Math.max(...media)-Math.min(...media),
-              pairsAligned:[0,2].every(i=>Math.abs(rects[i].top-rects[i+1].top)<2),
-              equalCardRows:[0,2].every(i=>Math.abs(rects[i].height-rects[i+1].height)<2)
+              pairsAligned:rects.every(r=>Math.abs(r.top-rects[0].top)<2),
+              equalCardRows:rects.every(r=>Math.abs(r.height-rects[0].height)<2)
             };
           });
-          if(test.width>=761){
-            if(gridLayout.columns!==2 || !gridLayout.pairsAligned || !gridLayout.equalCardRows ||
+          if(test.width>980){
+            if(gridLayout.columns!==3 || !gridLayout.pairsAligned || !gridLayout.equalCardRows ||
                gridLayout.mediaRange>2)
-              note(name+': four featured projects are not evenly aligned in two desktop rows');
+              note(name+': three featured projects are not evenly aligned in one desktop row');
           } else if(gridLayout.columns!==1 || gridLayout.mediaRange>2){
             note(name+': featured projects should stack with even media heights on narrow screens');
           }

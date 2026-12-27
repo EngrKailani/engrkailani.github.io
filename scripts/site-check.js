@@ -216,8 +216,8 @@ check(read('projects/case-print.css').includes('@media print') &&
 check(read('research.css').includes('@media print') &&
   read('research.css').includes('.research-publications li'),
   'Research print layout should preserve documented publications and proposal boundaries');
-check((home.match(/<article class="work-card(?:\s[^"]*)?"/g)||[]).length===4,
-  'Home: four featured projects expected');
+check((home.match(/<article class="work-card(?:\s[^"]*)?"/g)||[]).length===3,
+  'Home: three featured projects expected');
 check(home.includes('<a href="projects/thermal.html">Thermal controller and logger</a>') &&
   home.includes('href="projects/contact-mechanics.html"'),
   'Home: recent test engineering and thermal automation should remain discoverable');
@@ -228,10 +228,12 @@ check(!home.includes('class="footer-signoff"')&&!home.includes('class="eyebrow"'
 
 const featureCards=[...home.matchAll(/<article class="work-card(?:\s[^"]*)?">([\s\S]*?)<\/article>/g)]
   .map(m=>m[1]);
-check(featureCards.length===4 &&
+check(featureCards.length===3 &&
   featureCards.every(card=>card.includes('<strong>My contribution:</strong>') &&
     card.includes('<strong>Outcome:</strong>')),
   'Home: every featured case study needs contribution and evidence-boundary summaries');
+check(home.includes('href="assets/Kailani_Alarcon_Public_Resume.pdf" download') && home.includes('href="robotics-experiment.html"') && home.includes('Independent educational simulation'),
+  'Home: provide direct research resume access and distinguish the synthetic educational experiment');
 check(home.includes('My engineering work spans') &&
   home.includes('I plan to pursue doctoral research') &&
   home.includes('These directions are research goals, not completed experiments.'),
@@ -528,10 +530,10 @@ for(const file of retiredRuntimeFiles)
   check(!fs.existsSync(path.join(root,file)),
     'Retired interactive asset unexpectedly restored: '+file);
 const homepageMedia=[...home.matchAll(/<figcaption class="work-media-note">([^<]+)<\/figcaption>/g)].map(m=>m[1]);
-check(homepageMedia.length===4 &&
+check(homepageMedia.length===3 &&
   homepageMedia.includes('Generic schematic') &&
   homepageMedia.includes('Illustrative method') &&
-  homepageMedia.includes('Model schematic'),
+  homepageMedia.includes('Synthetic simulation output'),
   'Home: every selected project needs an accurate visible visual-provenance label');
 check(read('cosmic-theme.css').includes('.cosmic-home .work-media-note'),
   'Theme: visual provenance needs visible, readable label styles');
