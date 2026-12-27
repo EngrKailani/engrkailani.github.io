@@ -320,6 +320,13 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             note(name+': project styles should load the dedicated lean bundle without hiding content');
         }
         if(test.path==='/projects/index.html') {
+          const toolbarGap=await page.evaluate(()=>{
+            const input=document.querySelector('#directory-search');
+            const filters=document.querySelector('.directory-filter-set');
+            return filters.getBoundingClientRect().top-input.getBoundingClientRect().bottom;
+          });
+          if(toolbarGap>30||toolbarGap<0)
+            note(name+': project search and filters should sit together, gap '+Math.round(toolbarGap)+'px');
           const more=page.locator('#directory-more');
           if(await more.evaluate(el=>el.open)||await page.locator('.directory-research-path').isVisible())note(name+': secondary browsing controls must start collapsed');
           if(await page.locator('.detail-heading h1').textContent()!=='Engineering projects')note(name+': archive heading should be compact');
