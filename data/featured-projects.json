@@ -8,7 +8,7 @@
     "height": 760,
     "provenance": "Generic schematic",
     "context": "NASA Marshall · Space robotics",
-    "evidence": "Developed robotic-arm requirements under NASA mentor oversight. Produced a preliminary feasibility and verification plan for proposed lunar-dust testing.",
+    "evidence": "Developed robotic-arm requirements under NASA mentor oversight. Evaluated workspace and loads and prepared ROS 2/MoveIt 2 simulations.",
     "action": "Explore case study"
   },
   {
@@ -32,7 +32,7 @@
     "height": 480,
     "provenance": "Computed simulation results",
     "context": "Independent educational simulation",
-    "evidence": "Simulation: mean endpoint RMSE fell from 11.41 to 5.19 mm across 20 paired synthetic trials.",
+    "evidence": "Simulation: mean endpoint RMSE fell from 11.41 to 5.19 mm across 20 paired synthetic trials (8 mm Gaussian position noise; EMA smoothing weight α = 0.30).",
     "action": "Run the experiment"
   }
 ]
