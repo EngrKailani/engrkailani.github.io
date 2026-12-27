@@ -23,12 +23,39 @@
   </script>
 <link rel="stylesheet" href="cosmic-theme.css?v=cb80a3fc82">
 <link rel="stylesheet" href="site-design.css?v=f4ad8a6671">
+<style id="homepage-starfield">
+@media screen {
+  :root[data-theme] body.portfolio-home #main .hero {
+    background-image:
+      radial-gradient(circle at 14px 18px,rgba(255,240,245,.50) 1px,transparent 1.7px),
+      radial-gradient(circle at 73px 61px,rgba(234,215,245,.43) .85px,transparent 1.6px),
+      radial-gradient(circle at 112px 35px,rgba(243,213,231,.37) .75px,transparent 1.55px),
+      radial-gradient(ellipse at 82% 20%,#7a406b71,transparent 47%),
+      radial-gradient(ellipse at 8% 92%,#7a28534a,transparent 55%),
+      linear-gradient(115deg,#17152d,#261b3f 62%,#3d254d);
+    background-size:159px 133px,211px 187px,289px 251px,100% 100%,100% 100%,100% 100%;
+    background-repeat:repeat,repeat,repeat,no-repeat,no-repeat,no-repeat;
+  }
+  :root[data-theme] body.portfolio-home #main .contact-section {
+    background-image:
+      radial-gradient(circle at 14px 18px,rgba(255,240,245,.50) 1px,transparent 1.7px),
+      radial-gradient(circle at 73px 61px,rgba(234,215,245,.43) .85px,transparent 1.6px),
+      radial-gradient(circle at 112px 35px,rgba(243,213,231,.37) .75px,transparent 1.55px),
+      radial-gradient(ellipse at 85% 0%,#653b6899,transparent 55%),
+      linear-gradient(115deg,#19172f,#312145);
+    background-size:159px 133px,211px 187px,289px 251px,100% 100%,100% 100%;
+    background-repeat:repeat,repeat,repeat,no-repeat,no-repeat;
+  }
+  body.portfolio-home #main .hero::before,
+  body.portfolio-home #main .contact-section::before { display:none; }
+}
+</style>
 </head>
-<body class="cosmic-home portfolio-home">
+<body id="top" class="cosmic-home portfolio-home">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="cosmic-site-header">
   <nav class="cosmic-site-nav" aria-label="Main navigation">
-    <a class="cosmic-site-brand" href="/" aria-label="Kailani Alarcon portfolio home">Kailani Alarcon</a>
+    <a class="cosmic-site-brand" href="#top" aria-label="Kailani Alarcon portfolio home">Kailani Alarcon</a>
     <div class="cosmic-desktop-links">
       <a href="index.html" aria-current="page">Home</a>
       <a href="research.html">Research</a>
