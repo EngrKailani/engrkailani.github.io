@@ -7,6 +7,7 @@
   const briefSection=document.getElementById('additional-project-briefs');
   const briefCount=document.getElementById('directory-brief-count');
   const groups=[...document.querySelectorAll('[data-gallery-group]')];
+  const archive=document.getElementById('project-archive');
   const jumpNav=document.getElementById('directory-jump');
   const jumpLinks=[...document.querySelectorAll('[data-directory-jump]')];
   const buttons=[...document.querySelectorAll('[data-gallery-filter]')];
@@ -71,10 +72,6 @@
       card.hidden=!(matchType&&matchQuery);
       if(!card.hidden)visible++;
     });
-    groups.forEach(group=>{
-      const hasResults=[...group.querySelectorAll('[data-gallery-category]')].some(card=>!card.hidden);
-      group.hidden=!hasResults;
-    });
     briefs.forEach(brief=>{
       const matchType=category==='all'||(brief.dataset.briefCategory||'').split(' ').includes(category);
       const index=briefSearchIndex.get(brief)||'';
@@ -83,6 +80,14 @@
       brief.hidden=!(matchType&&matchQuery);
       if(!brief.hidden)visibleBriefs++;
     });
+    groups.forEach(group=>{
+      const hasResults=[...group.querySelectorAll('[data-gallery-category], [data-brief-category]')].some(card=>!card.hidden);
+      group.hidden=!hasResults;
+    });
+    if(archive){
+      const directTarget=document.getElementById(location.hash.slice(1));
+      archive.open=!archive.hidden && (category!=='all'||terms.length>0||!!(directTarget&&archive.contains(directTarget)));
+    }
     buttons.forEach(button=>{
       const total=available.get(button.dataset.galleryFilter)||0;
       let badge=button.querySelector('.directory-filter-count');
@@ -105,17 +110,17 @@
       const target=document.getElementById(link.dataset.directoryJump);
       const group=target?.closest('[data-gallery-group]');
       const amount=target===briefSection?visibleBriefs:
-        (group?.querySelectorAll('[data-gallery-category]:not([hidden])').length||0);
+        (group?.querySelectorAll('[data-gallery-category]:not([hidden]), [data-brief-category]:not([hidden])').length||0);
       link.hidden=amount===0;
       if(amount>0)visibleSections++;
       const badge=link.querySelector('.directory-jump__count');
       if(badge)badge.textContent=String(amount);
       link.setAttribute('aria-label',link.dataset.directoryJumpLabel+
-        ': '+amount+' visible '+(amount===1?'project':'projects'));
+        ': '+amount+' matching '+(amount===1?'project':'projects'));
     });
     if(jumpNav)jumpNav.hidden=visibleSections===0;
     if(briefCount)briefCount.textContent='Showing '+visibleBriefs+' of '+briefs.length+' additional projects';
-    if(count)count.textContent='Showing '+(visible+visibleBriefs)+' of '+(cards.length+briefs.length)+' projects';
+    if(count)count.textContent=(category==='all'&&!terms.length?'': 'Showing ')+(visible+visibleBriefs)+' of '+(cards.length+briefs.length)+' projects'+(category==='all'&&!terms.length?' · 12 archived':'');
     if(empty)empty.hidden=visible+visibleBriefs!==0;
     if(clearFilters)clearFilters.hidden=category==='all'&&!terms.length;
     // A previous asynchronous clipboard write must not overwrite the latest view state.
@@ -132,6 +137,7 @@
     saveDirectoryToUrl(changed?'push':'replace');
     search?.focus();
   }
+  jumpLinks.forEach(link=>link.addEventListener('click',()=>{if(link.dataset.directoryJump==='group-archive'&&archive)archive.open=true;}));
   search?.addEventListener('input',()=>{updateDirectory();saveDirectoryToUrl()});
   search?.addEventListener('keydown',event=>{
     if(event.key==='Escape' && search.value){

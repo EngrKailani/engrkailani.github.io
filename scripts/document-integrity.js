@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const docs=[
   {page:'academic-cv.html',pdf:'assets/Kailani_Alarcon_CV.pdf',title:'Academic CV'},
-  {page:'resume.html',pdf:'assets/Kailani_Alarcon_Public_Resume.pdf',title:'Résumé'}
+  {page:'resume.html',pdf:'assets/Kailani_Alarcon_Public_Resume.pdf',title:'Résumé &amp; Academic CV'}
 ];
 for(const {page,pdf,title} of docs){
   const html=fs.readFileSync(page,'utf8');
@@ -29,5 +29,6 @@ assert(fs.readFileSync('assets/Kailani_Alarcon_Master_Resume.pdf').equals(fs.rea
 const currentBytes=fs.readFileSync(current);
 assert(currentBytes.length>5000&&currentBytes.subarray(0,5).toString('ascii')==='%PDF-'&&currentBytes.subarray(-1024).toString('latin1').includes('%%EOF'),'Current research résumé PDF is invalid');
 assert(fs.readFileSync('resume.html','utf8').includes('href="'+current+'" download'),'Current research résumé download link missing');
+assert(fs.readFileSync('resume.html','utf8').includes('href="assets/Kailani_Alarcon_CV.pdf" download'),'Combined document page must link directly to academic CV PDF');
 console.log('PASS current research résumé: '+currentBytes.length+' bytes');
 console.log('PDF link checks passed. This script does not verify PDF content or rendered typography.');
