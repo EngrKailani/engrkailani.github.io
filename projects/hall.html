@@ -60,7 +60,7 @@
 }
 </script>
 <link rel="stylesheet" href="../portfolio-media.css?v=51ae5ed9cb">
-<link rel="stylesheet" href="../portfolio-reading.css?v=457c7b345a">
+<link rel="stylesheet" href="../portfolio-reading.css?v=de9563c779">
 <link rel="stylesheet" href="../site-design.css?v=9b480a7f06">
 <link rel="stylesheet" href="case-print.css?v=7549489068" media="print">
 </head>
@@ -100,11 +100,17 @@
     <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Reported carrier mobility, resistivity and concentration have uncertainties larger than their estimates; n/p classifications split 15–15.</p></div>
     <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>M91 FastHall, MeasureLINK, four-terminal contacts and Hall analysis.</p></div>
     <div class="project-evidence-first__item"><h3>Validation method</h3><p>Reviewed the original December 2025 reported values, uncertainty and carrier classifications.</p></div>
-    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Read the evidence and limitations.</a></p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Original contact readings, thickness, calibration and magnetic settings are missing; one resistivity unit is ambiguous.</a></p></div>
   </div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a></p></section>
 <!-- media:project-hall:start --><!-- media:project-hall:end -->
 
 <nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#hall-visuals">Visual walkthrough</a><a href="#project-method">Approach</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+<section class="project-visual-gallery project-key-figure" aria-label="Key figure"><article class="project-visual-gallery__item" aria-labelledby="hall-setup-title">
+ <div class="project-visual-gallery__top"><div><h3 id="hall-setup-title">Four contacts, magnetic field and measurement hardware</h3><p>The Van der Pauw geometry uses four edge contacts, while the Hall measurement relates magnetic field and transverse voltage to charge-carrier behavior. The original laboratory used an M91 FastHall controller and MeasureLINK software.</p></div><span class="project-visual-gallery__count">FIG 01 / SETUP CONCEPT</span></div>
+ <figure class="project-visual-gallery__figure" tabindex="0"><img src="hall/media/four-contact-measurement.svg" width="1280" height="720" loading="lazy" decoding="async" alt="Dark-pink and cyan conceptual Hall-effect diagram depicting a four-contact wafer, perpendicular magnetic field, current, voltage direction, Van der Pauw stage, M91 FastHall controller and MeasureLINK software.">
+ <figcaption>Conceptual test configuration only. Contacts and polarity are assigned for illustration; the original wafer geometry, exact lead wiring, magnetic-field settings and test fixture photographs are not available.</figcaption></figure>
+</article></section>
+<details class="case-detail-disclosure" id="technical-details"><summary>Technical details</summary>
 <section class="project-overview" id="project-overview" aria-label="Project overview">
 
 <p class="detail-lead">I used a semiconductor measurement setup to investigate the electrical transport properties of a wafer. The experiment combined the Hall effect with Van der Pauw measurements, connecting an applied magnetic field and measured voltage to resistivity, carrier type, concentration, and mobility. The results show why contact quality, instrument setup, and uncertainty must be considered before drawing material-property conclusions.</p>
@@ -117,11 +123,7 @@
  <h2 id="hall-visuals-title">How Hall measurements reveal wafer properties</h2>
  <p>These illustrations explain the four-contact method, documented December 2025 results, and the equations linking measured signals to transport properties. They are newly constructed from the available report and general measurement theory, not screenshots or instrument exports.</p>
 </header>
-<article class="project-visual-gallery__item" aria-labelledby="hall-setup-title">
- <div class="project-visual-gallery__top"><div><h3 id="hall-setup-title">Four contacts, magnetic field and measurement hardware</h3><p>The Van der Pauw geometry uses four edge contacts, while the Hall measurement relates magnetic field and transverse voltage to charge-carrier behavior. The original laboratory used an M91 FastHall controller and MeasureLINK software.</p></div><span class="project-visual-gallery__count">FIG 01 / SETUP CONCEPT</span></div>
- <figure class="project-visual-gallery__figure" tabindex="0"><img src="hall/media/four-contact-measurement.svg" width="1280" height="720" loading="lazy" decoding="async" alt="Dark-pink and cyan conceptual Hall-effect diagram depicting a four-contact wafer, perpendicular magnetic field, current, voltage direction, Van der Pauw stage, M91 FastHall controller and MeasureLINK software.">
- <figcaption>Conceptual test configuration only. Contacts and polarity are assigned for illustration; the original wafer geometry, exact lead wiring, magnetic-field settings and test fixture photographs are not available.</figcaption></figure>
-</article>
+
 <article class="project-visual-gallery__item" aria-labelledby="hall-results-title">
  <div class="project-visual-gallery__top"><div><h3 id="hall-results-title">The reported results and why uncertainty matters</h3><p>The lab report lists nominal resistivity, carrier concentration and mobility values, each with uncertainty greater than its corresponding estimate. It also records 15 n-type and 15 p-type classifications, an inconclusive split.</p></div><span class="project-visual-gallery__count">FIG 02 / REPORTED DATA</span></div>
  <figure class="project-visual-gallery__figure" tabindex="0"><img src="hall/media/reported-uncertainty.svg" width="1280" height="720" loading="lazy" decoding="async" alt="Three comparison bars for historical EE421 laboratory estimates versus larger uncertainty magnitudes: resistivity 11 ± 177 mΩ as written, carrier concentration 1.99 ± 3.04 times ten to the fifteenth per cubic centimeter, mobility 2.90 ± 4.62 times ten to the fifth square centimeters per volt-second; and an equal split of 15 n-type and 15 p-type classifications.">
@@ -150,6 +152,7 @@
 
 
 </article>
+</details>
 <section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>Original contact readings, thickness, calibration and magnetic settings are missing; one resistivity unit is ambiguous.</p><p><strong>Limitations:</strong> The results graphic transcribes the original report summary; the setup and equations are educational reconstructions. Reported uncertainty definitions are unknown, and all three ± terms exceed their central estimates. No definite carrier type, doping classification or reliable material specification is claimed.</p></section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
@@ -161,5 +164,5 @@
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../research.html">Research</a><a href="../projects/index.html">Projects</a><a href="../about.html">About</a><a href="../resume.html">Résumé</a><a href="#project-main">Back to top</a></nav></div></footer>
 <script src="../unified-theme.js?v=acfa1ead65" defer></script>
 <script src="../print-document.js?v=9faffe9cf5" defer></script>
-<script src="../portfolio-reading.js?v=86d6b13158" defer></script>
+<script src="../portfolio-reading.js?v=61e191e6d3" defer></script>
 </body></html>

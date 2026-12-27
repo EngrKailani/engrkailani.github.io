@@ -25,3 +25,12 @@
   index=items.findIndex(item=>item.a===link);if(index<0)return;e.preventDefault();origin=link;if(!dialog)build();display();dialog.showModal();close.focus();
  });
 })();
+/* Open a collapsed section when a link points inside it. */
+(()=>{'use strict';
+ function reveal(id){const target=id&&document.getElementById(id);if(!target)return;let changed=false;
+  for(let d=target.closest('details');d;d=d.parentElement.closest('details'))if(!d.open){d.open=true;changed=true}
+  if(changed)target.scrollIntoView();}
+ const fromHash=()=>reveal(decodeURIComponent(location.hash.slice(1)));
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)reveal(a.getAttribute('href').slice(1))},true);
+ addEventListener('hashchange',fromHash);fromHash();
+})();

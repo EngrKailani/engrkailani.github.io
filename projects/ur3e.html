@@ -62,7 +62,7 @@
 }
 </script>
 <link rel="stylesheet" href="../portfolio-media.css?v=51ae5ed9cb">
-<link rel="stylesheet" href="../portfolio-reading.css?v=457c7b345a">
+<link rel="stylesheet" href="../portfolio-reading.css?v=de9563c779">
 <link rel="stylesheet" href="../site-design.css?v=9b480a7f06">
 <link rel="stylesheet" href="case-print.css?v=7549489068" media="print">
 </head>
@@ -104,14 +104,20 @@
     <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>The zero-angle configuration yielded Jacobian rank 5 (singular); another analyzed configuration reached full rank.</p></div>
     <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>MATLAB, Denavit–Hartenberg frames, homogeneous transformations, Jacobian analysis.</p></div>
     <div class="project-evidence-first__item"><h3>Validation method</h3><p>Evaluated Jacobian rank for multiple joint configurations using the team’s kinematic model.</p></div>
-    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Read the evidence and limitations.</a></p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Our results are mathematical team analysis, not physical UR3e testing. The original DH table, full numerical Jacobian outputs, exact nonsingular joint vector and rank threshold are not published here. The diagram illustrates the reported rank comparison rather than experimental measurements.</a></p></div>
   </div>
 <p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a><a href="#ur3e-analysis">See reported Jacobian-rank comparison ↗</a></p>
 </section>
-<section class="portfolio-demo" aria-label="Related interactive demonstration"><h2>Try an interactive model</h2><p>This separate educational model illustrates related concepts, not the original project hardware or measurements.</p><p><a href="../workbench.html#wb-panel-robot">Try forward and inverse kinematics</a></p></section>
+
 <!-- media:project-ur3e:start --><!-- media:project-ur3e:end -->
 
 <nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#project-method">Approach</a><a href="#ur3e-analysis">Jacobian analysis</a><a href="#ur3e-rank-caveats">Interpretation</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+
+<section class="ur-analysis project-key-figure" aria-label="Key figure"><figure class="ur-analysis__figure">
+<img src="ur3e/media/jacobian-rank-comparison.svg" width="1120" height="490" loading="lazy" decoding="async" alt="Schematic side-by-side: reported Jacobian rank 5 of 6 at the zero-angle pose compared with full rank 6 of 6 at another analyzed pose. Bars indicate rank count, not experimental values.">
+<figcaption><strong>Fig. 01 — Reported rank comparison.</strong> Our three-person team identified a singular zero-angle pose (rank 5) and another evaluated pose with full rank (rank 6). The bars simply visualize that rank count; they are not singular values, measured accuracy, a reconstructed Jacobian matrix, or evidence of physical UR3e operation.</figcaption>
+</figure></section>
+<details class="case-detail-disclosure" id="technical-details"><summary>Technical details</summary>
 <section class="project-overview" id="project-overview" aria-label="Project overview"><span class="detail-tag">ROBOTICS · GROUP ANALYSIS</span><p class="detail-lead">In a three-person robotics analysis project, we modeled the six-joint UR3e using Denavit–Hartenberg transforms and Jacobian rank analysis. The work identified singular and nonsingular configurations in the team's mathematical model, without independent robot-hardware validation.</p><div class="project-overview__role"><strong>Team context</strong><p>Member of a three-person robot-kinematics analysis team; the project documentation describes shared DH, Jacobian, and singularity analysis.</p></div></section>
 <article class="detail-card" aria-label="UR3e Robot Kinematics engineering detail"><h2 class="project-details-title">Engineering details</h2>
 
@@ -122,10 +128,7 @@
 <p class="eyebrow">KINEMATICS / SINGULARITY REASONING</p>
 <h2 id="ur-analysis-title">What the reported Jacobian rank means</h2>
 <p>Each revolute joint contributes a rigid transformation to the modeled end-effector pose. The geometric Jacobian maps joint rates to translational and angular velocity; reduced rank identifies task-space directions that cannot be produced independently at a given configuration.</p>
-<figure class="ur-analysis__figure">
-<img src="ur3e/media/jacobian-rank-comparison.svg" width="1120" height="490" loading="lazy" decoding="async" alt="Schematic side-by-side: reported Jacobian rank 5 of 6 at the zero-angle pose compared with full rank 6 of 6 at another analyzed pose. Bars indicate rank count, not experimental values.">
-<figcaption><strong>Fig. 01 — Reported rank comparison.</strong> Our three-person team identified a singular zero-angle pose (rank 5) and another evaluated pose with full rank (rank 6). The bars simply visualize that rank count; they are not singular values, measured accuracy, a reconstructed Jacobian matrix, or evidence of physical UR3e operation.</figcaption>
-</figure>
+
 <div class="ur-analysis__equations" aria-label="Standard kinematic relationships">
 <p><strong>Forward kinematics</strong><code>T₀⁶(q) = A₁(q₁) A₂(q₂) ⋯ A₆(q₆)</code></p>
 <p><strong>Instantaneous differential kinematics</strong><code>[v; ω] = J(q) q̇</code></p>
@@ -164,6 +167,7 @@
 
 
 </article>
+</details>
 <section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>Our results are mathematical team analysis, not physical UR3e testing. The original DH table, full numerical Jacobian outputs, exact nonsingular joint vector and rank threshold are not published here. The diagram illustrates the reported rank comparison rather than experimental measurements.</p>
 <div class="repro-checklist" aria-labelledby="ur3e-repro-title">
   <h3 id="ur3e-repro-title">What a reviewer can verify</h3>
@@ -174,6 +178,7 @@
   </ul>
 </div>
 </section>
+<section class="portfolio-demo" aria-label="Related interactive demonstration"><h2>Try an interactive model</h2><p>This separate educational model illustrates related concepts, not the original project hardware or measurements.</p><p><a href="../workbench.html#wb-panel-robot">Try forward and inverse kinematics</a></p></section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
 <span aria-hidden="true"> · </span>
@@ -184,5 +189,5 @@
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../research.html">Research</a><a href="../projects/index.html">Projects</a><a href="../about.html">About</a><a href="../resume.html">Résumé</a><a href="#project-main">Back to top</a></nav></div></footer>
 <script src="../unified-theme.js?v=acfa1ead65" defer></script>
 <script src="../print-document.js?v=9faffe9cf5" defer></script>
-<script src="../portfolio-reading.js?v=86d6b13158" defer></script>
+<script src="../portfolio-reading.js?v=61e191e6d3" defer></script>
 </body></html>

@@ -370,6 +370,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
               await table.locator('tbody tr').count()!==5)
               note(name+': source-backed thermal trend comparison missing or not keyboard accessible');
             if(test.width<=390){
+              await page.locator('#technical-details').evaluate(el=>{el.open=true});
               await table.focus();
               if(!await table.evaluate(el=>el===document.activeElement))
                 note(name+': thermal source comparison cannot take keyboard focus');

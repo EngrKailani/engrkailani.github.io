@@ -60,7 +60,7 @@
 }
 </script>
 <link rel="stylesheet" href="../portfolio-media.css?v=51ae5ed9cb">
-<link rel="stylesheet" href="../portfolio-reading.css?v=457c7b345a">
+<link rel="stylesheet" href="../portfolio-reading.css?v=de9563c779">
 <link rel="stylesheet" href="../site-design.css?v=9b480a7f06">
 <link rel="stylesheet" href="case-print.css?v=7549489068" media="print">
 </head>
@@ -100,12 +100,20 @@
     <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Four RGBW slots, programmed scenes and a 22.708 ms calculated minimum frame at 250 kbit/s.</p></div>
     <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>Flask, Python, serial, Arduino Mega, DMX/RS-485 and RGBW control.</p></div>
     <div class="project-evidence-first__item"><h3>Validation method</h3><p>Reviewed the published code and calculated frame timing/dimming outputs; video offers context only.</p></div>
-    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Read the evidence and limitations.</a></p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">No oscilloscope-verified waveform, physical fixture measurements or authenticated HTTP control.</a></p></div>
   </div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a><a href="https://github.com/EngrKailani/DMX-Controller" target="_blank" rel="noopener noreferrer" aria-label="View public DMX-Controller source code and documentation on GitHub">Public source code ↗</a></p></section>
-<section class="portfolio-demo" aria-label="Related interactive demonstration"><h2>Try an interactive model</h2><p>Explore the underlying engineering concepts with a separate educational model, not a replay of my original project measurements.</p><p><a href="../workbench.html#wb-panel-lights">Try the virtual DMX lighting studio</a></p></section>
+
 <!-- media:project-dmx:start --><!-- media:project-dmx:end -->
 
 <nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#dmx-visuals">Visual walkthrough</a><a href="#project-method">Approach</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+<section class="project-visual-gallery project-key-figure" aria-label="Key figure"><article class="project-visual-gallery__item" aria-labelledby="dmx-demo-title">
+ <div class="project-visual-gallery__top"><div><h3 id="dmx-demo-title">Lighting demonstration</h3><p>Existing portfolio footage gives the project a physical lighting reference before the diagrams explain the software and firmware. The recording is presented as a demonstration, not evidence of verified DMX electrical signaling.</p></div><span class="project-visual-gallery__count">FIG 01 / DEMO VIDEO</span></div>
+ <figure class="project-visual-gallery__figure">
+  <video controls preload="metadata" playsinline aria-label="Existing lighting demonstration, not a verified DMX test" title="Portfolio lighting demonstration"><source src="../assets/lighting-demo.mp4" type="video/mp4">Your browser does not support video playback.</video>
+  <figcaption>Existing lighting demonstration from the portfolio. The recording is not a traceable DMX timing test, measured brightness comparison or qualification of the Arduino firmware.</figcaption>
+ </figure>
+</article></section>
+<details class="case-detail-disclosure" id="technical-details"><summary>Technical details</summary>
 <section class="project-overview" id="project-overview" aria-label="Project overview">
 
 <p class="detail-lead">A Flask interface converts browser scene and brightness selections into serial commands for Arduino firmware that constructs RGBW DMX frames. Public source documents the control path; fixture response and waveform timing have not been independently remeasured.</p>
@@ -118,13 +126,7 @@
  <h2 id="dmx-visuals-title">From a browser scene to a lighting command</h2>
  <p>This project links a local browser interface to an Arduino Mega that prepares RGBW DMX frames. The visuals trace the implemented command path, explain DMX slot timing and show calculated scene and dimming behavior. They are source-informed graphics, not captured oscilloscope data or independently measured lamp performance.</p>
 </header>
-<article class="project-visual-gallery__item" aria-labelledby="dmx-demo-title">
- <div class="project-visual-gallery__top"><div><h3 id="dmx-demo-title">Lighting demonstration</h3><p>Existing portfolio footage gives the project a physical lighting reference before the diagrams explain the software and firmware. The recording is presented as a demonstration, not evidence of verified DMX electrical signaling.</p></div><span class="project-visual-gallery__count">FIG 01 / DEMO VIDEO</span></div>
- <figure class="project-visual-gallery__figure">
-  <video controls preload="metadata" playsinline aria-label="Existing lighting demonstration, not a verified DMX test" title="Portfolio lighting demonstration"><source src="../assets/lighting-demo.mp4" type="video/mp4">Your browser does not support video playback.</video>
-  <figcaption>Existing lighting demonstration from the portfolio. The recording is not a traceable DMX timing test, measured brightness comparison or qualification of the Arduino firmware.</figcaption>
- </figure>
-</article>
+
 <article class="project-visual-gallery__item" aria-labelledby="dmx-control-title">
  <div class="project-visual-gallery__top"><div><h3 id="dmx-control-title">How the control chain works</h3><p>Scene and brightness selections become local Flask HTTP requests. Flask sends newline-delimited serial text at 115,200 baud, the Arduino Mega parses commands, and its DMX transmitter writes RGBW channel values through a required external RS-485 interface.</p></div><span class="project-visual-gallery__count">FIG 02 / ARCHITECTURE</span></div>
  <figure class="project-visual-gallery__figure" tabindex="0"><img src="dmx/media/control-path.svg" width="1280" height="720" loading="lazy" decoding="async" alt="Five-step control diagram showing browser UI, local Flask server, USB serial commands, Arduino Mega, RS-485 interface and RGBW DMX light fixture.">
@@ -161,7 +163,9 @@
 
 
 </article>
+</details>
 <section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>No oscilloscope-verified waveform, physical fixture measurements or authenticated HTTP control.</p><p><strong>Limitations:</strong> Source inspection and offline synthetic tests establish the intended control logic only. Arduino compilation, RS-485 wiring, electrical DMX timing, output channel order, fixture response and lighting safety require hardware checks. No proprietary logs, raw measurements or source downloads are included on this page.</p></section>
+<section class="portfolio-demo" aria-label="Related interactive demonstration"><h2>Try an interactive model</h2><p>Explore the underlying engineering concepts with a separate educational model, not a replay of my original project measurements.</p><p><a href="../workbench.html#wb-panel-lights">Try the virtual DMX lighting studio</a></p></section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
 <span aria-hidden="true"> · </span>
@@ -172,5 +176,5 @@
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../research.html">Research</a><a href="../projects/index.html">Projects</a><a href="../about.html">About</a><a href="../resume.html">Résumé</a><a href="#project-main">Back to top</a></nav></div></footer>
 <script src="../unified-theme.js?v=acfa1ead65" defer></script>
 <script src="../print-document.js?v=9faffe9cf5" defer></script>
-<script src="../portfolio-reading.js?v=86d6b13158" defer></script>
+<script src="../portfolio-reading.js?v=61e191e6d3" defer></script>
 </body></html>

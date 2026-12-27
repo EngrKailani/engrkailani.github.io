@@ -62,7 +62,7 @@
 }
 </script>
 <link rel="stylesheet" href="../portfolio-media.css?v=51ae5ed9cb">
-<link rel="stylesheet" href="../portfolio-reading.css?v=457c7b345a">
+<link rel="stylesheet" href="../portfolio-reading.css?v=de9563c779">
 <link rel="stylesheet" href="../site-design.css?v=9b480a7f06">
 <link rel="stylesheet" href="case-print.css?v=7549489068" media="print">
 </head>
@@ -105,6 +105,11 @@
 <!-- media:project-iverify:start --><!-- media:project-iverify:end -->
 
 <nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#iverify-reconstruction">Visual walkthrough</a><a href="#project-method">Design decisions</a><a href="#project-results">Results</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+<section class="project-visual-gallery project-key-figure" aria-label="Key figure"><article class="project-visual-gallery__item" aria-labelledby="iverify-system-figure">
+      <div class="project-visual-gallery__top"><div><h3 id="iverify-system-figure">From clamp force to status indication</h3><p>A functional overview of external tubing contact, force sensing, analog conditioning and supervisory logic. The bench demonstration used two LEDs, while three distinct colors were a design goal.</p></div><span class="project-visual-gallery__count">FIG 02 / SYSTEM LOGIC</span></div>
+      <figure class="project-visual-gallery__figure" tabindex="0"><img src="iverify/media/force-sensing-architecture.svg" width="1280" height="720" loading="lazy" decoding="async" alt="Conceptual five-stage IVerify flow diagram from clamped IV tubing to force sensing, analog signal conditioning, threshold logic and LED output, including proposed preload and sample-rate targets."><figcaption>Source-informed concept diagram, not an original wiring schematic or evidence of clinical detection. The design targets shown are proposed specifications, not measured device qualifications.</figcaption></figure>
+    </article></section>
+<details class="case-detail-disclosure" id="technical-details"><summary>Technical details</summary>
 <article class="detail-card" aria-label="iverify engineering decisions"><h2 class="project-details-title">Engineering decisions</h2><div id="project-method" class="detail-grid"><section class="detail-panel"><h3>Use an external mechanical interface</h3><p>The clip-on concept places the force sensor outside the sterile fluid path. A preload creates a tubing reaction, but translating that response into reliable restriction classification would require further testing.</p></section><section class="detail-panel"><h3>Coordinate the entire indication path</h3><p>Systems integration focused on interfaces between the clamp, sensing electronics, threshold logic, and microcontroller. The bench demonstration supported two indicator LEDs; a three-state interface remained a design goal.</p></section></div><div id="project-results" class="detail-results"><h2>Testing and results</h2><p>The two-LED bench demonstration established basic signal-to-indicator integration, not a clinically validated occlusion detector.</p></div><div class="case-next-step"><h3>Next verification step</h3><p>Characterize preload repeatability, calibrate the force response, and test candidate thresholds across tubing and operating conditions before making any accuracy or clinical-use claim.</p></div></article>
 
 <section class="iverify-showcase" id="iverify-reconstruction" aria-labelledby="iverify-reconstruction-title">
@@ -133,10 +138,7 @@
   </div>
 
   <div class="project-visual-gallery__inline" id="iverify-graphics" aria-label="IVerify sensing and response visuals">
-    <article class="project-visual-gallery__item" aria-labelledby="iverify-system-figure">
-      <div class="project-visual-gallery__top"><div><h3 id="iverify-system-figure">From clamp force to status indication</h3><p>A functional overview of external tubing contact, force sensing, analog conditioning and supervisory logic. The bench demonstration used two LEDs, while three distinct colors were a design goal.</p></div><span class="project-visual-gallery__count">FIG 02 / SYSTEM LOGIC</span></div>
-      <figure class="project-visual-gallery__figure" tabindex="0"><img src="iverify/media/force-sensing-architecture.svg" width="1280" height="720" loading="lazy" decoding="async" alt="Conceptual five-stage IVerify flow diagram from clamped IV tubing to force sensing, analog signal conditioning, threshold logic and LED output, including proposed preload and sample-rate targets."><figcaption>Source-informed concept diagram, not an original wiring schematic or evidence of clinical detection. The design targets shown are proposed specifications, not measured device qualifications.</figcaption></figure>
-    </article>
+    
     <article class="project-visual-gallery__item" aria-labelledby="iverify-threshold-figure">
       <div class="project-visual-gallery__top"><div><h3 id="iverify-threshold-figure">What candidate restriction logic might show</h3><p>A synthetic rising force-response curve illustrates threshold comparison and possible state transitions. Normalized values are arbitrary and thresholds are hypothetical; the diagram does not establish detection sensitivity or actual occlusion classification.</p></div><span class="project-visual-gallery__count">FIG 03 / SYNTHETIC DATA</span></div>
       <figure class="project-visual-gallery__figure" tabindex="0"><img src="iverify/media/synthetic-thresholds.svg" width="1280" height="720" loading="lazy" decoding="async" alt="Hypothetical normalized force-response line chart with color-coded concept zones and four stages of signal classification, explicitly not clinical or experimental data."><figcaption>Illustrative, simulated signal only. No calibrated force traces, numeric thresholds or patient measurements were used. The original prototype demonstrated two LED outputs; a three-state interface remained a proposed product feature.</figcaption></figure>
@@ -178,7 +180,7 @@
   </section>
 
 </section>
-
+</details>
 <section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p><strong>Project role:</strong> Led systems integration, requirements coordination, and bench-verification planning for a four-person capstone team spanning mechanical clamp, force sensor, analog front end, embedded firmware, and indication.</p><p><strong>Limitations:</strong> No quantitative clinical sensitivity, false-alarm rate, validated flow classification, or approved patient-use capability is claimed. The original team documents are not distributed through this website. Educational engineering concept only; not for IV therapy or clinical decisions.</p></section>
 <aside class="case-contact" aria-label="Discuss this project"><div><h2>Let’s talk engineering.</h2><p>Questions about my contribution or a related opportunity?</p></div><div class="case-contact-actions"><a class="btn btn-primary" href="mailto:kailanip.alarcon@gmail.com?subject=iverify%20project">Email Kailani ↗</a><a class="btn btn-outline" href="../assets/Kailani_Alarcon_Public_Resume.pdf" target="_blank" rel="noopener noreferrer">View résumé ↗</a></div></aside>
 <nav class="detail-footer" aria-label="Project navigation">
@@ -191,5 +193,5 @@
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../research.html">Research</a><a href="../projects/index.html">Projects</a><a href="../about.html">About</a><a href="../resume.html">Résumé</a><a href="#project-main">Back to top</a></nav></div></footer>
 <script src="../unified-theme.js?v=acfa1ead65" defer></script>
 <script src="../print-document.js?v=9faffe9cf5" defer></script>
-<script src="../portfolio-reading.js?v=86d6b13158" defer></script>
+<script src="../portfolio-reading.js?v=61e191e6d3" defer></script>
 </body></html>

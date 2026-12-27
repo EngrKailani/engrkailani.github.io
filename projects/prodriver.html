@@ -60,7 +60,7 @@
 }
 </script>
 <link rel="stylesheet" href="../portfolio-media.css?v=51ae5ed9cb">
-<link rel="stylesheet" href="../portfolio-reading.css?v=457c7b345a">
+<link rel="stylesheet" href="../portfolio-reading.css?v=de9563c779">
 <link rel="stylesheet" href="../site-design.css?v=9b480a7f06">
 <link rel="stylesheet" href="case-print.css?v=7549489068" media="print">
 </head>
@@ -100,11 +100,17 @@
     <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Two HO7 profiles predict 44.70 V and 26.82 W/35.76 W output at their nominal currents.</p></div>
     <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>Python, PyQt6, JSON driver data, module voltage/current and efficiency lookup tables.</p></div>
     <div class="project-evidence-first__item"><h3>Validation method</h3><p>Checked interpolation and derived operating points against archived profiles rather than calibrated hardware.</p></div>
-    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Read the evidence and limitations.</a></p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Efficiency endpoint clamping adds uncertainty; no measured input power, light output, thermal derating or protective hardware testing.</a></p></div>
   </div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a><a href="https://github.com/EngrKailani/ProDriver-Sim" target="_blank" rel="noopener noreferrer" aria-label="View public ProDriver-Sim source code and documentation on GitHub">Public source code ↗</a></p></section>
 <!-- media:project-prodriver:start --><!-- media:project-prodriver:end -->
 
 <nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#prodriver-visuals">Visual walkthrough</a><a href="#project-method">Approach</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+<section class="project-visual-gallery project-key-figure" aria-label="Key figure"><article class="project-visual-gallery__item" aria-labelledby="prodriver-model-title">
+ <div class="project-visual-gallery__top"><div><h3 id="prodriver-model-title">How the application calculates an operating point</h3><p>The software loads LED-module and driver tables, interpolates voltage at the requested current, estimates power and efficiency, and reports conditions that violate configured limits. It flags such violations without automatically reducing the current command.</p></div><span class="project-visual-gallery__count">FIG 01 / MODEL FLOW</span></div>
+ <figure class="project-visual-gallery__figure" tabindex="0"><img src="prodriver/media/model-signal-flow.svg" width="1280" height="720" decoding="async" loading="lazy" alt="ProDriver Sim conceptual application flow with driver JSON profile, LED module lookup, I-V interpolation, modeled power and efficiency calculation, and out-of-range warnings that do not enforce current limits.">
+ <figcaption>Functional architecture reconstructed from the public application's implementation. Warning flags are not validated protective actions, and the model does not implement automated thermal derating or physical current clipping.</figcaption></figure>
+</article></section>
+<details class="case-detail-disclosure" id="technical-details"><summary>Technical details</summary>
 <section class="project-overview" id="project-overview" aria-label="Project overview">
 
 <p class="detail-lead">ProDriver Sim estimates LED-module voltage, driver efficiency, and power from archived configuration tables. Its predicted operating points help identify limits and plan comparisons with future bench measurements.</p>
@@ -117,11 +123,7 @@
  <h2 id="prodriver-visuals-title">Inside the electrical simulation</h2>
  <p>These engineering illustrations explain how ProDriver Sim turns archived LED module and driver profiles into predicted voltage, power and efficiency values. Unlike a generic simulation mockup, the curves and operating-point estimates use public source configuration data. They remain modeling inputs and predictions, not independently calibrated measurements.</p>
 </header>
-<article class="project-visual-gallery__item" aria-labelledby="prodriver-model-title">
- <div class="project-visual-gallery__top"><div><h3 id="prodriver-model-title">How the application calculates an operating point</h3><p>The software loads LED-module and driver tables, interpolates voltage at the requested current, estimates power and efficiency, and reports conditions that violate configured limits. It flags such violations without automatically reducing the current command.</p></div><span class="project-visual-gallery__count">FIG 01 / MODEL FLOW</span></div>
- <figure class="project-visual-gallery__figure" tabindex="0"><img src="prodriver/media/model-signal-flow.svg" width="1280" height="720" decoding="async" loading="lazy" alt="ProDriver Sim conceptual application flow with driver JSON profile, LED module lookup, I-V interpolation, modeled power and efficiency calculation, and out-of-range warnings that do not enforce current limits.">
- <figcaption>Functional architecture reconstructed from the public application's implementation. Warning flags are not validated protective actions, and the model does not implement automated thermal derating or physical current clipping.</figcaption></figure>
-</article>
+
 <article class="project-visual-gallery__item" aria-labelledby="prodriver-iv-title">
  <div class="project-visual-gallery__top"><div><h3 id="prodriver-iv-title">How current changes predicted module voltage</h3><p>Two archived HO7 LED-module configuration tables define voltage versus commanded module current. Their piecewise interpolation produces a nominal 44.70 V for the HO7 4800 lm profile at 0.60 A and the HO7 6400 lm profile at 0.80 A.</p></div><span class="project-visual-gallery__count">FIG 02 / PROFILE POINTS</span></div>
  <figure class="project-visual-gallery__figure" tabindex="0"><img src="prodriver/media/led-profile-curves.svg" width="1280" height="720" decoding="async" loading="lazy" alt="Source-based I-V graph plotting HO7 4800 lm and HO7 6400 lm LED module public lookup points, highlighting nominal 44.70 volt modeled values at 0.60 and 0.80 amp respectively.">
@@ -150,6 +152,7 @@
 
 
 </article>
+</details>
 <section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>Efficiency endpoint clamping adds uncertainty; no measured input power, light output, thermal derating or protective hardware testing.</p><p><strong>Limitations:</strong> The archived application and its configuration tables provide a reproducible electrical model, not verified fixture performance. These figures do not establish input current waveform, AC losses, device lifetime, LED junction temperature, actual delivered lumens, or safe operation outside configured limits.</p></section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
@@ -161,5 +164,5 @@
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../research.html">Research</a><a href="../projects/index.html">Projects</a><a href="../about.html">About</a><a href="../resume.html">Résumé</a><a href="#project-main">Back to top</a></nav></div></footer>
 <script src="../unified-theme.js?v=acfa1ead65" defer></script>
 <script src="../print-document.js?v=9faffe9cf5" defer></script>
-<script src="../portfolio-reading.js?v=86d6b13158" defer></script>
+<script src="../portfolio-reading.js?v=61e191e6d3" defer></script>
 </body></html>

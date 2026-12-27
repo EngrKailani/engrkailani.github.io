@@ -60,7 +60,7 @@
 }
 </script>
 <link rel="stylesheet" href="../portfolio-media.css?v=51ae5ed9cb">
-<link rel="stylesheet" href="../portfolio-reading.css?v=457c7b345a">
+<link rel="stylesheet" href="../portfolio-reading.css?v=de9563c779">
 <link rel="stylesheet" href="../site-design.css?v=9b480a7f06">
 <link rel="stylesheet" href="case-print.css?v=7549489068" media="print">
 </head>
@@ -102,14 +102,24 @@
     <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Observed vibration near 49.3 Hz. Some P-control measurements differed roughly tenfold from simulation; some PID measurements deviated by over 50%.</p></div>
     <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>Strain gauges, Wheatstone bridge, oscilloscope, function generator, MATLAB, P/PID controller circuits.</p></div>
     <div class="project-evidence-first__item"><h3>Validation method</h3><p>Compared measured vibration and frequency-response traces, motor rise/settling times, and overshoot with simulations.</p></div>
-    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Read the evidence and limitations.</a></p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Results come from selected laboratory measurements; full raw waveform datasets and uncertainty estimates are not published here.</a></p></div>
   </div>
 <p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a></p>
 </section>
-<section class="portfolio-demo" aria-label="Related interactive demonstration"><h2>Try an interactive model</h2><p>Explore the underlying engineering concepts with a separate educational model, not a replay of my original project measurements.</p><p><a href="../workbench.html#wb-panel-scope">Explore synthetic signals and measurement cursors</a></p></section>
+
 <!-- media:project-controls:start --><!-- media:project-controls:end -->
 
 <nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#project-method">Approach</a><a href="#controls-visual-method">Method sketch</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+<section class="method-sketch" id="controls-visual-method" aria-labelledby="controls-visual-method-title">
+  <p class="method-sketch__label">Engineering method / explanatory sketch</p>
+  <h2 id="controls-visual-method-title">From instrumentation to comparison</h2>
+  <p>A conceptual flow shows why excitation, sensor conditioning, captured response, and a model must be distinguished when interpreting laboratory differences.</p>
+  <figure>
+    <img src="method-visuals/controls-workflow.svg" width="1200" height="510" loading="lazy" decoding="async" alt="Conceptual five-stage workflow for from instrumentation to comparison, with named stages and an explicit note that no original experiment data are shown.">
+    <figcaption><strong>Diagram provenance:</strong> Combines methods from several separate partner laboratories. Not an actual wiring diagram, oscilloscope capture, or plotted dataset.</figcaption>
+  </figure>
+</section>
+<details class="case-detail-disclosure" id="technical-details"><summary>Technical details</summary>
 <section class="project-overview" id="project-overview" aria-label="Project overview"><p class="detail-lead">In four partner-based instrumentation and control laboratories, we connected models to bench measurements. We calibrated a strain-gauge amplifier and examined bending and vibration of a metal strip, measured RLC and motor frequency responses, then designed proportional and PID motor-speed controllers using MATLAB and physical controller boards. Comparisons between modeled and measured responses revealed discrepancies requiring closer examination of component values and test conditions.</p></section>
 <article class="detail-card" aria-label="Control &amp; Measurement Labs engineering detail"><h2 class="project-details-title">Engineering details</h2>
 
@@ -121,20 +131,14 @@
 <section class="detail-panel"><h3>Tools</h3><p>MATLAB, P/PID feedback, strain gauges, Wheatstone bridge, RLC frequency response, oscilloscope, function generator, DC motor controller board.</p></section>
 
 </div>
-<section class="method-sketch" id="controls-visual-method" aria-labelledby="controls-visual-method-title">
-  <p class="method-sketch__label">Engineering method / explanatory sketch</p>
-  <h2 id="controls-visual-method-title">From instrumentation to comparison</h2>
-  <p>A conceptual flow shows why excitation, sensor conditioning, captured response, and a model must be distinguished when interpreting laboratory differences.</p>
-  <figure>
-    <img src="method-visuals/controls-workflow.svg" width="1200" height="510" loading="lazy" decoding="async" alt="Conceptual five-stage workflow for from instrumentation to comparison, with named stages and an explicit note that no original experiment data are shown.">
-    <figcaption><strong>Diagram provenance:</strong> Combines methods from several separate partner laboratories. Not an actual wiring diagram, oscilloscope capture, or plotted dataset.</figcaption>
-  </figure>
-</section>
+
 <div id="project-results" class="detail-results"><h2>Documented outcome</h2><p>The strain experiment characterized vibration near 49.3 Hz. Increasing proportional gain shortened measured rise and settling times, but P-control experiments showed roughly tenfold differences from the simulation; some PID measurements differed by over 50%. These discrepancies motivated stronger component and setup verification.</p></div>
 <p class="project-related"><a href="#project-evidence">View methods, results and limitations ↗</a></p>
 
 </article>
+</details>
 <section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>Results come from selected laboratory measurements; full raw waveform datasets and uncertainty estimates are not published here.</p><p>Reported waveform values are from a selected lab trace. No raw waveform series or uncertainty statistics are available on this site.</p></section>
+<section class="portfolio-demo" aria-label="Related interactive demonstration"><h2>Try an interactive model</h2><p>Explore the underlying engineering concepts with a separate educational model, not a replay of my original project measurements.</p><p><a href="../workbench.html#wb-panel-scope">Explore synthetic signals and measurement cursors</a></p></section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
 <span aria-hidden="true"> · </span>
@@ -145,5 +149,5 @@
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../research.html">Research</a><a href="../projects/index.html">Projects</a><a href="../about.html">About</a><a href="../resume.html">Résumé</a><a href="#project-main">Back to top</a></nav></div></footer>
 <script src="../unified-theme.js?v=acfa1ead65" defer></script>
 <script src="../print-document.js?v=9faffe9cf5" defer></script>
-<script src="../portfolio-reading.js?v=86d6b13158" defer></script>
+<script src="../portfolio-reading.js?v=61e191e6d3" defer></script>
 </body></html>

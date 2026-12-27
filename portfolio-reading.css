@@ -46,3 +46,7 @@ body.project-page .project-directory-grid .directory-card-visual,
 :root[data-theme="dark"] body.project-page .project-directory-grid .directory-card-visual--paper{background:#f2f2f2}
 .portfolio-gallery img,.portfolio-preview-viewport,.portfolio-demo svg{background:#f2f2f2}
 .portfolio-gallery img,.portfolio-preview-viewport img,.hero-photo img,.work-card img,.directory-card-visual img{filter:none;mix-blend-mode:normal;opacity:1}
+
+/* Uniform case studies: summary and key figure first, depth on request. */
+body.project-page details.case-detail-disclosure{margin:18px 0 24px;border-top:1px solid var(--cosmic-line);border-bottom:1px solid var(--cosmic-line)}
+body.project-page details.case-detail-disclosure>summary{cursor:pointer;font-weight:600;color:var(--cosmic-accent);padding:14px 0;min-height:44px}

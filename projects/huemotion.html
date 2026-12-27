@@ -60,7 +60,7 @@
 }
 </script>
 <link rel="stylesheet" href="../portfolio-media.css?v=51ae5ed9cb">
-<link rel="stylesheet" href="../portfolio-reading.css?v=457c7b345a">
+<link rel="stylesheet" href="../portfolio-reading.css?v=de9563c779">
 <link rel="stylesheet" href="../site-design.css?v=9b480a7f06">
 <link rel="stylesheet" href="case-print.css?v=7549489068" media="print">
 </head>
@@ -92,7 +92,7 @@
 <main class="project-paper" id="project-main" tabindex="-1"><div class="detail-container">
 <nav class="case-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a><span class="case-breadcrumb__divider" aria-hidden="true">/</span><a href="index.html">All projects</a><span class="case-breadcrumb__divider" aria-hidden="true">/</span><span aria-current="page">HueMotion</span></nav>
 <header class="detail-heading">
-<p class="eyebrow">GitHub · Human interaction</p><h1>HueMotion</h1><p>Webcam gesture recognition and scene control. A light switch is perfectly adequate, which naturally made me curious about controlling lights without one.</p>
+<p class="eyebrow">GitHub · Human interaction</p><h1>HueMotion</h1><p>Webcam gesture recognition and scene control.</p>
 </header>
 <section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid">
     <div class="project-evidence-first__item"><h3>Problem</h3><p>Control RGBW lighting scenes through stabilized webcam-recognized gestures.</p></div>
@@ -100,18 +100,20 @@
     <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Eight source-defined scenes and a reconstructed policy model with 11 offline tests.</p></div>
     <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>JavaScript, MediaPipe, webcam, Node.js bridge and Casambi lighting scenes.</p></div>
     <div class="project-evidence-first__item"><h3>Validation method</h3><p>Source inspection and 11 synthetic offline behavior checks of timing, mappings and state handling.</p></div>
-    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Read the evidence and limitations.</a></p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">The architecture, gesture mapping and offline tests demonstrate source-level behavior. Live webcam accuracy and physical lighting response were not independently retested. The local control bridge has no request authentication and must be secured before exposure to untrusted networks.</a></p></div>
   </div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a><a href="https://github.com/EngrKailani/HueMotion" target="_blank" rel="noopener noreferrer" aria-label="View public HueMotion source code and documentation on GitHub">Public source code ↗</a></p></section>
 <!-- media:project-huemotion:start --><!-- media:project-huemotion:end -->
 
 <nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#huemotion-visuals">Visual walkthrough</a><a href="#project-method">Approach</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+<section class="project-visual-gallery project-key-figure" aria-label="Key figure"><article class="project-visual-gallery__item"><div class="project-visual-gallery__top"><div><h3>Lighting demonstration</h3><p>Original portfolio demonstration footage; not an accuracy or fixture-qualification test.</p></div><span class="project-visual-gallery__count">FIG 01</span></div><figure class="project-visual-gallery__figure"><video controls preload="metadata" playsinline aria-label="HueMotion project demonstration"><source src="../assets/huemotion-demo.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Existing HueMotion demonstration video from the portfolio.</figcaption></figure></article></section>
+<details class="case-detail-disclosure" id="technical-details"><summary>Technical details</summary>
 <section class="project-overview" id="project-overview" aria-label="Project overview">
 
 <p class="detail-lead">HueMotion maps webcam hand-landmark classifications to RGBW lighting scenes. The published implementation separates browser-side gesture stabilization from an optional local bridge to the lighting system.</p>
 
 
 </section>
-<section class="project-visual-gallery" id="huemotion-visuals" aria-label="HueMotion demonstration and graphics"><header class="project-visual-gallery__head"><p class="eyebrow">GESTURE CONTROL / VISUAL CASE STUDY</p><h2>Gesture-controlled lighting, explained</h2><p>The original video and source-derived diagrams show gesture recognition, RGBW scene mapping and timing safeguards. These visuals do not independently verify recognition accuracy or fixture output.</p></header><article class="project-visual-gallery__item"><div class="project-visual-gallery__top"><div><h3>Lighting demonstration</h3><p>Original portfolio demonstration footage; not an accuracy or fixture-qualification test.</p></div><span class="project-visual-gallery__count">FIG 01</span></div><figure class="project-visual-gallery__figure"><video controls preload="metadata" playsinline aria-label="HueMotion project demonstration"><source src="../assets/huemotion-demo.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Existing HueMotion demonstration video from the portfolio.</figcaption></figure></article>
+<section class="project-visual-gallery" id="huemotion-visuals" aria-label="HueMotion demonstration and graphics"><header class="project-visual-gallery__head"><p class="eyebrow">GESTURE CONTROL / VISUAL CASE STUDY</p><h2>Gesture-controlled lighting, explained</h2><p>The original video and source-derived diagrams show gesture recognition, RGBW scene mapping and timing safeguards. These visuals do not independently verify recognition accuracy or fixture output.</p></header>
 <article class="project-visual-gallery__item"><div class="project-visual-gallery__top"><div><h3>Gesture-to-light control path</h3><p>Architecture of the browser and optional local bridge.</p></div><span class="project-visual-gallery__count">FIG 02</span></div><figure class="project-visual-gallery__figure" tabindex="0"><img src="huemotion/visuals/architecture.svg" width="1000" height="570" loading="lazy" alt="HueMotion gesture-control diagram from webcam through MediaPipe tracking, gesture classification, RGBW preview, and optional local Node.js Casambi bridge"><figcaption>Source-informed control architecture. Browser-side enable/disable and gesture timing do not authenticate requests to the local bridge.</figcaption></figure></article>
 <article class="project-visual-gallery__item"><div class="project-visual-gallery__top"><div><h3>Gesture and scene mappings</h3><p>Source-documented gestures and their corresponding lighting-scene previews.</p></div><span class="project-visual-gallery__count">FIG 03</span></div><figure class="project-visual-gallery__figure" tabindex="0"><img src="huemotion/visuals/gesture_scene_map.svg" width="1000" height="605" loading="lazy" alt="Eight gesture-to-scene mappings: Heart red, Crying blue, Jazz Hands yellow, Open Palm white, Thumbs Up green, Peace Sign purple, Shaka gradient, Hold Fist off"><figcaption>Eight scene mappings and their RGBW previews documented in the original published source, not newly measured light output.</figcaption></figure></article>
 <article class="project-visual-gallery__item"><div class="project-visual-gallery__top"><div><h3>Timing and safety safeguards</h3><p>Browser-side timing logic designed to reduce repeated activation.</p></div><span class="project-visual-gallery__count">FIG 04</span></div><figure class="project-visual-gallery__figure" tabindex="0"><img src="huemotion/visuals/safeguard_timing.svg" width="1000" height="510" loading="lazy" alt="Source-defined browser gesture protection intervals: 2500 milliseconds repeat cooldown, 750 millisecond fist hold, 1200 millisecond off after green block, 900 millisecond off after blue block"><figcaption>Original browser-side timing controls, accompanied by source-traceable offline policy tests. They are not enforced by the server endpoint.</figcaption></figure></article></section>
@@ -134,6 +136,7 @@
 
 
 </article>
+</details>
 <section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>The architecture, gesture mapping and offline tests demonstrate source-level behavior. Live webcam accuracy and physical lighting response were not independently retested. The local control bridge has no request authentication and must be secured before exposure to untrusted networks.</p></section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
@@ -145,5 +148,5 @@
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../research.html">Research</a><a href="../projects/index.html">Projects</a><a href="../about.html">About</a><a href="../resume.html">Résumé</a><a href="#project-main">Back to top</a></nav></div></footer>
 <script src="../unified-theme.js?v=acfa1ead65" defer></script>
 <script src="../print-document.js?v=9faffe9cf5" defer></script>
-<script src="../portfolio-reading.js?v=86d6b13158" defer></script>
+<script src="../portfolio-reading.js?v=61e191e6d3" defer></script>
 </body></html>

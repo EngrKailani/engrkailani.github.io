@@ -60,7 +60,7 @@
 }
 </script>
 <link rel="stylesheet" href="../portfolio-media.css?v=51ae5ed9cb">
-<link rel="stylesheet" href="../portfolio-reading.css?v=457c7b345a">
+<link rel="stylesheet" href="../portfolio-reading.css?v=de9563c779">
 <link rel="stylesheet" href="../site-design.css?v=9b480a7f06">
 <link rel="stylesheet" href="case-print.css?v=7549489068" media="print">
 </head>
@@ -100,11 +100,21 @@
     <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Standalone group demonstration of 24 template IDs mapped to four users.</p></div>
     <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>STM32F767ZI, embedded C, UART packet framing, optical fingerprint module and GPIO.</p></div>
     <div class="project-evidence-first__item"><h3>Validation method</h3><p>Group demonstration covered enrollment, response handling, template search and status LEDs.</p></div>
-    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Read the evidence and limitations.</a></p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">No independently measured error rates, security assessment or complete preserved test logs.</a></p></div>
   </div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a></p></section>
 <!-- media:project-fingerprint:start --><!-- media:project-fingerprint:end -->
 
 <nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#project-method">Approach</a><a href="#fingerprint-visual-method">Method sketch</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+<section class="method-sketch" id="fingerprint-visual-method" aria-labelledby="fingerprint-visual-method-title">
+  <p class="method-sketch__label">Engineering method / explanatory sketch</p>
+  <h2 id="fingerprint-visual-method-title">Enrollment and template-search flow</h2>
+  <p>The group implementation exchanged sensor commands and responses with the STM32 over UART and used status outputs to report identification.</p>
+  <figure>
+    <img src="method-visuals/fingerprint-workflow.svg" width="1200" height="510" loading="lazy" decoding="async" alt="Conceptual five-stage workflow for enrollment and template-search flow, with named stages and an explicit note that no original experiment data are shown.">
+    <figcaption><strong>Diagram provenance:</strong> Group-level functional illustration, not an optical-sensor schematic, firmware trace, or biometric security validation.</figcaption>
+  </figure>
+</section>
+<details class="case-detail-disclosure" id="technical-details"><summary>Technical details</summary>
 <section class="project-overview" id="project-overview" aria-label="Project overview"><p class="detail-lead">Our four-person embedded-systems group built a standalone fingerprint identification system around an STM32F767ZI and an optical sensor. Instead of relying on the sensor library, the firmware uses manually constructed UART command packets and response parsing. A guided enrollment process lets users register prints, while green and red LEDs indicate matching results.</p></section>
 <article class="detail-card" aria-label="Fingerprint Authentication engineering detail"><h2 class="project-details-title">Engineering details</h2>
 
@@ -116,20 +126,13 @@
 <section class="detail-panel"><h3>Tools</h3><p>STM32F767ZI, embedded C, UART packet protocol, sensor integration, GPIO.</p></section>
 
 </div>
-<section class="method-sketch" id="fingerprint-visual-method" aria-labelledby="fingerprint-visual-method-title">
-  <p class="method-sketch__label">Engineering method / explanatory sketch</p>
-  <h2 id="fingerprint-visual-method-title">Enrollment and template-search flow</h2>
-  <p>The group implementation exchanged sensor commands and responses with the STM32 over UART and used status outputs to report identification.</p>
-  <figure>
-    <img src="method-visuals/fingerprint-workflow.svg" width="1200" height="510" loading="lazy" decoding="async" alt="Conceptual five-stage workflow for enrollment and template-search flow, with named stages and an explicit note that no original experiment data are shown.">
-    <figcaption><strong>Diagram provenance:</strong> Group-level functional illustration, not an optical-sensor schematic, firmware trace, or biometric security validation.</figcaption>
-  </figure>
-</section>
+
 <div id="project-results" class="detail-results"><h2>Documented outcome</h2><p>The group demonstrated enrollment and matching across 24 template IDs associated with four users. False-match and false-rejection rates were not established.</p></div>
 
 
 </article>
-<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>No independently measured error rates, security assessment or complete preserved test logs.</p><p>Project methods and findings follow the available portfolio records. Original raw data and independent test evidence are not represented where unavailable.</p></section>
+</details>
+<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>No independently measured error rates, security assessment or complete preserved test logs.</p></section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
 <span aria-hidden="true"> · </span>
@@ -140,5 +143,5 @@
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../research.html">Research</a><a href="../projects/index.html">Projects</a><a href="../about.html">About</a><a href="../resume.html">Résumé</a><a href="#project-main">Back to top</a></nav></div></footer>
 <script src="../unified-theme.js?v=acfa1ead65" defer></script>
 <script src="../print-document.js?v=9faffe9cf5" defer></script>
-<script src="../portfolio-reading.js?v=86d6b13158" defer></script>
+<script src="../portfolio-reading.js?v=61e191e6d3" defer></script>
 </body></html>
