@@ -34,13 +34,13 @@ jobs:
           python -m pip install --disable-pip-version-check Pillow
       - name: Render portfolio and project cards
         run: python scripts/build-social-previews.py
-      - name: Validate all 20 generated PNGs
+      - name: Validate all 22 generated PNGs
         run: |
           python - <<'PY'
           from PIL import Image
           from pathlib import Path
           paths=list(Path("social").glob("*.png"))
-          assert len(paths)==20, f"Expected 20 PNG previews, got {len(paths)}"
+          assert len(paths)==22, f"Expected 22 PNG previews, got {len(paths)}"
           for path in paths:
               with Image.open(path) as im:
                   assert im.format=="PNG" and im.size==(1200,630), path

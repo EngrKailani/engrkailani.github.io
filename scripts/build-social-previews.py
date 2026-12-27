@@ -116,8 +116,8 @@ def project_cards() -> list[tuple[str, str, Path]]:
             raise FileNotFoundError(source)
         text = html.unescape(re.sub(r"<[^>]+>", "", title.group(1)))
         output.append((slug, text, source))
-    if len(output) != 17 or len({s for s, _, _ in output}) != 17:
-        raise ValueError("Expected exactly 17 unique project thumbnails")
+    if len(output) != 19 or len({s for s, _, _ in output}) != 19:
+        raise ValueError("Expected exactly 19 unique project thumbnails")
     return output
 
 
@@ -132,9 +132,9 @@ def write_project(slug: str, title: str, source: Path) -> None:
 
 
 def write_directory(cards: list[tuple[str, str, Path]]) -> None:
-    im, d = base("21 Projects / Directory")
+    im, d = base("23 Projects / Directory")
     draw_lines(d, "Engineering projects.", 52, 150, 485, 53, PAPER)
-    d.text((54, 343), "Explore 21 documented projects", font=font(21), fill=MUTED)
+    d.text((54, 343), "Explore 23 documented projects", font=font(21), fill=MUTED)
     d.text((54, 377), "across robotics, sensing, digital", font=font(21), fill=MUTED)
     d.text((54, 411), "systems and test automation.", font=font(21), fill=MUTED)
     by_slug = {card[0]: card for card in cards}
