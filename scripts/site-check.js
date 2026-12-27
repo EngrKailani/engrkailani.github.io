@@ -431,6 +431,26 @@ check(read('resume.html').includes('partial joint-torque terms') && !read('resum
   'Web résumé must use partial joint-torque terminology');
 check(read('resume.html').includes('href="academic-cv.html">Academic CV</a>'),
   'Web résumé CV page link must not be labeled as a PDF');
+const vnaPage=read('projects/vna.html');
+check(vnaPage.includes('eleven synthetic verification tests') && !vnaPage.includes('six synthetic verification tests'),
+  'VNA caption must match the current eleven-test synthetic suite');
+const iverifyPage=read('projects/iverify.html');
+check(iverifyPage.includes('5 N clamp preload and three-state interface were design targets') &&
+  iverifyPage.includes('preload was not verified') && !iverifyPage.includes('5 N clamp preload reported'),
+  'IVerify: design target must not be represented as measured preload');
+check(iverifyPage.includes('Led systems integration, requirements coordination, and bench-verification planning') &&
+  read('resume.html').includes('Led systems integration, requirements coordination, and bench-verification planning'),
+  'IVerify: bench-verification planning role must match the web résumé');
+check(read('selected-portfolio.html').includes('How does uncertain contact affect robotic tool handling?') &&
+  read('selected-portfolio.html').includes('11.41 mm to 5.19 mm') &&
+  read('selected-portfolio.html').includes('8 mm Gaussian position noise') &&
+  read('selected-portfolio.html').includes('href="robotics-experiment.html"'),
+  'Printable portfolio must lead with the research question and include the reproducible sensing example');
+check(read('projects/contact-mechanics.html').includes('href="../research.html#contact-mechanics-testing"') &&
+  research.includes('id="contact-mechanics-testing"'),
+  'Contact mechanics link must land on the renamed research section');
+check(read('workbench.html').includes('class="wb-button wb-button-primary" href="research.html"'),
+  'Workbench should prioritize the research page for faculty visitors');
 const nasaRole='Developed robotic-arm requirements under NASA mentor oversight.';
 check([home,read('resume.html'),read('projects/nasa.html'),research,read('selected-portfolio.html')].every(page=>page.includes(nasaRole)),
   'NASA requirements wording must match across all public portfolio pages');
@@ -438,7 +458,7 @@ check(home.includes('How does uncertain contact affect robotic tool handling?'),
   'Homepage must state the selected research question');
 const resumeProjectBriefs={
   'regolith-analysis':'Lunar-regolith surface contamination',
-  'propulsion-testing':'Wire-extraction force modeling',
+  'contact-mechanics-testing':'Wire-extraction force modeling',
   'instron-processing':'Instron wire-pull data processor',
   'arduino-pi-control':'DC motor'
 };
@@ -480,7 +500,7 @@ check(read('projects/alu.html').includes('id="fpga-digital-design"') &&
 const nasaPublicNarrative=[home,research,archive,read('projects/nasa.html')].join(' ');
 check(!/34 hierarchical|3\.1\s*N|12-document technical specification set/.test(nasaPublicNarrative),
   'CV/resume: internal NASA project-specific quantitative claims should not be copied publicly');
-check(research.includes('id="regolith-analysis"')&&research.includes('id="propulsion-testing"'),
+check(research.includes('id="regolith-analysis"')&&research.includes('id="contact-mechanics-testing"'),
   'Research: missing linked project anchors');
 
 check(archive.includes('data-gallery-filter="research"') &&

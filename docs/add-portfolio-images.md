@@ -8,7 +8,7 @@ Add a public-release-approved image to the repository under `assets/project-medi
 
 ## 2. Select its destination
 
-Edit `data/media-slots.json`. Each of the 16 case studies has a `project-<slug>` gallery after its concise contribution and evidence summary. Research has dedicated slots for `regolith-analysis`, `propulsion-testing`, and `instron-processing`. The About page uses `about-photos`; its three existing images can be replaced or supplemented. Galleries support up to six items.
+Edit `data/media-slots.json`. Each of the 16 case studies has a `project-<slug>` gallery after its concise contribution and evidence summary. Research has dedicated slots for `regolith-analysis`, `contact-mechanics-testing`, and `instron-processing`. The About page uses `about-photos`; its three existing images can be replaced or supplemented. Galleries support up to six items.
 
 Add an object to the selected slot's `items` array using this example structure (replace the example path and dimensions with the actual file):
 
