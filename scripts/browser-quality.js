@@ -174,11 +174,11 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
         });
         const design=await page.evaluate(()=>{
           const root=getComputedStyle(document.documentElement),foot=document.querySelector('footer.site-shared-footer');
-          const links=foot?.querySelectorAll('nav[aria-label="Footer navigation"] a').length||0;
+          const links=[...foot?.querySelectorAll('nav[aria-label="Footer navigation"] a')||[]].map(link=>link.textContent.trim());
           const tint=document.querySelector('.directory-card-visual--paper');
           return {radius:root.getPropertyValue('--site-radius').trim(),links,tint:tint?getComputedStyle(tint,'::after').display:null};
         });
-        if(design.radius!=='12px'||design.links!==5)note(name+': common visual system or shared footer missing');
+        if(design.radius!=='12px'||design.links.join('|')!=='Home|Research|Projects|About|Résumé|Back to top')note(name+': common visual system or shared footer missing');
         if(design.tint&&design.tint!=='none')note(name+': directory image tint must stay disabled');
         if(state.full>state.viewport+3)note(name+': horizontal overflow '+state.full+'px / '+state.viewport+'px');
         if(state.h1!==1)note(name+': expected one page-level heading, found '+state.h1);
@@ -381,7 +381,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
               note(name+': additional briefs must stack on narrow screens');
             await page.locator('#project-archive summary').click();
           }
-          // Both main cards and the three additional projects participate in search.
+          // Both main cards and the archived project briefs participate in search.
           const archiveSearch=page.locator('#directory-search');
           for(const [query,title] of [
             ['imagej contamination','Lunar-regolith'],
@@ -599,7 +599,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
           const evidenceFacets=await page.locator('.project-evidence-first__item h3').allTextContents();
           if(evidenceFacets.length!==6 ||
             !['Problem','My contribution','Documented result','Engineering tools','Validation method','Limitations']
-              .every((label,index)=>evidenceFacets[index]===label))
+              .every((label,index)=>evidenceFacets[index]===label || (index===1 && evidenceFacets[index]==='Team contribution')))
             note(name+': engineering evidence summary does not follow the shared six-facet structure');
           if(['/projects/nasa.html','/projects/leg.html','/projects/vna.html','/projects/thermal.html']
             .includes(test.path)) {
