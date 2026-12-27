@@ -9,7 +9,7 @@
  --site-heading-size:clamp(1.45rem,2.6vw,2.05rem);
  --site-body-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
  --site-heading-font:Georgia,"Times New Roman",serif;
- --site-image-bg:#f3f3f3;
+ --site-image-bg:transparent;
 }
 @media screen{
  /* Keep the established palette in a single theme source. */
@@ -50,6 +50,23 @@
  body #selected-work .work-card>figure,body .project-directory-grid .directory-card-visual,body .portfolio-gallery img,body .portfolio-preview-viewport{background:var(--site-image-bg)}
  :root[data-theme="dark"] body.cosmic-home #selected-work .work-card>figure,:root[data-theme="dark"] body.project-page .directory-card-visual,:root[data-theme="dark"] body.project-page .directory-card-visual--paper{background:var(--site-image-bg)}
  body .directory-card-visual--paper::after,body .selected-project-preview--paper::after{display:none}
+ /* Media is part of the surrounding card, not mounted on a white mat.
+    Natural photographic pixels and the inner surfaces of technical artwork are preserved. */
+ body.project-page main :is(.featured-case-overview,.nasa-figure,.detail-figure,.project-visual-gallery__figure,.technical-methods__figure,.iverify-concept-figure,.ur-analysis__figure,.selected-sheet,.portfolio-gallery) img,
+ body.project-page .project-directory-grid .directory-card-visual img,
+ body.cosmic-home #selected-work .work-card>figure img,
+ body .portfolio-preview-viewport img{background:transparent;border-color:var(--cosmic-line);color-scheme:inherit}
+ :root[data-theme="dark"] body.project-page .detail-figure img,
+ :root[data-theme="dark"] body.project-page .nasa-figure img,
+ :root[data-theme="dark"] body.project-page .project-visual-gallery__figure img{background:transparent;border-color:var(--cosmic-line)}
+ body .selected-sheet figure img,body .portfolio-gallery img,body .portfolio-preview-viewport,body .portfolio-preview-viewport img,body .portfolio-demo svg{background:transparent}
+ body.cosmic-home.portfolio-home #selected-work .work-card>figure,
+ body.project-page .project-directory-grid .featured-project-card .directory-card-visual,
+ :root[data-theme="dark"] body.cosmic-home.portfolio-home #selected-work .work-card>figure,
+ :root[data-theme="dark"] body.project-page .project-directory-grid .featured-project-card .directory-card-visual{background:transparent;border-color:var(--cosmic-line)}
+ body main img,body .portfolio-preview img{color-scheme:inherit}
+ /* A closed archive must not lay out hidden artwork when the color scheme changes. */
+ body.project-page #project-archive:not([open])>:not(summary){display:none!important}
  /* Same footer on every page, including CV and résumé. */
  body footer.site-shared-footer{background:var(--cosmic-bg);color:var(--cosmic-muted);border-top:1px solid var(--cosmic-line);padding:24px 0;margin-top:40px}
  body footer.site-shared-footer .site-footer-layout{width:min(var(--site-width),calc(100% - 2 * var(--site-gutter)));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}

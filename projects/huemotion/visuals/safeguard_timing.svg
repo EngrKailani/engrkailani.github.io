@@ -1,1 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="title desc"><title id="title">HueMotion scene triggering safeguards</title><desc id="desc">Original browser source stabilizes detection over frame counts, imposes a 2.5 second repeat cooldown, and delays Off scene dispatch.</desc><rect width="1000" height="510" rx="24" fill="#fcfafc"/><rect x="12" y="12" width="976" height="486" rx="18" fill="#fff" stroke="#e6d9e6" stroke-width="2"/><text x="55" y="62" fill="#3c2942" font-family="Arial,sans-serif" font-size="29" font-weight="700">Gesture timing and dispatch safeguards</text><text x="55" y="94" fill="#6b5c70" font-family="Arial,sans-serif" font-size="15">Original client-side thresholds. Demonstration controls, not server-side authorization.</text><defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#a14e79" stroke-width="2"/></marker></defs><text x="55" y="171" fill="#4b344c" font-size="17" font-family="Arial,sans-serif" font-weight="700">Scene repeat cooldown</text><rect x="290" y="153" width="595" height="27" rx="7" fill="#eee7ed"/><rect x="290" y="153" width="425" height="27" rx="7" fill="#c06d9c"/><text x="724" y="173" fill="#513453" font-size="16" font-family="Arial,sans-serif">2500 ms</text><text x="55" y="236" fill="#4b344c" font-size="17" font-family="Arial,sans-serif" font-weight="700">Off hold (Fist)</text><rect x="290" y="218" width="595" height="27" rx="7" fill="#eee7ed"/><rect x="290" y="218" width="127.5" height="27" rx="7" fill="#5598ae"/><text x="426.5" y="238" fill="#513453" font-size="16" font-family="Arial,sans-serif">750 ms</text><text x="55" y="301" fill="#4b344c" font-size="17" font-family="Arial,sans-serif" font-weight="700">Off after Green</text><rect x="290" y="283" width="595" height="27" rx="7" fill="#eee7ed"/><rect x="290" y="283" width="204" height="27" rx="7" fill="#8f87cb"/><text x="503" y="303" fill="#513453" font-size="16" font-family="Arial,sans-serif">1200 ms</text><text x="55" y="366" fill="#4b344c" font-size="17" font-family="Arial,sans-serif" font-weight="700">Off after Blue</text><rect x="290" y="348" width="595" height="27" rx="7" fill="#eee7ed"/><rect x="290" y="348" width="152.99999999999997" height="27" rx="7" fill="#ba9359"/><text x="452" y="368" fill="#513453" font-size="16" font-family="Arial,sans-serif">900 ms</text><text x="53" y="442" font-size="16" font-family="Arial,sans-serif" fill="#514055">Frame stabilization: default 4; Heart / Thumbs Up 2; Crying 1; Shaka / Fist 3; Unknown 8.</text><text x="53" y="469" font-size="14" font-family="Arial,sans-serif" fill="#866d7e">Timing applies in the browser. Direct server calls can bypass these checks in the original implementation.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="title desc"><title id="title">HueMotion scene triggering safeguards</title><desc id="desc">Original browser source stabilizes detection over frame counts, imposes a 2.5 second repeat cooldown, and delays Off scene dispatch.</desc><rect class="site-art-matte" width="1000" height="510" rx="24" fill="#fcfafc"/><rect class="site-art-matte" x="12" y="12" width="976" height="486" rx="18" fill="#fff" stroke="#e6d9e6" stroke-width="2"/><text x="55" y="62" fill="#3c2942" font-family="Arial,sans-serif" font-size="29" font-weight="700">Gesture timing and dispatch safeguards</text><text x="55" y="94" fill="#6b5c70" font-family="Arial,sans-serif" font-size="15">Original client-side thresholds. Demonstration controls, not server-side authorization.</text><defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#a14e79" stroke-width="2"/></marker></defs><text x="55" y="171" fill="#4b344c" font-size="17" font-family="Arial,sans-serif" font-weight="700">Scene repeat cooldown</text><rect x="290" y="153" width="595" height="27" rx="7" fill="#eee7ed"/><rect x="290" y="153" width="425" height="27" rx="7" fill="#c06d9c"/><text x="724" y="173" fill="#513453" font-size="16" font-family="Arial,sans-serif">2500 ms</text><text x="55" y="236" fill="#4b344c" font-size="17" font-family="Arial,sans-serif" font-weight="700">Off hold (Fist)</text><rect x="290" y="218" width="595" height="27" rx="7" fill="#eee7ed"/><rect x="290" y="218" width="127.5" height="27" rx="7" fill="#5598ae"/><text x="426.5" y="238" fill="#513453" font-size="16" font-family="Arial,sans-serif">750 ms</text><text x="55" y="301" fill="#4b344c" font-size="17" font-family="Arial,sans-serif" font-weight="700">Off after Green</text><rect x="290" y="283" width="595" height="27" rx="7" fill="#eee7ed"/><rect x="290" y="283" width="204" height="27" rx="7" fill="#8f87cb"/><text x="503" y="303" fill="#513453" font-size="16" font-family="Arial,sans-serif">1200 ms</text><text x="55" y="366" fill="#4b344c" font-size="17" font-family="Arial,sans-serif" font-weight="700">Off after Blue</text><rect x="290" y="348" width="595" height="27" rx="7" fill="#eee7ed"/><rect x="290" y="348" width="152.99999999999997" height="27" rx="7" fill="#ba9359"/><text x="452" y="368" fill="#513453" font-size="16" font-family="Arial,sans-serif">900 ms</text><text x="53" y="442" font-size="16" font-family="Arial,sans-serif" fill="#514055">Frame stabilization: default 4; Heart / Thumbs Up 2; Crying 1; Shaka / Fist 3; Unknown 8.</text><text x="53" y="469" font-size="14" font-family="Arial,sans-serif" fill="#866d7e">Timing applies in the browser. Direct server calls can bypass these checks in the original implementation.</text>
+<style>
+/* Remove the decorative paper matte on screen. The intrinsic shapes and annotations retain their original geometry. */
+@media screen{.site-art-matte{fill:none}}
+@media screen and (prefers-color-scheme: dark){
+[fill="#fcfafc"]{fill:hsl(300 25% 16%)}
+[fill="#fff"]{fill:hsl(0 0% 16%)}
+[fill="#3c2942"]{fill:hsl(286 23% 64%)}
+[fill="#6b5c70"]{fill:hsl(285 10% 40%)}
+[fill="#4b344c"]{fill:hsl(298 19% 64%)}
+[fill="#eee7ed"]{fill:hsl(309 17% 21%)}
+[fill="#c06d9c"]{fill:hsl(326 40% 59%)}
+[fill="#513453"]{fill:hsl(296 23% 64%)}
+[fill="#5598ae"]{fill:hsl(195 35% 51%)}
+[fill="#8f87cb"]{fill:hsl(247 40% 66%)}
+[fill="#ba9359"]{fill:hsl(36 41% 54%)}
+[fill="#514055"]{fill:hsl(289 14% 64%)}
+[fill="#866d7e"]{fill:hsl(319 10% 48%)}
+[stroke="#e6d9e6"]{stroke:hsl(300 21% 33%)}
+[stroke="#a14e79"]{stroke:hsl(329 35% 53%)}
+text[fill="#fcfafc"],tspan[fill="#fcfafc"]{fill:hsl(300 25% 76%)}
+text[fill="#fff"],tspan[fill="#fff"]{fill:hsl(0 0% 76%)}
+text[fill="#3c2942"],tspan[fill="#3c2942"]{fill:hsl(286 23% 92%)}
+text[fill="#6b5c70"],tspan[fill="#6b5c70"]{fill:hsl(285 10% 85%)}
+text[fill="#4b344c"],tspan[fill="#4b344c"]{fill:hsl(298 19% 90%)}
+text[fill="#eee7ed"],tspan[fill="#eee7ed"]{fill:hsl(309 17% 76%)}
+text[fill="#c06d9c"],tspan[fill="#c06d9c"]{fill:hsl(326 40% 78%)}
+text[fill="#513453"],tspan[fill="#513453"]{fill:hsl(296 23% 90%)}
+text[fill="#5598ae"],tspan[fill="#5598ae"]{fill:hsl(195 35% 81%)}
+text[fill="#8f87cb"],tspan[fill="#8f87cb"]{fill:hsl(247 40% 76%)}
+text[fill="#ba9359"],tspan[fill="#ba9359"]{fill:hsl(36 41% 80%)}
+text[fill="#514055"],tspan[fill="#514055"]{fill:hsl(289 14% 89%)}
+text[fill="#866d7e"],tspan[fill="#866d7e"]{fill:hsl(319 10% 82%)}
+.site-art-matte{fill:none}
+}
+</style>
+</svg>

@@ -28,7 +28,7 @@
   {
     "title": "Sensing uncertainty in a three-link robot",
     "href": "robotics-experiment.html",
-    "image": "assets/robotics-default-rmse.png",
+    "image": "assets/robotics-default-rmse.svg",
     "alt": "Mean endpoint RMSE in the default educational simulation: unfiltered 11.41 mm and smoothed 5.19 mm across 20 paired trials",
     "width": 960,
     "height": 480,
