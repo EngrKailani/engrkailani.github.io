@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+<title id="title">Mean simulated endpoint RMSE</title>
+<desc id="desc">Across twenty paired synthetic trials at 8 mm position noise and EMA smoothing weight 0.30, mean error is 11.41 mm unfiltered and 5.19 mm smoothed.</desc>
+<style>
+:root{color-scheme:light dark;--ink:#2b2340;--muted:#695a73;--grid:#d9cbd8;--raw:#715d93;--smooth:#a24278}
+@media(prefers-color-scheme:dark){:root{--ink:#f9eefa;--muted:#d5c9df;--grid:#594d65;--raw:#b4a0e0;--smooth:#efa6ce}}
+text{font-family:Arial,Helvetica,sans-serif;fill:var(--ink)} .muted{fill:var(--muted)} .grid{stroke:var(--grid);stroke-width:2} .raw{fill:var(--raw)} .smooth{fill:var(--smooth)}
+</style>
+<g font-size="26">
+<text x="480" y="49" text-anchor="middle" font-size="33" font-weight="700">Mean endpoint RMSE</text>
+<text x="480" y="84" text-anchor="middle" class="muted" font-size="21">20 paired synthetic trials</text>
+<g class="grid"><path d="M260 112V352M410 112V352M560 112V352M710 112V352M860 112V352"/></g>
+<text x="238" y="181" text-anchor="end">Unfiltered</text>
+<rect x="260" y="142" width="570.5" height="65" rx="7" class="raw"/>
+<text x="842" y="182" font-weight="700">11.41</text>
+<text x="238" y="291" text-anchor="end">EMA smoothing</text>
+<rect x="260" y="252" width="259.5" height="65" rx="7" class="smooth"/>
+<text x="531" y="292" font-weight="700">5.19</text>
+<path d="M260 352H860" class="grid"/>
+<g class="muted" text-anchor="middle" font-size="20"><text x="260" y="383">0</text><text x="410" y="383">3</text><text x="560" y="383">6</text><text x="710" y="383">9</text><text x="860" y="383">12</text><text x="560" y="417" font-size="24">Mean endpoint RMSE (mm)</text><text x="480" y="457">8 mm Gaussian position noise · EMA α = 0.30</text></g>
+</g>
+</svg>

@@ -26,6 +26,11 @@ async function theme(page,expected){
   const decoration=await t.evaluate(el=>({after:getComputedStyle(el,'::after').content,
     before:getComputedStyle(el,'::before').content}));
   assert(['none','normal','""'].includes(decoration.after),'legacy generated icon must not appear beside the theme icon');
+  const mediaMats=await page.evaluate(()=>[...document.querySelectorAll('#selected-work .work-card>figure,.project-directory-grid .directory-card-visual')].map(el=>({background:getComputedStyle(el).backgroundColor,scheme:getComputedStyle(el.querySelector('img')||el).colorScheme})));
+  for(const mat of mediaMats){
+    assert.equal(mat.background,'rgba(0, 0, 0, 0)','media matte must reveal the surrounding card');
+    assert.equal(mat.scheme,expected,'the embedded artwork must inherit the selected color scheme');
+  }
   if(page.viewportSize().width<=490){
     const icon=await t.locator('.theme-icon').boundingBox();
     assert(icon&&Math.abs(icon.x+icon.width/2-(box.x+box.width/2))<=1,'mobile theme icon must be centered');
