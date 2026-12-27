@@ -12,7 +12,7 @@ A public engineering portfolio documenting NASA internship work, faculty-mentore
 | Searchable archive of 16 project case studies plus four additional CV/résumé project briefs | `projects/index.html`, `projects/*.html` |
 | Research focus, documented investigations, industry papers, and proposed studies | `research.html` |
 | Academic CV and downloadable PDF | `academic-cv.html`, `assets/Kailani_Alarcon_CV.pdf` |
-| Current web résumé, print-to-PDF and earlier public PDF | `resume.html`, `assets/Kailani_Alarcon_Master_Resume.pdf` |
+| Current web résumé, print-to-PDF and research résumé PDF | `resume.html`, `assets/Kailani_Alarcon_Public_Resume.pdf` |
 | Optional browser-only interactive models | `workbench.html`, `workbench.js` |
 | Reproducible synthetic sensing and robotics trial experiment | `robotics-experiment.html`, `robotics-experiment-model.js`, `robotics-experiment.js` |
 | Custom not-found page | `404.html` |
@@ -118,7 +118,7 @@ The repository's GitHub Actions workflows test internal links, project-to-projec
 - Lead the Research page with documented engineering experience before proposed doctoral directions. Keep completed evidence, publications, and future study questions distinct.
 - Use the same six evidence-summary facets on all 16 project case studies: Problem, My contribution, Engineering tools, Validation method, Documented result, and Limitations. Use one reading-navigation bar, and make results and evidence limitations visually distinct. On flagship cases, link to inspectable source files or labeled conceptual figures without implying hardware validation.
 - Keep the NASA case study concise and avoid public numerical NASA project specifics.
-- Keep the HTML résumé and manually maintained academic CV current. Review any replacement PDFs and public project descriptions for NASA public-release compliance; retain the earlier public résumé PDF as a clearly labeled archive until a reviewed replacement is available.
+- Keep the HTML résumé and manually maintained academic CV current. Review any replacement PDFs and public project descriptions for NASA public-release compliance; replace stale public document links with the current reviewed résumé.
 - Never restore retired résumé/CV generators or diagrams containing project-specific NASA figures. The static checker rejects those legacy assets and the previously published PDF binaries.
 - For changes, use a branch, inspect the diff, run checks, merge a pull request, and confirm the GitHub Pages deployment.
 
@@ -166,7 +166,7 @@ Reference imagery is limited to attributed context on the relevant NASA project 
 
 Case studies use their existing anchor-based contents navigation with a compact desktop sticky reading bar. Images in configured galleries open in an accessible preview with next/previous, zoom, Escape and a direct original-source link. No-JavaScript visitors retain the original links. Run `npm run check:reference-images` to review remote image availability (a network or access block is reported for review rather than a claim that the source is broken). The scheduled external-link workflow saves that report. Research is grouped into completed work, publications and presentations, and future interests. Existing technical claims and original document files are preserved.
 
-The current two-page public graduate research résumé (`assets/Kailani_Alarcon_Public_Resume.pdf`) is downloadable from the résumé page. It summarizes graduate education, research, publications, engineering projects, and skills within the public-release boundaries. The public PDF omits the personal phone number. The three-page public academic CV is updated December 2026 and omits the personal phone number and internal NASA details. The earlier public master résumé remains an archive. Update the research résumé PDF only after reviewing public-release boundaries and rendering the new pages; never replace it with private project notes.
+The current two-page public graduate research résumé (`assets/Kailani_Alarcon_Public_Resume.pdf`) is downloadable from the résumé page. It summarizes graduate education, research, publications, engineering projects, and skills within the public-release boundaries. The public PDF omits the personal phone number. The three-page public academic CV is updated December 2026 and omits the personal phone number and internal NASA details. The retired master résumé URL serves a byte-identical copy of the current public résumé for backward compatibility; the older document is no longer linked or served by the current site. Keep private master copies outside the public repository. Update the research résumé PDF only after reviewing public-release boundaries and rendering the new pages; never replace it with private project notes.
 
 ## Shared visual system
 

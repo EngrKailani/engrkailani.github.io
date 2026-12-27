@@ -1,11 +1,11 @@
-/* Confirm the published PDF wrappers point to intact, distinct original documents.
+/* Confirm the published PDF wrappers point to intact, distinct current public documents.
  * This is a structural asset check, not a PDF text or typography review. */
 'use strict';
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const docs=[
   {page:'academic-cv.html',pdf:'assets/Kailani_Alarcon_CV.pdf',title:'Academic CV'},
-  {page:'resume.html',pdf:'assets/Kailani_Alarcon_Master_Resume.pdf',title:'Résumé'}
+  {page:'resume.html',pdf:'assets/Kailani_Alarcon_Public_Resume.pdf',title:'Résumé'}
 ];
 for(const {page,pdf,title} of docs){
   const html=fs.readFileSync(page,'utf8');
@@ -25,6 +25,7 @@ for(const {page,pdf,title} of docs){
 }
 assert.notEqual(docs[0].pdf,docs[1].pdf,'CV and résumé must not point to the same PDF');
 const current='assets/Kailani_Alarcon_Public_Resume.pdf';
+assert(fs.readFileSync('assets/Kailani_Alarcon_Master_Resume.pdf').equals(fs.readFileSync(current)), 'Retired master résumé URL must serve the updated public résumé');
 const currentBytes=fs.readFileSync(current);
 assert(currentBytes.length>5000&&currentBytes.subarray(0,5).toString('ascii')==='%PDF-'&&currentBytes.subarray(-1024).toString('latin1').includes('%%EOF'),'Current research résumé PDF is invalid');
 assert(fs.readFileSync('resume.html','utf8').includes('href="'+current+'" download'),'Current research résumé download link missing');

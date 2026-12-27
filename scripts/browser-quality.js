@@ -665,7 +665,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
           if(!await sheet.isVisible())note(name+': web résumé must be readable without opening a PDF');
           if(!await page.locator('button[data-print-page]').isVisible())note(name+': web résumé print button is not visible');
           if(await page.locator('.resume-archive').getAttribute('open')!==null)
-            note(name+': previous PDF archive should be collapsed on initial load');
+            note(name+': optional PDF preview should be collapsed on initial load');
         }
         if(test.path==='/'){
           if(await page.locator('.recent-work-grid article').count()!==4)

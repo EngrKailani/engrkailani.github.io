@@ -358,7 +358,7 @@ check(research.includes('How does uncertain contact affect robotic tool handling
   'Research: proposed contact and incomplete-feedback studies must remain distinct');
 for(const [name,asset] of [
   ['academic-cv.html','assets/Kailani_Alarcon_CV.pdf'],
-  ['resume.html','assets/Kailani_Alarcon_Master_Resume.pdf']
+  ['resume.html','assets/Kailani_Alarcon_Public_Resume.pdf']
 ]){
   const html=read(name);
   check(html.includes('href="'+asset+'"')&&html.includes('src="'+asset+'#view=FitH"'),
