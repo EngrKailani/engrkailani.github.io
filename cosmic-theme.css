@@ -642,3 +642,6 @@ body:is(.project-page,.research-page,.wb-page) :is(a:hover){text-decoration-colo
   }
   .cosmic-theme-switch .theme-label{display:none}
 }
+
+.cosmic-home .home-toolkit{margin-top:20px}
+body.cosmic-home .home-toolkit a{color:inherit;text-decoration:underline}
