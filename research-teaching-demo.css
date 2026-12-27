@@ -1,6 +1,8 @@
 .research-teaching-demo{padding:clamp(16px,3vw,24px);border:1px solid var(--cosmic-line);border-radius:12px;background:var(--cosmic-paper);color:var(--cosmic-ink);margin:24px 0}
 .research-teaching-demo label{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600}
 .research-teaching-demo input{flex:1 1 180px;min-width:0;accent-color:var(--cosmic-accent)}
+/* Native range controls have different intrinsic heights in light and dark Chromium. */
+.research-teaching-demo input[type="range"]{display:block;block-size:32px;min-block-size:32px;margin:0;cursor:pointer}
 .research-teaching-demo output{font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
 .research-teaching-demo :is(svg,canvas){display:block;width:100%;height:auto;max-width:540px;margin:16px auto;border:1px solid var(--cosmic-line);border-radius:8px;background:var(--cosmic-soft)}
 .research-teaching-demo canvas{image-rendering:pixelated}

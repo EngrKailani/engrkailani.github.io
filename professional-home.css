@@ -222,3 +222,10 @@ body.cosmic-home #selected-work .work-card>figure img{display:block;width:100%;h
  body.portfolio-home #main .hero-photo{max-width:170px}
  body.portfolio-home #main .hero-photo img{max-height:226px}
 }
+
+/* The hero and contact panels are deep purple in both appearances. */
+@media screen{
+ body.cosmic-home #main :is(.hero,.contact-section) :is(a,button):focus-visible{
+  outline:3px solid #ffd4ec;outline-offset:3px;
+ }
+}
