@@ -288,3 +288,9 @@
  :root[data-theme] body.wb-page .site-intro-heading .wb-button-outline,
  :root[data-theme] body.wb-page .site-intro-heading .wb-button-outline:hover{color:#fff8fc!important}
 }
+
+/* Keep page descriptions legible over the permanent dark sky in either theme. */
+@media screen{
+ :root[data-theme] body.project-page .site-intro-band .detail-heading>p:last-child,
+ :root[data-theme] body.project-page .detail-heading.site-intro-heading>p:last-child{color:var(--site-sky-muted)}
+}
