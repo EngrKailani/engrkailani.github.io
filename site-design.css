@@ -281,3 +281,10 @@
 @media print{
  .site-intro-band,.site-intro-inner,.site-page-body{display:contents}
 }
+@media screen{
+ :root[data-theme] body.wb-page .site-intro-heading .wb-button-primary,
+ :root[data-theme] body.wb-page .site-intro-heading .wb-button-primary:hover,
+ :root[data-theme] body.wb-page .site-intro-heading .wb-button-primary:focus-visible{color:#2a1c35!important}
+ :root[data-theme] body.wb-page .site-intro-heading .wb-button-outline,
+ :root[data-theme] body.wb-page .site-intro-heading .wb-button-outline:hover{color:#fff8fc!important}
+}
