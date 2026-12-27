@@ -98,3 +98,25 @@
     background:#fff!important;
   }
 }
+
+/* Print must not inherit the saved dark-mode palette. This also covers
+   content inside collapsed evidence disclosures. */
+@media print{
+  html[data-theme="dark"]{
+    --cosmic-bg:#fff!important;--cosmic-paper:#fff!important;
+    --cosmic-soft:#fff!important;--cosmic-ink:#111!important;
+    --cosmic-muted:#111!important;--cosmic-accent:#15446b!important;
+    --cosmic-line:#bbb!important;
+  }
+  body.project-page details.case-detail-disclosure::details-content{
+    content-visibility:visible!important;
+    display:block!important;
+  }
+  body.project-page details.case-detail-disclosure:not([open])>*:not(summary){
+    display:block!important;
+  }
+  html[data-theme="dark"] body.project-page .project-evidence-first
+    .project-evidence-first__item :is(h3,p){
+    color:#111!important;
+  }
+}

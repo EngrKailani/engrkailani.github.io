@@ -8,7 +8,7 @@
     "height": 760,
     "provenance": "Generic schematic",
     "context": "NASA Marshall · Space robotics",
-    "contribution": "Assessed requirements, workspace, loading and thermal constraints; prepared simulation and controls.",
+    "contribution": "Mapped requirements, analyzed workspace and loads, and prepared ROS 2/MoveIt 2 simulation.",
     "evidence": "Feasibility assessment and verification plan; no vacuum qualification.",
     "action": "Explore case study",
     "spotlight": true
@@ -22,8 +22,8 @@
     "height": 540,
     "provenance": "Illustrative method",
     "context": "NASA Marshall · Computer vision",
-    "contribution": "Built Fiji/ImageJ and Python workflows for segmentation, exposure fusion and particle metrology.",
-    "evidence": "Repeatable contamination measures and structured reports; no public NASA data.",
+    "contribution": "Built Fiji/ImageJ and Python pipelines for image correction, segmentation and particle metrology.",
+    "evidence": "Repeatable contamination metrics and QC reports; no public NASA data.",
     "action": "Explore case study"
   },
   {
@@ -35,8 +35,8 @@
     "height": 540,
     "provenance": "Generic schematic",
     "context": "NASA Marshall · Test engineering",
-    "contribution": "Developed force models, CAN motor control and automated test workflows.",
-    "evidence": "Force models and test interfaces; no public test results.",
+    "contribution": "Modeled extraction forces and built CAN motor control and automated test tools.",
+    "evidence": "Repeatable test workflow and force models; no public test results.",
     "action": "Explore case study"
   },
   {
@@ -48,8 +48,8 @@
     "height": 540,
     "provenance": "Model schematic",
     "context": "UNR · Faculty-mentored Honors research",
-    "contribution": "Independently modeled three-link kinematics and approximate dynamics in MATLAB.",
-    "evidence": "Position, velocity and partial torque model; no full inverse dynamics or measured gait.",
+    "contribution": "Developed a MATLAB model of three-link leg kinematics and partial joint torque.",
+    "evidence": "Position, velocity and torque terms; no full inverse dynamics or measured gait.",
     "action": "Explore case study"
   }
 ]

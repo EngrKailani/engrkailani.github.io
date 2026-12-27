@@ -19,6 +19,10 @@
 .selected-sheet a{color:var(--cosmic-accent)}
 .selected-sheet .selected-toc{padding-left:20px;line-height:1.7;margin:18px 0}
 @media(max-width:600px){.selected-cover-grid{grid-template-columns:1fr}.selected-sheet .selected-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Use the active palette instead of the legacy homepage heading color. */
+@media screen{
+ body.cosmic-home .selected-sheet :is(h1,h2){color:var(--cosmic-ink)}
+}
 @page{size:letter portrait;margin:.55in}
 @media print{
  html,body{margin:0!important;padding:0!important;background:#fff!important;color:#252237!important}
