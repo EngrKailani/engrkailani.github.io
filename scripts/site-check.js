@@ -412,7 +412,7 @@ check(read('projects/thermal.html').includes('thermal-source-table-wrap') &&
   read('projects/thermal.html').includes('thermal-trend-source-audit.md') &&
   read('projects/thermal.html').includes('thermal-trend-source-check.js') &&
   read('projects/thermal/thermal-gallery.css').includes('.thermal-source-table-wrap:focus-visible') &&
-  read('projects/index.html').includes('flags stable or changing trends'),
+  read('projects/index.html').includes('Logs and reports multichannel temperature tests.'),
   'Thermal source review: counterexamples, audit links and keyboard access must remain visible');
 check(read('projects/leg.html').includes('3link-sim/blob/main/MatLabCode') &&
   read('projects/thermal.html').includes('Thermal-Logger/blob/main/logger_core.py'),
@@ -423,6 +423,11 @@ const defaultMetrics=require('../robotics-experiment-model.js').runTrials({seed:
 check(defaultMetrics.meanRawRmse.toFixed(2)==='11.41' && defaultMetrics.meanFilteredRmse.toFixed(2)==='5.19' &&
   home.includes('11.41 to 5.19 mm') && read('robotics-experiment.html').includes('11.41 mm to 5.19 mm'),
   'Default simulated RMSE values must match the reproducible public model');
+const nasaRole='Developed robotic-arm requirements under NASA mentor oversight.';
+check([home,read('resume.html'),read('projects/nasa.html'),research,read('selected-portfolio.html')].every(page=>page.includes(nasaRole)),
+  'NASA requirements wording must match across all public portfolio pages');
+check(home.includes('How does uncertain contact affect robotic tool handling?'),
+  'Homepage must state the selected research question');
 const resumeProjectBriefs={
   'regolith-analysis':'Lunar-regolith surface contamination',
   'propulsion-testing':'Wire-extraction force modeling',
