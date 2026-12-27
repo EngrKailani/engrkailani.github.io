@@ -10,9 +10,9 @@
 <title>Fingerprint Authentication | Kailani Alarcon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<script>try{const theme=localStorage.getItem('kailani-theme');document.documentElement.dataset.theme=theme==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
+<script>(()=>{let v=null;try{v=localStorage.getItem('kailani-theme')}catch{}const dark=v==='dark'||(v===null&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=dark?'#211a3b':'#fffbfd'})()</script>
 <link rel="stylesheet" href="../portfolio-projects.css?v=0f6318eba3">
-<link rel="stylesheet" href="../portfolio-upgrade.css?v=7b3390696d">
+<link rel="stylesheet" href="../portfolio-upgrade.css?v=3fb58366b0">
 <link rel="stylesheet" href="case-study-summary.css?v=19eb3c13ac">
 <link rel="stylesheet" href="evidence-enhancements.css?v=4526e24daf">
 <meta property="og:image" content="https://kailanialarcon.com/social/fingerprint.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kailanialarcon.com/social/fingerprint.png">
-<link rel="stylesheet" href="../cosmic-theme.css?v=5ec1d70a13">
+<link rel="stylesheet" href="../cosmic-theme.css?v=07839fbd80">
 <script type="application/ld+json" data-portfolio-structured>
 {
   "@context": "https://schema.org",
@@ -76,7 +76,7 @@
       <a href="../resume.html">CV &amp; Résumé</a>
       <a href="../index.html#contact" class="cosmic-nav-contact">Contact</a>
     </div>
-    <button type="button" class="cosmic-theme-switch cosmic-shared-toggle" aria-label="Switch to dark mode" aria-pressed="false">☾ Dark mode</button>
+    <button type="button" class="cosmic-theme-switch cosmic-shared-toggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
     <details class="cosmic-mobile-menu">
       <summary aria-label="Open site navigation">Menu <span aria-hidden="true">☰</span></summary>
       <div class="cosmic-mobile-links">
@@ -136,7 +136,7 @@
 <a class="detail-home-link" href="motor.html">STM32 Motor Timing &amp; PWM →</a>
 </nav></div></main>
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../projects/index.html">Projects</a><a href="../research.html">Research</a><a href="../resume.html">CV &amp; Résumé</a><a href="../workbench.html">Engineering demos</a><a href="#project-main">Back to top</a></nav></div></footer>
-<script src="../unified-theme.js?v=83cfaac609" defer></script>
+<script src="../unified-theme.js?v=acfa1ead65" defer></script>
 <script src="../print-document.js?v=9faffe9cf5" defer></script>
 <script src="../portfolio-reading.js?v=86d6b13158" defer></script>
 </body></html>

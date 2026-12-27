@@ -181,3 +181,7 @@ The research overview links to three dedicated pages: `projects/regolith.html`, 
 ## Curated visual portfolio
 
 The four selected case studies present the outcome, individual contribution and a technical figure first, followed by an engineering process graphic and expandable detailed evidence. These changes follow the [MIT MechE Communication Lab portfolio guide](https://mitcommlab.mit.edu/meche/commkit/portfolio/). The original technical details, source links, images and evidence boundaries remain accessible. `selected-portfolio.html` is a five-sheet print-ready portfolio linked from the homepage and résumé. Use its Print / save portfolio PDF control to export a copy. Its cover uses the existing public SLS portrait; do not substitute unreviewed photos or internal NASA material.
+
+### Light and dark mode parity
+
+Every page uses the same appearance control and saved preference. New visitors follow their device appearance; an explicit selection stays in effect across navigation and open tabs. Both themes use the same responsive geometry and original media colors. Run `npm run check:themes` against the local site to compare all 29 pages at phone and desktop widths and confirm filters, instrument state, keyboard focus and computed simulation outputs survive a theme change. The shared browser suite continues to test WCAG, print views, and mobile overflow.
