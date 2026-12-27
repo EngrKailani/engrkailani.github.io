@@ -668,8 +668,8 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             note(name+': optional PDF preview should be collapsed on initial load');
         }
         if(test.path==='/'){
-          if(await page.locator('.recent-work-grid article').count()!==4)
-            note(name+': additional work should have four compact project summaries');
+          if(await page.locator('.recent-work-grid article').count()!==6)
+            note(name+': additional work should have six compact project summaries');
         }
         await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
         const axe=await page.evaluate(async()=>{
