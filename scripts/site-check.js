@@ -91,7 +91,7 @@ check(expPage.includes('Reproducible Robotics Experiment') &&
   expPage.includes('id="exp-error-plot"') &&
   expPage.includes('id="exp-sensitivity-rows"') &&
   expPage.includes('id="exp-trials-csv"') &&
-  expPage.includes('not a recovered result from my Honors leg project'),
+  expPage.includes('not a result from my Honors leg project'),
   'Robotics: synthetic multi-seed evidence and provenance should be visible');
 check(expModel.includes('runTrials') &&
   expModel.includes('runSensitivity') &&
@@ -201,7 +201,7 @@ check(read('projects/leg.html').includes('No joint-acceleration input') &&
   read('projects/index.html').includes('independently checked kinematics'),
   'Three-link research: independent source check and partial torque limitation must remain visible');
 check(read('projects/leg.html').includes('src="directory-thumbnails/leg.svg"') &&
-  read('projects/leg.html').includes('Not a recovered Simulink screenshot'),
+  read('projects/leg.html').includes('Not an original Simulink screenshot'),
   'Honors leg simulation: illustrative schematic must retain its provenance');
 for(const filename of [
   'home-css-initial.css','home-css-layout.css','home-css-project.css',
@@ -380,6 +380,18 @@ check(research.indexOf('id="investigations"') < research.indexOf('id="directions
   research.includes('Documented research and engineering experience.') &&
   research.includes('These are future research priorities, not completed studies.'),
   'Research: completed work must be presented before proposed PhD directions');
+check(read('projects/prodriver.html').includes('I developed the Python/PyQt6 application') &&
+  read('projects/dmx.html').includes('I developed the Arduino Mega/DMX512 interface') &&
+  read('projects/huemotion.html').includes('I developed real-time MediaPipe hand tracking'),
+  'Authorship: distinguish confirmed development contributions from subsequent code inspection');
+check(['fingerprint','ur3e'].every(slug=>read('projects/'+slug+'.html').includes('<h3>Team contribution</h3>')),
+  'Authorship: group projects must be clearly labeled as shared work');
+check(!read('projects/motor.html').includes('uploaded résumé') && !read('projects/alu.html').includes('coursework documented in the résumé'),
+  'Case studies should use the author’s voice instead of drafting references');
+const courseworkSection=archive.match(/<section class="directory-group" data-gallery-group="coursework"[\s\S]*?<\/section>/)?.[0]||'';
+check(['alu','vhdl','powershell','hall'].every(slug=>courseworkSection.includes('href="'+slug+'.html"')) &&
+  archive.indexOf('id="group-coursework"')>archive.indexOf('id="additional-project-briefs"'),
+  'Archive: keep supporting coursework and the Hall-effect lab below main engineering projects');
 const evidenceCases=['nasa','leg','vna','thermal'];
 for(const slug of evidenceCases) {
   const html=read('projects/'+slug+'.html');
@@ -393,7 +405,7 @@ for(const slug of slugs) {
   const start=html.indexOf('<section class="project-evidence-first"');
   const end=html.indexOf('</section>',start);
   const summary=html.slice(start,end);
-  for(const heading of ['Problem','My contribution','Engineering tools','Validation method','Documented result','Limitations']) {
+  for(const heading of ['Problem', ['fingerprint','ur3e'].includes(slug)?'Team contribution':'My contribution','Engineering tools','Validation method','Documented result','Limitations']) {
     check(summary.includes('<h3>'+heading+'</h3>'),
       slug+': evidence-first summary is missing standard '+heading+' facet');
   }
@@ -497,7 +509,7 @@ for(const [anchor,label] of Object.entries(resumeProjectBriefs)){
 }
 check(read('projects/alu.html').includes('id="fpga-digital-design"') &&
   read('projects/iverify.html').includes('five-subsystem') &&
-  read('projects/huemotion.html').includes('two-hand recognition') &&
+  read('projects/huemotion.html').includes('two-hand detection') &&
   read('projects/fingerprint.html').includes('UART sensor packet handling'),
   'CV/resume: missing source-supported FPGA, capstone, gesture or embedded project details');
 const nasaPublicNarrative=[home,research,archive,read('projects/nasa.html')].join(' ');
@@ -597,7 +609,7 @@ check(keywordCards.length===17 &&
   keywordCards.every(x=>x[1].split(' ').length>=6),
   'Archive: all 17 main projects should be searchable by grounded methods and tools');
 for(const id of ['group-robotics','group-embedded','group-measurement',
-  'group-software','additional-project-briefs']){
+  'group-software','additional-project-briefs','group-coursework']){
   check(archive.includes('data-directory-jump="'+id+'"') &&
     ids('projects/index.html').has(id),
     'Archive: section shortcut must target a real heading or briefs section: '+id);

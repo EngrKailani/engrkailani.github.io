@@ -96,7 +96,7 @@
 </header>
 <section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid">
     <div class="project-evidence-first__item"><h3>Problem</h3><p>Estimate LED driver/module operating points and identify modeled limit violations.</p></div>
-    <div class="project-evidence-first__item"><h3>My contribution</h3><p>Recovered and analyzed an existing Python application and configuration data; authorship of all original code is not established.</p></div>
+    <div class="project-evidence-first__item"><h3>My contribution</h3><p>I developed the Python/PyQt6 application, using module-voltage and driver-efficiency tables to estimate LED operating points and flag modeled limit violations.</p></div>
     <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Two HO7 profiles predict 44.70 V and 26.82 W/35.76 W output at their nominal currents.</p></div>
     <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>Python, PyQt6, JSON driver data, module voltage/current and efficiency lookup tables.</p></div>
     <div class="project-evidence-first__item"><h3>Validation method</h3><p>Checked interpolation and derived operating points against archived profiles rather than calibrated hardware.</p></div>
@@ -145,16 +145,16 @@
 <section class="detail-panel"><h3>Tools</h3><p>Python, PyQt6, LED I–V lookup tables, driver efficiency profiles, electrical modeling.</p></section>
 
 </div>
-<div id="project-results" class="detail-results"><h2>Recovered engineering model</h2><p>The public application combines interpolated module voltage with driver-efficiency tables to estimate output and input power. It flags operating-limit violations but does not automatically restrict current or establish safe behavior on physical hardware.</p></div>
-<div class="detail-panel"><h2>Engineering calculations and validation</h2><p>Using the public model tables, the nominal HO7 4800 lm configuration predicts 44.7 V at 0.60 A, or 26.82 W output. The HO7 6400 lm configuration predicts 44.7 V at 0.80 A, or 35.76 W output. These values are calculated estimates, not recovered bench readings. An independent offline model check, a synthetic test suite, and a verification matrix document what can be reproduced and what still requires instrument testing.</p></div>
+<div id="project-results" class="detail-results"><h2>LED driver model</h2><p>The public application combines interpolated module voltage with driver-efficiency tables to estimate output and input power. It flags operating-limit violations but does not automatically restrict current or establish safe behavior on physical hardware.</p></div>
+<div class="detail-panel"><h2>Engineering calculations and validation</h2><p>Using the public model tables, the nominal HO7 4800 lm configuration predicts 44.7 V at 0.60 A, or 26.82 W output. The HO7 6400 lm configuration predicts 44.7 V at 0.80 A, or 35.76 W output. These values are calculated estimates, not bench measurements. An independent offline model check, a synthetic test suite, and a verification matrix document what can be reproduced and what still requires instrument testing.</p></div>
 
 
 </article>
-<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>Efficiency endpoint clamping adds uncertainty; no measured input power, light output, thermal derating or protective hardware testing.</p><p><strong>Evidence boundary:</strong> The archived application and its configuration tables provide a reproducible electrical model, not verified fixture performance. These figures do not establish input current waveform, AC losses, device lifetime, LED junction temperature, actual delivered lumens, or safe operation outside configured limits.</p></section>
+<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>Efficiency endpoint clamping adds uncertainty; no measured input power, light output, thermal derating or protective hardware testing.</p><p><strong>Limitations:</strong> The archived application and its configuration tables provide a reproducible electrical model, not verified fixture performance. These figures do not establish input current waveform, AC losses, device lifetime, LED junction temperature, actual delivered lumens, or safe operation outside configured limits.</p></section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
 <span aria-hidden="true"> · </span>
-<a class="detail-home-link" href="alu.html">← Pipelined VHDL ALU</a>
+<a class="detail-home-link" href="motor.html">← STM32 Motor Timing &amp; PWM</a>
 <span aria-hidden="true"> · </span>
 <a class="detail-home-link" href="dmx.html">DMX Controller →</a>
 </nav></div></main>
