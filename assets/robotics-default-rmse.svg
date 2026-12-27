@@ -2,9 +2,8 @@
 <title id="title">Mean simulated endpoint RMSE</title>
 <desc id="desc">Across twenty paired synthetic trials at 8 mm position noise and EMA smoothing weight 0.30, mean error is 11.41 mm unfiltered and 5.19 mm smoothed.</desc>
 <style>
-:root{color-scheme:light dark;--ink:#2b2340;--muted:#695a73;--grid:#d9cbd8;--raw:#715d93;--smooth:#a24278}
-@media(prefers-color-scheme:dark){:root{--ink:#f9eefa;--muted:#d5c9df;--grid:#594d65;--raw:#b4a0e0;--smooth:#efa6ce}}
-text{font-family:Arial,Helvetica,sans-serif;fill:var(--ink)} .muted{fill:var(--muted)} .grid{stroke:var(--grid);stroke-width:2} .raw{fill:var(--raw)} .smooth{fill:var(--smooth)}
+text{font-family:Arial,Helvetica,sans-serif;fill:#2b2340} .muted{fill:#695a73} .grid{stroke:#d9cbd8;stroke-width:2} .raw{fill:#715d93} .smooth{fill:#a24278}
+@media(prefers-color-scheme:dark){text{fill:#f9eefa}.muted{fill:#d5c9df}.grid{stroke:#594d65}.raw{fill:#b4a0e0}.smooth{fill:#efa6ce}}
 </style>
 <g font-size="26">
 <text x="480" y="49" text-anchor="middle" font-size="33" font-weight="700">Mean endpoint RMSE</text>
