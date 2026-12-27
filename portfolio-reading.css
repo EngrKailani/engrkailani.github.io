@@ -52,3 +52,4 @@ body.project-page details.case-detail-disclosure{margin:18px 0 24px;border-top:1
 body.project-page details.case-detail-disclosure>summary{cursor:pointer;font-weight:600;color:var(--cosmic-accent);padding:14px 0;min-height:44px}
 .project-video{margin:18px auto;text-align:center}
 .project-video video{width:min(100%,340px);height:auto;border-radius:12px}
+.project-video figcaption{color:inherit;margin-top:8px}
