@@ -728,7 +728,8 @@ section[id]{scroll-margin-top:86px}
 }
 :root[data-theme="dark"] .project-page .detail-card,
 :root[data-theme="dark"] .case-studies-section .technical-dossier{
-  border-top:3px solid #b84c81;
+  /* Only the color changes with appearance; keep the existing border geometry. */
+  border-top-color:#b84c81;
 }
 :root[data-theme="dark"] .timeline-dot{background:#eb88b4}
 :root[data-theme="dark"] .skill-column{border-top-color:#b94c83}
