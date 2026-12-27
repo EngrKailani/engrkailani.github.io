@@ -237,6 +237,16 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
           if(!await page.locator('a[href="projects/index.html"]').count())
             note(name+': not-found page needs a way back to projects');
         }
+        if(['/','/research.html','/projects/index.html','/about.html','/resume.html'].includes(test.path)){
+          const visual=await page.evaluate(()=>{
+            const band=document.querySelector('.site-intro-band')||document.querySelector('.hero');
+            const heading=document.querySelector('main h1'),nav=document.querySelector('.cosmic-site-nav');
+            const style=getComputedStyle(band),rect=band.getBoundingClientRect();
+            return {size:style.backgroundSize,fullWidth:Math.abs(rect.width-document.documentElement.clientWidth)<=2,headingAligned:Math.abs(heading.getBoundingClientRect().left-nav.getBoundingClientRect().left)<=8};
+          });
+          if(!visual.size.includes('159px 133px') || !visual.size.includes('211px 187px') || !visual.fullWidth || !visual.headingAligned)
+            note(name+': top-level page does not share the full-width starfield and aligned navigation '+JSON.stringify(visual));
+        }
         if(test.path==='/') {
           const cards=await page.locator('.work-card').count();
           if(cards!==3)note(name+': expected three curated project cards, found '+cards);
@@ -327,7 +337,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             note(name+': project tiers must show nine priority projects with the archive collapsed');
         }
         if(test.path==='/research.html') {
-          const sections=await page.locator('main.research-container > section.research-section[id]')
+          const sections=await page.locator('main.research-container > .site-page-body > section.research-section[id]')
             .evaluateAll(els=>els.map(el=>el.id));
           if(!['questions','investigations','writing'].every((id,index)=>sections[index]===id))
             note(name+': clearly labeled research questions should lead, followed by completed work and publications');
