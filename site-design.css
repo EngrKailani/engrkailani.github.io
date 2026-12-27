@@ -180,3 +180,34 @@
  :root[data-theme] body.project-page .detail-footer a{color:var(--cosmic-accent)}
  :root[data-theme] body.project-page .detail-footer a:hover{color:var(--cosmic-accent-hover)}
 }
+
+/* Restore the original night sky as the focal point of the homepage.
+   The rest of the editorial layout remains neutral in both themes. */
+@media screen{
+ :root[data-theme] body.portfolio-home #main .hero{
+  background:radial-gradient(ellipse at 82% 20%,#7a406b71,transparent 47%),radial-gradient(ellipse at 8% 92%,#7a28534a,transparent 55%),linear-gradient(115deg,#17152d,#261b3f 62%,#3d254d);
+  color:#fffbff;
+ }
+ :root[data-theme] body.portfolio-home #main .contact-section{
+  background:radial-gradient(ellipse at 85% 0%,#653b6899,transparent 55%),linear-gradient(115deg,#19172f,#312145);
+  color:#fffbff;
+ }
+ body.portfolio-home #main .hero::before,body.portfolio-home #main .hero::after,
+ body.portfolio-home #main .contact-section::before{display:block;pointer-events:none}
+ :root[data-theme] body.portfolio-home #main .hero h1,
+ :root[data-theme] body.portfolio-home #main .contact-section h2{color:#fffbff}
+ :root[data-theme] body.portfolio-home #main .hero-highlight,
+ :root[data-theme] body.portfolio-home #main .hero-research-question{color:#f8c3df}
+ :root[data-theme] body.portfolio-home #main .hero-lead,
+ :root[data-theme] body.portfolio-home #main .hero-photo figcaption,
+ :root[data-theme] body.portfolio-home #main .contact-section p{color:#f3e3f1}
+ :root[data-theme] body.portfolio-home #main :is(.hero,.contact-section) .button-primary{background:#f6c9e2;color:#2a1c35;border-color:#f6c9e2}
+ :root[data-theme] body.portfolio-home #main :is(.hero,.contact-section) .button-primary:hover{background:#ffe6f3;color:#2a1c35;border-color:#ffe6f3}
+ :root[data-theme] body.portfolio-home #main :is(.hero,.contact-section) .button-outline{background:transparent;color:#fff8fc;border-color:#dca5c8}
+ :root[data-theme] body.portfolio-home #main :is(.hero,.contact-section) .button-outline:hover{background:#fff1fb1f;color:#fff;border-color:#ffe0f0}
+ :root[data-theme] body.portfolio-home #main :is(.hero,.contact-section) :is(a,button):focus-visible{outline-color:#ffe6f3}
+ /* Both the emblem and the name are part of a real, unobstructed home link. */
+ :root[data-theme] .cosmic-site-header .cosmic-site-brand{position:relative;z-index:1;pointer-events:auto;cursor:pointer}
+ .cosmic-site-header .cosmic-site-brand::before{pointer-events:none}
+ :root[data-theme] .cosmic-site-header .cosmic-site-brand:hover{color:var(--cosmic-accent)!important;text-decoration:underline;text-underline-offset:4px}
+}

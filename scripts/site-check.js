@@ -117,6 +117,7 @@ for(const file of pages){
   const prefix=file.startsWith('projects/')?'../':'';
   check((html.match(/<h1(?:\s[^>]*)?>/gi)||[]).length===1,file+': expected one h1');
   check(html.includes('href="'+prefix+'site-design.css?v='+designVersion+'"'),'Shared visual system missing or stale: '+file);
+  check(html.includes('<a class="cosmic-site-brand" href="/" aria-label="Kailani Alarcon portfolio home">'),file+': header name must link to homepage');
   check((html.match(/<footer\b[^>]*class="[^"]*site-shared-footer[^"]*"/g)||[]).length===1 && html.includes('aria-label="Footer navigation"'),'Shared footer missing: '+file);
   const pageIds=[...ids(file)];
   const allIds=[...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]);
@@ -143,7 +144,7 @@ for(const file of pages){
     const local=beforeFragment.split('?')[0];
     let relative;
     try{relative=decodeURIComponent(local)}catch{check(false,file+': bad encoded URL '+ref);continue}
-    const resolved=local?path.resolve(root,path.dirname(file),relative):full;
+    const resolved=local?(relative.startsWith('/')?path.resolve(root,'.'+relative):path.resolve(root,path.dirname(file),relative)):full;
     if(!(resolved===root||resolved.startsWith(root+path.sep))){
       check(false,file+': path escapes repository: '+ref);continue;
     }
