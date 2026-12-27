@@ -93,3 +93,36 @@ jobs:
         run: |
           echo "::error::One or more audits failed. Inspect the portfolio-quality-reports artifact and job logs."
           exit 1
+
+  theme-parity:
+    name: Paired light and dark mode checks
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned test tooling
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Launch static site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/portfolio-theme-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/portfolio-theme-server.log
+          exit 1
+      - name: Verify light and dark mode parity and retained state
+        run: npm run check:themes
+      - name: Upload theme comparison results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: theme-parity-results
+          path: quality-artifacts/theme-parity.json
+          if-no-files-found: warn

@@ -10,21 +10,7 @@
   const keys = ['scope', 'robot', 'lights', 'thermal'];
   let active = 'scope';
 
-  // Use the same appearance preference as the portfolio.
-  function updateThemeButton() {
-    const dark = document.documentElement.dataset.theme === 'dark';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#211a3b' : '#fffbfd');
-    $('wb-theme').setAttribute('aria-pressed', String(dark));
-    $('wb-theme').querySelector('span').textContent = dark ? 'Light mode' : 'Dark mode';
-    $('wb-theme').firstChild.textContent = dark ? '☀ ' : '☾ ';
-  }
-  $('wb-theme').addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('kailani-theme', next); } catch {}
-    updateThemeButton();
-  });
-  updateThemeButton();
+  // Appearance is managed by unified-theme.js; instrument state is independent.
 
   function configureCanvas(id) {
     const c = $(id), box = c.getBoundingClientRect();
