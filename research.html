@@ -103,8 +103,33 @@
       <div class="research-visual-caption">Illustrative manipulator model, not hardware geometry</div>
     </div>
   </section>
-  <nav class="research-jumps" aria-label="Research page sections"><a href="#investigations">Completed work</a><a href="#writing">Publications &amp; presentations</a><a href="#directions">Research interests</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+  <nav class="research-jumps" aria-label="Research page sections"><a href="#questions">Research questions</a><a href="#investigations">Completed work</a><a href="#writing">Publications &amp; presentations</a><a href="#directions">Research interests</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
   <div class="research-disclosure" role="note"><strong>Evidence and status.</strong> Completed work and research proposals are labeled separately. NASA summaries describe my individual contributions, not official findings; internal imagery, specifications and test data are omitted.</div>
+
+  <section id="questions" class="research-section research-questions-section" aria-labelledby="questions-title">
+    <div class="research-section-heading">
+      <h2 id="questions-title">Questions that can be measured and tested.</h2>
+      <p>Proposed experiments and candidate measures.</p>
+    </div>
+    <div class="research-questions-grid">
+      <article class="research-question">
+        <h3>How does modeling error affect robotic manipulation accuracy?</h3>
+        <p>Compare nominal and uncertainty-aware kinematic models under controlled link-length, encoder-offset, and joint-backlash perturbations. Begin with simulation and validate with hardware only if an appropriate test system becomes available.</p>
+        <div class="research-question-metrics"><strong>Candidate measures</strong><span>Tool-position error (mm), orientation error (°), reachability, solver success rate</span></div>
+      </article>
+      <article class="research-question">
+        <h3>When should a robot ask an astronaut for assistance?</h3>
+        <p>Compare supervised and autonomy-first approaches for representative lunar or planetary tool-handling tasks, focusing on useful operator intervention rather than assuming fully independent operation.</p>
+        <div class="research-question-metrics"><strong>Candidate measures</strong><span>Task completion, operator interventions, response time, collision or constraint violations</span></div>
+      </article>
+      <article class="research-question">
+        <h3>How does uncertain contact affect robotic tool handling?</h3>
+        <p>In simulation, vary contact stiffness, friction, and tool alignment across disclosed ranges to compare controlled-contact strategies under the same task constraints.</p>
+        <div class="research-question-metrics"><strong>Candidate measures</strong><span>Peak contact force, slip events, task completion, constraint violations</span></div>
+      </article>
+    </div>
+    <p class="research-questions-caveat">Methodological intent: define baseline tasks and operating assumptions first, report uncertainty and failure cases, and distinguish synthetic evidence from instrumented tests.</p>
+  </section>
 
   <section id="investigations" class="research-section" aria-labelledby="investigations-title">
     <div class="research-section-heading">
@@ -115,7 +140,7 @@
       <article class="research-study">
         <p class="research-meta">NASA Marshall · Internship engineering</p>
         <h3>High-vacuum robotic-arm feasibility</h3>
-        <p>Developed requirements, assessed workspace and preliminary loads, and prepared ROS 2/MoveIt 2 simulations and controls for proposed lunar-dust testing under NASA mentorship.</p>
+        <p>Independently developed and documented system requirements, assessed workspace and preliminary loads, and prepared ROS 2/MoveIt 2 simulations and controls for proposed lunar-dust testing under NASA mentorship.</p>
         <p class="research-result"><strong>Evidence boundary:</strong> Feasibility assessment and verification plan, not an operational or vacuum-qualified robot.</p>
         <a href="projects/nasa.html">Read robotic-arm case study <span aria-hidden="true">↗</span></a>
       </article>
@@ -215,33 +240,7 @@
 <!-- media:future-robotics-context:end -->
 </section>
 
-  <section id="questions" class="research-section research-questions-section" aria-labelledby="questions-title">
-    <div class="research-section-heading">
-      <h2 id="questions-title">Questions that can be measured and tested.</h2>
-      <p>Proposed experiments and candidate measures.</p>
-    </div>
-    <div class="research-questions-grid">
-      <article class="research-question">
-        
-        <h3>How does modeling error affect robotic manipulation accuracy?</h3>
-        <p>Compare nominal and uncertainty-aware kinematic models under controlled link-length, encoder-offset, and joint-backlash perturbations. Begin with simulation and validate with hardware only if an appropriate test system becomes available.</p>
-        <div class="research-question-metrics"><strong>Candidate measures</strong><span>Tool-position error (mm), orientation error (°), reachability, solver success rate</span></div>
-      </article>
-      <article class="research-question">
-        
-        <h3>When should a robot ask an astronaut for assistance?</h3>
-        <p>Compare supervised and autonomy-first approaches for representative lunar or planetary tool-handling tasks, focusing on useful operator intervention rather than assuming fully independent operation.</p>
-        <div class="research-question-metrics"><strong>Candidate measures</strong><span>Task completion, operator interventions, response time, collision or constraint violations</span></div>
-      </article>
-      <article class="research-question">
-        
-        <h3>How does uncertain contact affect robotic tool handling?</h3>
-        <p>In simulation, vary contact stiffness, friction, and tool alignment across disclosed ranges to compare controlled-contact strategies under the same task constraints.</p>
-        <div class="research-question-metrics"><strong>Candidate measures</strong><span>Peak contact force, slip events, task completion, constraint violations</span></div>
-      </article>
-    </div>
-    <p class="research-questions-caveat">Methodological intent: define baseline tasks and operating assumptions first, report uncertainty and failure cases, and distinguish synthetic evidence from instrumented tests.</p>
-  </section>
+
 
   <section id="research-concept" class="research-section research-concept" aria-labelledby="research-concept-title">
     <div class="research-section-heading">

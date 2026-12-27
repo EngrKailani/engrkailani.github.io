@@ -17,13 +17,13 @@ function read(file) {
 const archive = read('projects/index.html');
 const slugs = [...archive.matchAll(/<a\s+class="featured-project-card"[^>]*\bhref="([a-z0-9-]+)\.html"/gi)]
   .map(match => match[1]);
-check(slugs.length === 16 && new Set(slugs).size === 16,
-  'Project directory must feature 16 unique case studies');
+check(slugs.length === 17 && new Set(slugs).size === 17,
+  'Project directory must feature 17 unique case studies');
 const pages = [
   'index.html', 'research.html', 'about.html', 'academic-cv.html', 'resume.html', 'selected-portfolio.html',
   'workbench.html', 'robotics-experiment.html', 'projects/index.html',
   ...slugs.map(slug => 'projects/' + slug + '.html'),
-  ...['regolith','contact-mechanics','instron'].map(slug=>'projects/'+slug+'.html')
+  ...['contact-mechanics','instron'].map(slug=>'projects/'+slug+'.html')
 ];
 for (let index = 0; index < slugs.length; index++) {
   const slug = slugs[index];

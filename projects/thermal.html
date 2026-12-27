@@ -96,7 +96,14 @@
 <header class="detail-heading">
 <p class="eyebrow">2025–2026 · Test automation</p><h1>Thermal Controller &amp; Logger</h1><p>Building a Python workflow for multichannel trends and traceable test reports. Temperature is much easier to reason about when you are not spending the entire test manually recording it.</p>
 </header>
-<section class="project-evidence-first" id="project-overview" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid"><div class="project-evidence-first__item"><h3>Problem</h3><p>Make repetitive temperature tests easier to monitor, compare, and document.</p></div><div class="project-evidence-first__item"><h3>My contribution</h3><p>Built the Python acquisition, trend-display, and reporting workflow; later documented recovered architecture and added a CSV audit utility.</p></div><div class="project-evidence-first__item"><h3>Engineering tools</h3><p>Python, Tkinter, Pico TC-08, thermocouples, CSV/Excel, and an optional Arduino serial interface.</p></div><div class="project-evidence-first__item"><h3>Validation method</h3><p>Inspected the original Python workflow, checked a separate CSV audit utility, and independently reproduced ten synthetic trend-label edge cases. No original hardware test was run.</p></div><div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Public source supports eight channels and CSV/Excel reports; trend-label analysis reveals missing-reading and wide-fluctuation edge cases.</p></div><div class="project-evidence-first__item"><h3>Limitations</h3><p>“Stable” is a software label, not proven thermal equilibrium. Hardware calibration, acquisition timing, and companion Arduino firmware remain unverified.</p></div></div><p class="project-evidence-first__links"><a href="https://github.com/EngrKailani/Thermal-Logger" target="_blank" rel="noopener noreferrer" aria-label="View public Thermal-Logger source code and documentation on GitHub">Public source code ↗</a><a href="https://github.com/EngrKailani/Thermal-Logger/blob/main/logger_core.py" target="_blank" rel="noopener noreferrer">Inspect temperature logging logic ↗</a></p></section>
+<section class="project-evidence-first" id="project-overview" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid">
+    <div class="project-evidence-first__item"><h3>Problem</h3><p>Make repetitive temperature tests easier to monitor, compare, and document.</p></div>
+    <div class="project-evidence-first__item"><h3>My contribution</h3><p>Built the Python acquisition, trend-display, and reporting workflow; later documented recovered architecture and added a CSV audit utility.</p></div>
+    <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Public source supports eight channels and CSV/Excel reports; trend-label analysis reveals missing-reading and wide-fluctuation edge cases.</p></div>
+    <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>Python, Tkinter, Pico TC-08, thermocouples, CSV/Excel, and an optional Arduino serial interface.</p></div>
+    <div class="project-evidence-first__item"><h3>Validation method</h3><p>Inspected the original Python workflow, checked a separate CSV audit utility, and independently reproduced ten synthetic trend-label edge cases. No original hardware test was run.</p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Read the evidence and limitations.</a></p></div>
+  </div><p class="project-evidence-first__links"><a href="https://github.com/EngrKailani/Thermal-Logger" target="_blank" rel="noopener noreferrer" aria-label="View public Thermal-Logger source code and documentation on GitHub">Public source code ↗</a><a href="https://github.com/EngrKailani/Thermal-Logger/blob/main/logger_core.py" target="_blank" rel="noopener noreferrer">Inspect temperature logging logic ↗</a></p></section>
 <section class="portfolio-demo" aria-label="Related interactive demonstration"><h2>Try an interactive model</h2><p>This separate educational model illustrates related concepts, not the original project hardware or measurements.</p><p><a href="../workbench.html#wb-panel-thermal">Explore simulated thermal response</a></p></section>
 <!-- media:project-thermal:start --><!-- media:project-thermal:end -->
 
@@ -137,7 +144,7 @@
       <figcaption>Functional architecture traced from public code and documentation. The optional Arduino firmware, wiring and heater behavior were not recovered or physically retested. A nominal one-second UI schedule is not proof of exact sample timestamps.</figcaption>
     </figure>
     <section class="thermal-source-review" aria-labelledby="thermal-source-review-title">
-      <h4 id="thermal-source-review-title">Source-based trend-label edge cases</h4>
+      <h4 id="thermal-source-review-title">Source-based trend-label checks (10 synthetic scenarios)</h4>
       <p>These examples are generated from independently reconstructed software rules, not recovered thermometer readings. The <strong>proposed review</strong> requires a complete uninterrupted ten-reading window and an in-band range. It is not part of the original application.</p>
       <p class="thermal-source-scroll-hint">On a narrow screen, focus this table and use the arrow keys to scroll horizontally.</p>
       <div class="thermal-source-table-wrap" role="region" tabindex="0" aria-label="Source-reproduced thermal trend label comparison table, horizontally scrollable">
@@ -178,7 +185,7 @@
 
 </section>
 
-<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2>
+<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>“Stable” is a software label, not proven thermal equilibrium. Hardware calibration, acquisition timing, and companion Arduino firmware remain unverified.</p>
 <p><strong>Public source you can inspect:</strong> the <a href="https://github.com/EngrKailani/Thermal-Logger/blob/main/main_ui.pyw" target="_blank" rel="noopener noreferrer">application interface</a>, <a href="https://github.com/EngrKailani/Thermal-Logger/blob/main/graph_window.py" target="_blank" rel="noopener noreferrer">plotting module</a>, and <a href="https://github.com/EngrKailani/Thermal-Logger/blob/main/logger_core.py" target="_blank" rel="noopener noreferrer">logging logic</a>. The <a href="#thermal-visuals">workflow illustrations</a> describe the software architecture, not a live hardware test.</p>
 <p><strong>Independent code review:</strong> <a href="https://github.com/EngrKailani/engrkailani.github.io/blob/main/docs/thermal-trend-source-audit.md" target="_blank" rel="noopener noreferrer">Trend-label semantics and edge-case audit</a> compares the original source behavior with a separate proposed stricter review policy. It identifies no new physical measurements.</p>
 <p><strong>Evidence boundary:</strong> Public software files are inspectable, but the graphics contain synthetic examples, not measured thermocouple readings. Pico TC-08 calibration and real acquisition timing were not independently revalidated. Internal engineering logs, employer records and proprietary reports are not offered as public downloads.</p>
@@ -195,9 +202,9 @@
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
 <span aria-hidden="true"> · </span>
-<a class="detail-home-link" href="iverify.html">← IVerify</a>
+<a class="detail-home-link" href="huemotion.html">← HueMotion</a>
 <span aria-hidden="true"> · </span>
-<a class="detail-home-link" href="vna.html">Virtual Network Analyzer →</a>
+<a class="detail-home-link" href="iverify.html">IVerify →</a>
 </nav></div></main>
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../projects/index.html">Projects</a><a href="../research.html">Research</a><a href="../resume.html">CV &amp; Résumé</a><a href="../workbench.html">Engineering demos</a><a href="#project-main">Back to top</a></nav></div></footer>
 <script src="../unified-theme.js?v=acfa1ead65" defer></script>

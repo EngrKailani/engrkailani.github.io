@@ -35,7 +35,7 @@ function collectionEntries(html){
       const href=field(m[0],/<a href="([^"]+)"/,'brief href');
       return {name,url:new URL(href,site+'/projects/').href};
     });
-  if(cards.length!==16||briefs.length!==4)throw Error('Expected 16 case-study cards and four briefs');
+  if(cards.length!==17||briefs.length!==3)throw Error('Expected 17 case-study cards and three additional projects');
   return [...cards,...briefs];
 }
 function schemaFor(file,html){

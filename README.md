@@ -9,7 +9,7 @@ A public engineering portfolio documenting NASA internship work, faculty-mentore
 | Public page | Source |
 | --- | --- |
 | Homepage with curated projects, research focus, experience, education, skills, and contact | `index.html` |
-| Searchable archive of 16 project case studies plus four additional CV/résumé project briefs | `projects/index.html`, `projects/*.html` |
+| Searchable archive of 20 projects, including 17 main case studies and three shorter entries | `projects/index.html`, `projects/*.html` |
 | Research focus, documented investigations, industry papers, and proposed studies | `research.html` |
 | Academic CV and downloadable PDF | `academic-cv.html`, `assets/Kailani_Alarcon_CV.pdf` |
 | Current web résumé, print-to-PDF and research résumé PDF | `resume.html`, `assets/Kailani_Alarcon_Public_Resume.pdf` |
@@ -23,7 +23,7 @@ Image previews in the 20-entry archive stay lazy-loaded, and the 13 illustration
 
 ## Research-first reading path
 
-The project directory provides four direct starting points for technical reviewers: NASA robotic-arm feasibility, student-initiated three-link leg research, faculty-mentored RF measurement work, and group UR3e kinematics. These links do not replace search, filtering, or the 16 case studies and four briefs.
+The project directory provides five direct starting points for technical reviewers: NASA robotic-arm feasibility, student-initiated three-link leg research, faculty-mentored RF measurement work, and group UR3e kinematics. These links do not replace search, filtering, or the 16 case studies and four briefs.
 
 Four flagship case studies include short technical-method explanations. A reused leg schematic is explicitly labeled illustrative, RF analysis differentiates S-parameter interpretation from unavailable instrument calibration, UR3e commentary distinguishes Jacobian rank from conditioning, and the NASA assessment links qualitative feasibility decisions to still-open verification questions. No new measurements or project-specific NASA data are asserted.
 
@@ -45,7 +45,7 @@ Run `npm run check:visual` only when two preview servers are available at `SITE_
 
 Published homepage styles use `professional-home.css` and `cosmic-theme.css`. The old generated `home-css-*.css` slices were not loaded by any published page and are no longer produced by `build-css.js`. The unreferenced `critical-home.css` and `projects-menu.css` assets were also retired. This removes unused repository assets, **not a measured reduction in visitors' transfer size**.
 
-The nine authored source stylesheets in `build-css.js` still rebuild the legacy `portfolio.css` bundle. The project archive and 16 case studies now load **`portfolio-projects.css`**, built from only five of those sources (`styles.css`, `enhancements.css`, `engineering.css`, `case-studies.css`, and `project-pages.css`) in their original cascade order. The dedicated project bundle excludes bookshelf, ambient, botanical, and homepage UX styles. The compact homepage loads its foundation, shared space theme and shared design styles; unused gallery/preview assets are excluded from that page. Do not remove source files needed to reproduce either bundle. Flagship technical notes retain their page-scoped stylesheet. CSS and JS asset URLs use Git blob SHA cache fingerprints, enforced by CI.
+The nine authored source stylesheets in `build-css.js` still rebuild the legacy `portfolio.css` bundle. The project archive and case studies load **`portfolio-projects.css`**, built from only five of those sources (`styles.css`, `enhancements.css`, `engineering.css`, `case-studies.css`, and `project-pages.css`) in their original cascade order. The dedicated project bundle excludes bookshelf, ambient, botanical, and homepage UX styles. The compact homepage loads its foundation, shared space theme and shared design styles; unused gallery/preview assets are excluded from that page. Do not remove source files needed to reproduce either bundle. Flagship technical notes retain their page-scoped stylesheet. CSS and JS asset URLs use Git blob SHA cache fingerprints, enforced by CI.
 
 **Performance scope:** The project CSS source shrinks from roughly 127.7 KB to 53.3 KB of uncompressed bytes before transfer compression, a reduction of about 58% for that single stylesheet. These are file sizes, not Lighthouse or real-user speed claims; the full CSS bundle remains in the repository for reproducibility. Browser and Lighthouse audits cover layout, dark-mode readability, and measured performance.
 
@@ -100,11 +100,11 @@ The repository's GitHub Actions workflows test internal links, project-to-projec
 
 ## Editorial standards
 
-- Keep project titles and contributions in the uploaded academic CV and master résumé aligned with the site. Search and category filters cover both the 16 full case studies and four additional project briefs, which link to detailed research sections or the separate Arduino PI-control exercise. Do not merge that Arduino project into the STM32 PWM coursework.
+- Keep project titles and contributions in the uploaded academic CV and master résumé aligned with the site. Search and category filters cover both the 17 main case studies and three additional project briefs, which link to detailed research sections or the separate Arduino PI-control exercise. Do not merge that Arduino project into the STM32 PWM coursework.
 - Document verified personal contributions, not uncompleted tests or future plans as finished research.
 - Use concise, specific descriptions of methods, outcomes, and evidence limitations. Avoid generic project taglines or repeating the six evidence facets verbatim in introductory paragraphs.
 - In longer case studies, keep numerical results in the evidence/results section and use figure introductions to interpret their meaning rather than repeat the full results. Preserve source references and critical validation limits.
-- Keep the four shorter project briefs focused on contributions, methods, and public evidence boundaries. Do not imply they contain independent experimental records or complete case-study documentation.
+- Keep the three shorter project briefs focused on contributions, methods, and public evidence boundaries. Do not imply they contain independent experimental records or complete case-study documentation.
 - Give each case study a unique search/social description grounded in that project. Describe proposed doctoral questions separately from documented work, and state group attribution and validation limits where applicable.
 - Distinguish preliminary NASA engineering assessments from qualification results; keep NASA affiliation and image disclaimers.
 - Keep student projects and synthetic workbench models clearly distinguished from flight or clinically validated hardware.
@@ -113,10 +113,10 @@ The repository's GitHub Actions workflows test internal links, project-to-projec
 - Avoid committing unapproved employer CAD, lab hardware photos, and screenshots showing internal file paths. Previously published technical photos were removed from the current branch; Git history and caches may still retain older copies. Git history cleanup requires a separate coordinated review.
 - Keep archive keyword metadata grounded in the documented case-study technologies. Search matches multiple terms in any order; category counts reflect the search across all 20 entries, independent of the selected category. The archive's section shortcuts show only sections with visible results, while leaving the selected filter and URL query unchanged. Use the **Copy view link** control to share an active search and category.
 - Link directly to a project repository only when it is already public and verified to match the project. A source link establishes code availability, not hardware validation or authorization to reuse third-party materials.
-- Keep the 16 case studies connected through previous and next links following the project archive order, with the last project linking back to the first. Run `npm run check:navigation` after changing archive order or project links.
-- Maintain four curated homepage projects in a balanced two-column desktop grid, representing space robotics, computer vision, experimental test engineering, and faculty-mentored research. Align the media, contribution and action rows; distinguish documented work from proposed doctoral research. Keep detailed methods and qualifications in the individual case studies.
-- Lead the Research page with documented engineering experience before proposed doctoral directions. Keep completed evidence, publications, and future study questions distinct.
-- Use the same six evidence-summary facets on all 16 project case studies: Problem, My contribution, Engineering tools, Validation method, Documented result, and Limitations. Use one reading-navigation bar, and make results and evidence limitations visually distinct. On flagship cases, link to inspectable source files or labeled conceptual figures without implying hardware validation.
+- Keep the 17 main case studies connected through previous and next links following the project archive order, with the last project linking back to the first. Run `npm run check:navigation` after changing archive order or project links.
+- Maintain three curated homepage projects in a balanced three-column desktop grid, representing space robotics, computer vision and a reproducible sensing experiment. Align the media, concise result and action rows; distinguish documented work from proposed doctoral research. Keep detailed methods and qualifications in the individual case studies.
+- Lead the Research page with clearly labeled proposed research questions, then documented engineering experience. Keep completed evidence, publications, and future study questions distinct.
+- Use the same six evidence-summary facets on the main project case studies: Problem, My contribution, Documented result, Engineering tools, Validation method, and Limitations. Use one reading-navigation bar, and make results and evidence limitations visually distinct. On flagship cases, link to inspectable source files or labeled conceptual figures without implying hardware validation.
 - Keep the NASA case study concise and avoid public numerical NASA project specifics.
 - Keep the HTML résumé and manually maintained academic CV current. Review any replacement PDFs and public project descriptions for NASA public-release compliance; replace stale public document links with the current reviewed résumé.
 - Never restore retired résumé/CV generators or diagrams containing project-specific NASA figures. The static checker rejects those legacy assets and the previously published PDF binaries.

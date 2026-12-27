@@ -94,17 +94,19 @@
 <header class="detail-heading">
 <p class="eyebrow">GitHub · Electrical simulation</p><h1>ProDriver Sim</h1><p>Table-driven LED driver operating-point estimates</p>
 </header>
-<section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid"><div class="project-evidence-first__item"><h3>Problem</h3><p>Estimate LED driver/module operating points and identify modeled limit violations.</p></div>
-<div class="project-evidence-first__item"><h3>My contribution</h3><p>Recovered and analyzed an existing Python application and configuration data; authorship of all original code is not established.</p></div>
-<div class="project-evidence-first__item"><h3>Engineering tools</h3><p>Python, PyQt6, JSON driver data, module voltage/current and efficiency lookup tables.</p></div>
-<div class="project-evidence-first__item"><h3>Validation method</h3><p>Checked interpolation and derived operating points against archived profiles rather than calibrated hardware.</p></div>
-<div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Two HO7 profiles predict 44.70 V and 26.82 W/35.76 W output at their nominal currents.</p></div>
-<div class="project-evidence-first__item"><h3>Limitations</h3><p>Efficiency endpoint clamping adds uncertainty; no measured input power, light output, thermal derating or protective hardware testing.</p></div></div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a><a href="https://github.com/EngrKailani/ProDriver-Sim" target="_blank" rel="noopener noreferrer" aria-label="View public ProDriver-Sim source code and documentation on GitHub">Public source code ↗</a></p></section>
+<section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid">
+    <div class="project-evidence-first__item"><h3>Problem</h3><p>Estimate LED driver/module operating points and identify modeled limit violations.</p></div>
+    <div class="project-evidence-first__item"><h3>My contribution</h3><p>Recovered and analyzed an existing Python application and configuration data; authorship of all original code is not established.</p></div>
+    <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Two HO7 profiles predict 44.70 V and 26.82 W/35.76 W output at their nominal currents.</p></div>
+    <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>Python, PyQt6, JSON driver data, module voltage/current and efficiency lookup tables.</p></div>
+    <div class="project-evidence-first__item"><h3>Validation method</h3><p>Checked interpolation and derived operating points against archived profiles rather than calibrated hardware.</p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Read the evidence and limitations.</a></p></div>
+  </div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a><a href="https://github.com/EngrKailani/ProDriver-Sim" target="_blank" rel="noopener noreferrer" aria-label="View public ProDriver-Sim source code and documentation on GitHub">Public source code ↗</a></p></section>
 <!-- media:project-prodriver:start --><!-- media:project-prodriver:end -->
 
 <nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#prodriver-visuals">Visual walkthrough</a><a href="#project-method">Approach</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
 <section class="project-overview" id="project-overview" aria-label="Project overview">
-<span class="detail-tag">PROJECT 13 / 16</span>
+
 <p class="detail-lead">ProDriver Sim estimates LED-module voltage, driver efficiency, and power from archived configuration tables. Its predicted operating points help identify limits and plan comparisons with future bench measurements.</p>
 
 
@@ -148,13 +150,13 @@
 
 
 </article>
-<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p><strong>Evidence boundary:</strong> The archived application and its configuration tables provide a reproducible electrical model, not verified fixture performance. These figures do not establish input current waveform, AC losses, device lifetime, LED junction temperature, actual delivered lumens, or safe operation outside configured limits.</p></section>
+<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>Efficiency endpoint clamping adds uncertainty; no measured input power, light output, thermal derating or protective hardware testing.</p><p><strong>Evidence boundary:</strong> The archived application and its configuration tables provide a reproducible electrical model, not verified fixture performance. These figures do not establish input current waveform, AC losses, device lifetime, LED junction temperature, actual delivered lumens, or safe operation outside configured limits.</p></section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
 <span aria-hidden="true"> · </span>
-<a class="detail-home-link" href="hall.html">← Hall-Effect Wafer Measurements</a>
+<a class="detail-home-link" href="alu.html">← Pipelined VHDL ALU</a>
 <span aria-hidden="true"> · </span>
-<a class="detail-home-link" href="huemotion.html">HueMotion →</a>
+<a class="detail-home-link" href="dmx.html">DMX Controller →</a>
 </nav></div></main>
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../projects/index.html">Projects</a><a href="../research.html">Research</a><a href="../resume.html">CV &amp; Résumé</a><a href="../workbench.html">Engineering demos</a><a href="#project-main">Back to top</a></nav></div></footer>
 <script src="../unified-theme.js?v=acfa1ead65" defer></script>

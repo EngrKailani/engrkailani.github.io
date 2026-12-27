@@ -346,7 +346,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
               width:img.getAttribute('width'),
               height:img.getAttribute('height')
             })));
-          if(archiveMedia.length!==16 ||
+          if(archiveMedia.length!==17 ||
             archiveMedia.some((m,i)=>m.loading!=='lazy' ||
               (i>=3?m.priority!=='low':m.priority==='low') ||
               !m.alt || !m.width || !m.height))
@@ -358,22 +358,22 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
               Number(link.querySelector('.directory-jump__count')?.textContent)
             ])));
           if(await jumpLinks.count()!==5 ||
-            initialJumps['group-robotics']!==3 ||
+            initialJumps['group-robotics']!==6 ||
             initialJumps['group-embedded']!==4 ||
-            initialJumps['group-measurement']!==5 ||
-            initialJumps['group-software']!==4 ||
-            initialJumps['additional-project-briefs']!==4)
+            initialJumps['group-measurement']!==4 ||
+            initialJumps['group-software']!==3 ||
+            initialJumps['additional-project-briefs']!==3)
             note(name+': in-page section navigation must count all 20 projects');
           await page.locator('[data-gallery-filter="perception"]').click();
-          if(await page.locator('[data-gallery-category]:visible').count()!==1 || await page.locator('[data-brief-category]:visible').count()!==1)note(name+': perception filter must return HueMotion and regolith analysis');
+          if(await page.locator('[data-gallery-category]:visible').count()!==2 || await page.locator('[data-brief-category]:visible').count()!==0)note(name+': perception filter must return HueMotion and regolith analysis');
           await page.locator('#directory-clear').click();
           const briefs=page.locator('#additional-project-briefs .directory-brief-card');
-          if(await briefs.count()!==4)note(name+': expected four CV and résumé project briefs');
+          if(await briefs.count()!==3)note(name+': expected three CV and résumé project briefs');
           else {
             const briefUrls=await briefs.locator('a').evaluateAll(links=>
               links.map(link=>link.getAttribute('href')));
             for(const target of [
-              'regolith.html','contact-mechanics.html',
+              'contact-mechanics.html',
               'instron.html','motor.html#arduino-pi-control'
             ]) if(!briefUrls.includes(target))note(name+': project brief missing destination '+target);
             const gridColumns=await page.locator('#additional-project-briefs .directory-brief-grid')
@@ -381,7 +381,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             if(test.width<=720 && gridColumns!==1)
               note(name+': additional briefs must stack on narrow screens');
           }
-          // The four additional CV/résumé briefs participate in the same search.
+          // Both main cards and the three additional projects participate in search.
           const archiveSearch=page.locator('#directory-search');
           for(const [query,title] of [
             ['imagej contamination','Lunar-regolith'],
@@ -392,8 +392,8 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             if(query==='imagej contamination'){
               const availableJumps=await page.locator('#directory-jump [data-directory-jump]:visible')
                 .evaluateAll(links=>links.map(link=>link.dataset.directoryJump));
-              if(availableJumps.length!==1 || availableJumps[0]!=='additional-project-briefs' ||
-                !await page.locator('#directory-jump [data-directory-jump="additional-project-briefs"]')
+              if(availableJumps.length!==1 || availableJumps[0]!=='group-robotics' ||
+                !await page.locator('#directory-jump [data-directory-jump="group-robotics"]')
                   .getAttribute('aria-label').then(text=>text?.includes('1 visible project')))
                 note(name+': section shortcuts should hide empty groups after search');
               const counts=await page.locator('[data-gallery-filter]').evaluateAll(buttons=>
@@ -404,9 +404,9 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
               if(counts.all!==1 || counts.measurement!==1 || counts.source!==0)
                 note(name+': filter counts should respond to a live technical search');
             }
-            const found=page.locator('#additional-project-briefs .directory-brief-card:visible');
+            const found=query==='imagej contamination'?page.locator('[data-gallery-category]:visible strong'):page.locator('#additional-project-briefs .directory-brief-card:visible h3');
             if(await found.count()!==1 ||
-              !(await found.first().locator('h3').textContent()).includes(title) ||
+              !(await found.first().textContent()).includes(title) ||
               await page.locator('#directory-empty').isVisible())
               note(name+': search should find the additional brief for '+query);
           }
@@ -414,8 +414,8 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
           if(await page.locator('#additional-project-briefs .directory-brief-card:visible').count()!==1)
             note(name+': category and query together should find the Arduino motor brief');
           await page.locator('#directory-clear').click();
-          if(await page.locator('#additional-project-briefs .directory-brief-card:visible').count()!==4)
-            note(name+': resetting search and category should restore four briefs');
+          if(await page.locator('#additional-project-briefs .directory-brief-card:visible').count()!==3)
+            note(name+': resetting search and category should restore three briefs');
           const faculty=page.locator('[data-gallery-filter="research"]');
           if(!await faculty.count()) {
             note(name+': faculty research filter is missing');
@@ -424,7 +424,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             const visible=await page.locator('[data-gallery-category]:visible').count();
             const text=await page.locator('#directory-count').textContent();
             const url=new URL(page.url());
-            if(visible!==2 || !text.includes('2 of 16') || url.searchParams.get('area')!=='research')
+            if(visible!==2 || !text.includes('2 of 20') || url.searchParams.get('area')!=='research')
               note(name+': faculty research filter should return two shareable results');
             const cards=await page.locator('[data-gallery-category]:visible').allTextContents();
             if(!cards.some(x=>x.includes('Three-Link')) || !cards.some(x=>x.includes('Virtual Network Analyzer')))
@@ -454,14 +454,14 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
               note(name+': slash shortcut did not focus project search');
             const clear=page.locator('#directory-clear');
             await clear.click();
-            if(await page.locator('[data-gallery-category]:visible').count()!==16 ||
+            if(await page.locator('[data-gallery-category]:visible').count()!==17 ||
               new URL(page.url()).searchParams.has('area'))
               note(name+': clearing faculty filter did not restore complete archive');
             const source=page.locator('[data-gallery-filter="source"]');
             await source.click();
             const sourceCards=page.locator('[data-gallery-category]:visible');
             if(await sourceCards.count()!==5 ||
-              !(await page.locator('#directory-count').textContent()).includes('5 of 16') ||
+              !(await page.locator('#directory-count').textContent()).includes('5 of 20') ||
               new URL(page.url()).searchParams.get('area')!=='source')
               note(name+': public-code filter should show five shareable project results');
             const projectNames=await sourceCards.locator('strong').allTextContents();
@@ -469,7 +469,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
               .every(x=>projectNames.some(y=>y.replace(/\s+/g,' ').trim()===x)))
               note(name+': public-code filter omitted a project with verified source');
             await page.locator('#directory-clear').click();
-            if(await page.locator('[data-gallery-category]:visible').count()!==16)
+            if(await page.locator('[data-gallery-category]:visible').count()!==17)
               note(name+': clearing public-code filter failed');
             // Search verified technical methods without requiring exact phrase order.
             await search.fill('Jacobian MATLAB');
@@ -508,7 +508,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             if((await page.locator('#directory-copy-link').textContent()).trim()!=='Copy view link')
               note(name+': copy confirmation did not reset after changing the view');
             await page.locator('#directory-clear').click();
-            if(await page.locator('[data-gallery-category]:visible').count()!==16)
+            if(await page.locator('[data-gallery-category]:visible').count()!==17)
               note(name+': clearing combined filters failed');
             const softwareJump=page.locator('#directory-jump [data-directory-jump="group-software"]');
             if(!await softwareJump.isVisible())
@@ -598,7 +598,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
            if(evidenceFont<14)note(name+': evidence summaries should use readable text');
           const evidenceFacets=await page.locator('.project-evidence-first__item h3').allTextContents();
           if(evidenceFacets.length!==6 ||
-            !['Problem','My contribution','Engineering tools','Validation method','Documented result','Limitations']
+            !['Problem','My contribution','Documented result','Engineering tools','Validation method','Limitations']
               .every((label,index)=>evidenceFacets[index]===label))
             note(name+': engineering evidence summary does not follow the shared six-facet structure');
           if(['/projects/nasa.html','/projects/leg.html','/projects/vna.html','/projects/thermal.html']
@@ -668,8 +668,8 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             note(name+': optional PDF preview should be collapsed on initial load');
         }
         if(test.path==='/'){
-          if(await page.locator('.recent-work-grid article').count()!==6)
-            note(name+': additional work should have six compact project summaries');
+          if(await page.locator('.recent-work-grid article').count()!==0 || await page.locator('#selected-work a[href="projects/index.html"]').count()===0)
+            note(name+': additional work should live in All projects, not on the homepage');
         }
         await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
         const axe=await page.evaluate(async()=>{

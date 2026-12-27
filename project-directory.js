@@ -114,9 +114,8 @@
         ': '+amount+' visible '+(amount===1?'project':'projects'));
     });
     if(jumpNav)jumpNav.hidden=visibleSections===0;
-    if(briefCount)briefCount.textContent='Showing '+visibleBriefs+' of '+briefs.length+' additional briefs';
-    if(count)count.textContent='Showing '+visible+' of '+cards.length+' case studies and '+
-      visibleBriefs+' of '+briefs.length+' additional briefs';
+    if(briefCount)briefCount.textContent='Showing '+visibleBriefs+' of '+briefs.length+' additional projects';
+    if(count)count.textContent='Showing '+(visible+visibleBriefs)+' of '+(cards.length+briefs.length)+' projects';
     if(empty)empty.hidden=visible+visibleBriefs!==0;
     if(clearFilters)clearFilters.hidden=category==='all'&&!terms.length;
     // A previous asynchronous clipboard write must not overwrite the latest view state.

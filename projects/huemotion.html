@@ -94,17 +94,19 @@
 <header class="detail-heading">
 <p class="eyebrow">GitHub · Human interaction</p><h1>HueMotion</h1><p>Webcam gesture recognition and scene control. A light switch is perfectly adequate, which naturally made me curious about controlling lights without one.</p>
 </header>
-<section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid"><div class="project-evidence-first__item"><h3>Problem</h3><p>Control RGBW lighting scenes through stabilized webcam-recognized gestures.</p></div>
-<div class="project-evidence-first__item"><h3>My contribution</h3><p>Documented gesture-to-scene work and later recovered policy logic; individual ownership of original modules is not separately established.</p></div>
-<div class="project-evidence-first__item"><h3>Engineering tools</h3><p>JavaScript, MediaPipe, webcam, Node.js bridge and Casambi lighting scenes.</p></div>
-<div class="project-evidence-first__item"><h3>Validation method</h3><p>Source inspection and 11 synthetic offline behavior checks of timing, mappings and state handling.</p></div>
-<div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Eight source-defined scenes and a reconstructed policy model with 11 offline tests.</p></div>
-<div class="project-evidence-first__item"><h3>Limitations</h3><p>No newly verified camera recognition rate or physical lighting performance; bridge has no request authentication.</p></div></div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a><a href="https://github.com/EngrKailani/HueMotion" target="_blank" rel="noopener noreferrer" aria-label="View public HueMotion source code and documentation on GitHub">Public source code ↗</a></p></section>
+<section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid">
+    <div class="project-evidence-first__item"><h3>Problem</h3><p>Control RGBW lighting scenes through stabilized webcam-recognized gestures.</p></div>
+    <div class="project-evidence-first__item"><h3>My contribution</h3><p>Documented gesture-to-scene work and later recovered policy logic; individual ownership of original modules is not separately established.</p></div>
+    <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>Eight source-defined scenes and a reconstructed policy model with 11 offline tests.</p></div>
+    <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>JavaScript, MediaPipe, webcam, Node.js bridge and Casambi lighting scenes.</p></div>
+    <div class="project-evidence-first__item"><h3>Validation method</h3><p>Source inspection and 11 synthetic offline behavior checks of timing, mappings and state handling.</p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p><a href="#project-evidence">Read the evidence and limitations.</a></p></div>
+  </div><p class="project-evidence-first__links"><a href="#project-results">Read the findings ↗</a><a href="#project-evidence">Evidence and limitations ↗</a><a href="https://github.com/EngrKailani/HueMotion" target="_blank" rel="noopener noreferrer" aria-label="View public HueMotion source code and documentation on GitHub">Public source code ↗</a></p></section>
 <!-- media:project-huemotion:start --><!-- media:project-huemotion:end -->
 
 <nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#huemotion-visuals">Visual walkthrough</a><a href="#project-method">Approach</a><a href="#project-results">Findings</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
 <section class="project-overview" id="project-overview" aria-label="Project overview">
-<span class="detail-tag">PROJECT 14 / 16</span>
+
 <p class="detail-lead">HueMotion maps webcam hand-landmark classifications to RGBW lighting scenes. The recovered implementation separates browser-side gesture stabilization from an optional local bridge to the lighting system.</p>
 
 
@@ -132,13 +134,13 @@
 
 
 </article>
-<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>The résumé documents real-time MediaPipe hand tracking, gesture stabilization, and two-hand recognition for RGBW lighting scene control, including Casambi API activation. The recovered architecture, gesture mapping and offline tests describe source-level behavior. Live webcam classification accuracy and physical lighting response were not independently retested; the local control bridge must be secured before exposure to untrusted networks.</p></section>
+<section class="project-evidence" id="project-evidence" aria-labelledby="project-evidence-title"><h2 id="project-evidence-title">Evidence &amp; limitations</h2><p>No newly verified camera recognition rate or physical lighting performance; bridge has no request authentication.</p><p>The résumé documents real-time MediaPipe hand tracking, gesture stabilization, and two-hand recognition for RGBW lighting scene control, including Casambi API activation. The recovered architecture, gesture mapping and offline tests describe source-level behavior. Live webcam classification accuracy and physical lighting response were not independently retested; the local control bridge must be secured before exposure to untrusted networks.</p></section>
 <nav class="detail-footer" aria-label="Project navigation">
 <a class="case-archive-return" href="index.html">All projects</a>
 <span aria-hidden="true"> · </span>
-<a class="detail-home-link" href="prodriver.html">← ProDriver Sim</a>
+<a class="detail-home-link" href="ur3e.html">← UR3e Robot Kinematics</a>
 <span aria-hidden="true"> · </span>
-<a class="detail-home-link" href="dmx.html">DMX Controller →</a>
+<a class="detail-home-link" href="thermal.html">Thermal Controller &amp; Logger →</a>
 </nav></div></main>
 <footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../projects/index.html">Projects</a><a href="../research.html">Research</a><a href="../resume.html">CV &amp; Résumé</a><a href="../workbench.html">Engineering demos</a><a href="#project-main">Back to top</a></nav></div></footer>
 <script src="../unified-theme.js?v=acfa1ead65" defer></script>
