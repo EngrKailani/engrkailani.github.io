@@ -176,3 +176,7 @@
 @media screen and (min-width:761px) and (max-width:980px){
  :root[data-theme] body.portfolio-home #selected-work .work-card>figure img{height:210px;aspect-ratio:auto}
 }
+@media screen{
+ :root[data-theme] body.project-page .detail-footer a{color:var(--cosmic-accent)}
+ :root[data-theme] body.project-page .detail-footer a:hover{color:var(--cosmic-accent-hover)}
+}
