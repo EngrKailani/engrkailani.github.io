@@ -535,8 +535,8 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
           }
           const sections=await page.locator('main.research-container > section.research-section[id]')
             .evaluateAll(els=>els.map(el=>el.id));
-          if(sections[0]!=='investigations' || sections[1]!=='writing' || sections[2]!=='directions')
-            note(name+': completed work and publications should precede proposed directions');
+          if(!['questions','investigations','writing','directions','research-concept'].every((id,index)=>sections[index]===id))
+            note(name+': clearly labeled research questions should lead, followed by completed work, publications, and the proposed study');
           if(!await page.locator('#investigations .research-study').count())
             note(name+': documented research card grid is missing');
           if(test.theme==='dark' && test.width===390)
