@@ -423,6 +423,14 @@ const defaultMetrics=require('../robotics-experiment-model.js').runTrials({seed:
 check(defaultMetrics.meanRawRmse.toFixed(2)==='11.41' && defaultMetrics.meanFilteredRmse.toFixed(2)==='5.19' &&
   home.includes('11.41 to 5.19 mm') && read('robotics-experiment.html').includes('11.41 mm to 5.19 mm'),
   'Default simulated RMSE values must match the reproducible public model');
+check(home.includes('Evaluated workspace and loads and prepared ROS 2/MoveIt 2 simulations.'),
+  'Homepage robotic-arm card must retain workspace, load and ROS 2/MoveIt 2 contributions');
+check(home.includes('8 mm Gaussian position noise; EMA smoothing weight α = 0.30'),
+  'Homepage sensing card must report default noise and smoothing settings');
+check(read('resume.html').includes('partial joint-torque terms') && !read('resume.html').includes('approximate joint-torque terms'),
+  'Web résumé must use partial joint-torque terminology');
+check(read('resume.html').includes('href="academic-cv.html">Academic CV</a>'),
+  'Web résumé CV page link must not be labeled as a PDF');
 const nasaRole='Developed robotic-arm requirements under NASA mentor oversight.';
 check([home,read('resume.html'),read('projects/nasa.html'),research,read('selected-portfolio.html')].every(page=>page.includes(nasaRole)),
   'NASA requirements wording must match across all public portfolio pages');
