@@ -186,7 +186,15 @@
     "page": "projects/ur3e.html",
     "title": "Project photographs and diagrams",
     "level": 2,
-    "items": []
+    "items": [
+      {
+        "src": "assets/ur3e-frames.webp",
+        "alt": "Hand-drawn UR3e arm with coordinate frames, link lengths and positive joint directions",
+        "caption": "Our team’s coordinate frames and joint directions",
+        "width": 501,
+        "height": 620
+      }
+    ]
   },
   {
     "id": "project-vhdl",
@@ -374,6 +382,114 @@
         "caption": "Stripping photoresist in the asher",
         "width": 730,
         "height": 748
+      }
+    ]
+  },
+  {
+    "id": "project-cooler",
+    "page": "projects/cooler.html",
+    "title": "Project photographs",
+    "level": 2,
+    "items": [
+      {
+        "src": "assets/cooler-board.webp",
+        "alt": "Arduino Mega wired to a breadboard with sensors, status LEDs, motor driver and a lit LCD",
+        "caption": "The assembled controller",
+        "width": 1400,
+        "height": 1050
+      },
+      {
+        "src": "assets/cooler-lcd.webp",
+        "alt": "16 by 2 LCD showing humidity and temperature readings",
+        "caption": "Humidity and temperature on the LCD",
+        "width": 1400,
+        "height": 1050
+      },
+      {
+        "src": "assets/cooler-fan.webp",
+        "alt": "Overhead view of the board with stepper motor and fan attached",
+        "caption": "Stepper vent motor and fan attached",
+        "width": 1400,
+        "height": 1050
+      }
+    ]
+  },
+  {
+    "id": "notebook-analog",
+    "page": "projects/notebook.html",
+    "title": "Analog electronics · EE 320L, Fall 2024",
+    "level": 2,
+    "items": [
+      {
+        "src": "assets/nb-opamp.webp",
+        "alt": "Op-amp circuit on a breadboard with bench probes",
+        "caption": "Op-amp circuit on the bench",
+        "width": 699,
+        "height": 922
+      },
+      {
+        "src": "assets/nb-rectifier.webp",
+        "alt": "Oscilloscope showing an input sine wave and a reshaped output",
+        "caption": "Input and output on the oscilloscope",
+        "width": 799,
+        "height": 470
+      },
+      {
+        "src": "assets/nb-bandpass.webp",
+        "alt": "Densely wired active bandpass filter on a breadboard",
+        "caption": "Active band-pass filter",
+        "width": 708,
+        "height": 501
+      },
+      {
+        "src": "assets/nb-scope.webp",
+        "alt": "Keysight oscilloscope showing two sine waves of different amplitude",
+        "caption": "Comparing input and output amplitude",
+        "width": 956,
+        "height": 544
+      }
+    ]
+  },
+  {
+    "id": "notebook-projects",
+    "page": "projects/notebook.html",
+    "title": "Filters and power · EE 490, Fall 2025",
+    "level": 2,
+    "items": [
+      {
+        "src": "assets/nb-active-filter.webp",
+        "alt": "Op-amp filter wired on a yellow breadboard with probe clips",
+        "caption": "Active filter build",
+        "width": 1282,
+        "height": 812
+      },
+      {
+        "src": "assets/nb-bode.webp",
+        "alt": "Signal analyzer screen showing magnitude and phase response",
+        "caption": "Measured low-pass response",
+        "width": 967,
+        "height": 764
+      },
+      {
+        "src": "assets/nb-pwm-steps.webp",
+        "alt": "Oscilloscope showing a stepped voltage signal",
+        "caption": "Stepped PWM command for a motor-generator bench",
+        "width": 859,
+        "height": 645
+      },
+      {
+        "src": "assets/nb-buck-sim.webp",
+        "alt": "Multisim schematic of a buck converter",
+        "caption": "Buck converter in Multisim",
+        "width": 633,
+        "height": 344
+      },
+      {
+        "src": "assets/nb-converter-scope.webp",
+        "alt": "Oscilloscope showing converter switching waveforms",
+        "caption": "Converter switching waveforms",
+        "width": 1033,
+        "height": 774
       }
     ]
   }

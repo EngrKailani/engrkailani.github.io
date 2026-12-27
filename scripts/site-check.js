@@ -5,7 +5,7 @@ const crypto=require('node:crypto');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const slugs=['alu','controls','dmx','fingerprint','hall','huemotion','iverify','leg',
-  'motor','nasa','powershell','prodriver','thermal','ur3e','vhdl','vna'];
+  'motor','nasa','powershell','prodriver','thermal','ur3e','vhdl','vna','cooler','notebook'];
 const pages=['index.html','404.html','research.html','proposed-study.html','about.html','academic-cv.html','resume.html','selected-portfolio.html',
   'workbench.html','robotics-experiment.html','projects/index.html',...slugs.map(name=>'projects/'+name+'.html'),...['regolith','contact-mechanics','instron'].map(name=>'projects/'+name+'.html')];
 const domain='https://kailanialarcon.com';
@@ -327,8 +327,8 @@ const caseDescriptions=slugs.map(slug=>{
   const match=html.match(/<meta name="description" content="([^"]+)"/);
   return match?.[1]||'';
 });
-check(caseDescriptions.length===16 &&
-  new Set(caseDescriptions).size===16 &&
+check(caseDescriptions.length===18 &&
+  new Set(caseDescriptions).size===18 &&
   caseDescriptions.every(description=>
     description.length>=90 &&
     description.length<=170 &&
@@ -550,7 +550,7 @@ for(const [slug,category] of [
 ]) check([...archive.matchAll(/data-gallery-category="([^"]+)" href="([^"]+)"/g)].some(m=>m[2]===slug+'.html' && [...category.split(' '),'source'].every(tag=>m[1].split(' ').includes(tag))),
   'Archive: missing public code filter category for '+slug);
 const archiveImages=[...archive.matchAll(/<img\b[^>]*>/g)].map(match=>match[0]);
-check(archiveImages.length===19 &&
+check(archiveImages.length===21 &&
   archiveImages.every((img,i)=>img.includes('loading="lazy"') &&
     img.includes('decoding="async"') &&
     (i<3?!img.includes('fetchpriority="low"'):img.includes('fetchpriority="low"'))),
@@ -559,7 +559,7 @@ check(!['.site-header {','.nav-links {','.brand {','.nav {']
   .some(rule=>read('professional-home.css').includes(rule)),
   'Home: unused legacy navigation styling should stay retired');
 const keywordCards=[...archive.matchAll(/<a class="featured-project-card" data-gallery-category="[^"]+" href="[^"]+" data-gallery-keywords="([^"]+)"/g)];
-check(keywordCards.length===19 &&
+check(keywordCards.length===21 &&
   keywordCards.every(x=>x[1].split(' ').length>=6),
   'Archive: all 19 project cards should be searchable by grounded methods and tools');
 check(!archive.includes('directory-toolbar') && !fs.existsSync(path.join(root,'project-directory.js')),

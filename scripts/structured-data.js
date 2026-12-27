@@ -7,7 +7,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const site='https://kailanialarcon.com';
 const slugs=['alu','controls','dmx','fingerprint','hall','huemotion','iverify','leg',
-  'motor','nasa','powershell','prodriver','thermal','ur3e','vhdl','vna'];
+  'motor','nasa','powershell','prodriver','thermal','ur3e','vhdl','vna','cooler','notebook'];
 const pages=['research.html','projects/index.html',...slugs.map(slug=>'projects/'+slug+'.html'),...['regolith','contact-mechanics','instron'].map(slug=>'projects/'+slug+'.html')];
 const marker='data-portfolio-structured';
 function decode(s){
@@ -35,7 +35,7 @@ function collectionEntries(html){
       const href=field(m[0],/<a href="([^"]+)"/,'brief href');
       return {name,url:new URL(href,site+'/projects/').href};
     });
-  if(cards.length!==19||briefs.length!==2)throw Error('Expected 19 project cards and two additional briefs');
+  if(cards.length!==21||briefs.length!==2)throw Error('Expected 21 project cards and two additional briefs');
   return [...cards,...briefs];
 }
 function schemaFor(file,html){
@@ -57,7 +57,7 @@ function schemaFor(file,html){
   };
   if(isArchive){
     result.mainEntity={
-      '@type':'ItemList',numberOfItems:21,
+      '@type':'ItemList',numberOfItems:23,
       itemListElement:collectionEntries(html).map((entry,index)=>({
         '@type':'ListItem',position:index+1,name:entry.name,item:entry.url
       }))

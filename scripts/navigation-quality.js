@@ -17,8 +17,8 @@ function read(file) {
 const archive = read('projects/index.html');
 const slugs = [...archive.matchAll(/<a\s+class="featured-project-card"[^>]*\bhref="([a-z0-9-]+)\.html"/gi)]
   .map(match => match[1]).filter(slug=>slug!=="contact-mechanics");
-check(slugs.length === 17 && new Set(slugs).size === 17,
-  'Project directory must feature 17 unique case studies');
+check(slugs.length === 19 && new Set(slugs).size === 19,
+  'Project directory must feature 19 unique case studies');
 const pages = [
   'index.html', 'research.html', 'proposed-study.html', 'about.html', 'academic-cv.html', 'resume.html', 'selected-portfolio.html',
   'workbench.html', 'robotics-experiment.html', 'projects/index.html',

@@ -9,7 +9,7 @@ const screenshotDir=path.join(out,'screenshots');
 fs.mkdirSync(screenshotDir,{recursive:true});
 const origin=process.env.SITE_URL || 'http://127.0.0.1:4173';
 const slugs=['nasa','leg','thermal','vna','iverify','ur3e','fingerprint',
-  'alu','controls','dmx','hall','huemotion','motor','powershell','prodriver','vhdl'];
+  'alu','controls','dmx','hall','huemotion','motor','cooler','notebook','powershell','prodriver','vhdl'];
 const cases=[
   {path:'/selected-portfolio.html',width:1440,images:true},
   {path:'/selected-portfolio.html',width:390,theme:'dark',images:true},
@@ -203,7 +203,7 @@ async function checkPrintLayout(page,name,researchPage=false,nasaPage=false){
             structured.type!==(isArchive?'CollectionPage':'WebPage') ||
             structured.url!==structured.canonical ||
             structured.breadcrumbs!==(isArchive?2:test.path==='/research.html'?2:3) ||
-            (isArchive&&structured.entries!==21))
+            (isArchive&&structured.entries!==23))
             note(name+': structured page metadata or breadcrumbs do not match visible content');
           if(!isArchive){
             const print=page.locator('button[data-print-page]');

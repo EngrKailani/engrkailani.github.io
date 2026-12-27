@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcfaf8">
+<link rel="canonical" href="https://kailanialarcon.com/projects/cooler.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="Solo CPE 301 final project: Arduino Mega controller with humidity and temperature sensing, fan, stepper vent, LCD and status LEDs.">
+<meta property="og:type" content="article"><meta property="og:title" content="Building an Arduino Evaporative Cooler Controller | Kailani Alarcon">
+<meta property="og:description" content="Solo CPE 301 final project: Arduino Mega controller with humidity and temperature sensing, fan, stepper vent, LCD and status LEDs."><meta property="og:url" content="https://kailanialarcon.com/projects/cooler.html">
+<title>Building an Arduino Evaporative Cooler Controller | Kailani Alarcon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<script>(()=>{let v=null;try{v=localStorage.getItem('kailani-theme')}catch{}const dark=v==='dark'||(v===null&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=dark?'#211a3b':'#fffbfd'})()</script>
+<link rel="stylesheet" href="../portfolio-projects.css?v=0f6318eba3">
+<link rel="stylesheet" href="../portfolio-upgrade.css?v=3fb58366b0">
+<link rel="stylesheet" href="case-study-summary.css?v=19eb3c13ac">
+<link rel="stylesheet" href="evidence-enhancements.css?v=4526e24daf">
+<meta property="og:image" content="https://kailanialarcon.com/social/projects.png">
+<meta property="og:image:alt" content="Kailani Alarcon engineering portfolio">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kailanialarcon.com/social/projects.png">
+<link rel="stylesheet" href="../cosmic-theme.css?v=cb80a3fc82">
+<script type="application/ld+json" data-portfolio-structured>
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://kailanialarcon.com/projects/cooler.html#webpage",
+  "url": "https://kailanialarcon.com/projects/cooler.html",
+  "name": "Building an Arduino Evaporative Cooler Controller | Kailani Alarcon",
+  "description": "Solo CPE 301 final project: Arduino Mega controller with humidity and temperature sensing, fan, stepper vent, LCD and status LEDs.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Kailani Alarcon engineering portfolio",
+    "url": "https://kailanialarcon.com/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Portfolio",
+        "item": "https://kailanialarcon.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Engineering projects",
+        "item": "https://kailanialarcon.com/projects/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Building an Arduino Evaporative Cooler Controller",
+        "item": "https://kailanialarcon.com/projects/cooler.html"
+      }
+    ]
+  }
+}
+</script>
+<link rel="stylesheet" href="../portfolio-media.css?v=51ae5ed9cb">
+<link rel="stylesheet" href="../portfolio-reading.css?v=7bbc4618aa">
+<link rel="stylesheet" href="../site-design.css?v=9b480a7f06">
+<link rel="stylesheet" href="case-print.css?v=7549489068" media="print">
+</head>
+<body class="project-page">
+<a class="skip-link" href="#project-main">Skip to project details</a>
+<header class="cosmic-site-header">
+  <nav class="cosmic-site-nav" aria-label="Main navigation">
+    <a class="cosmic-site-brand" href="../index.html" aria-label="Kailani Alarcon portfolio home">Kailani Alarcon</a>
+    <div class="cosmic-desktop-links">
+      <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
+      <a href="../projects/index.html">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../resume.html">Résumé</a>
+    </div>
+    <button type="button" class="cosmic-theme-switch cosmic-shared-toggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
+    <details class="cosmic-mobile-menu">
+      <summary aria-label="Open site navigation">Menu <span aria-hidden="true">☰</span></summary>
+      <div class="cosmic-mobile-links">
+      <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
+      <a href="../projects/index.html">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../resume.html">Résumé</a>
+    </div>
+    </details>
+  </nav>
+</header>
+<main class="project-paper" id="project-main" tabindex="-1"><div class="detail-container">
+<nav class="case-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a><span class="case-breadcrumb__divider" aria-hidden="true">/</span><a href="index.html">All projects</a><span class="case-breadcrumb__divider" aria-hidden="true">/</span><span aria-current="page">Building an Arduino Evaporative Cooler Controller</span></nav>
+<header class="detail-heading">
+<p class="eyebrow">December 2023 · CPE 301 final project · Solo</p><h1>Building an Arduino Evaporative Cooler Controller</h1><p>A small cooler controller that reads the room, runs a fan and moves a vent. It is built to make things less warm, a cause with wide support.</p>
+</header>
+<section class="project-evidence-first" aria-labelledby="evidence-summary-title"><h2 id="evidence-summary-title">Contribution, evidence, and limitations</h2><div class="project-evidence-first__grid">
+    <div class="project-evidence-first__item"><h3>Problem</h3><p>Build a small evaporative cooler controller that senses conditions, moves air and reports status.</p></div>
+    <div class="project-evidence-first__item"><h3>My contribution</h3><p>Solo project: wiring, Arduino code and report for CPE 301.</p></div>
+    <div class="project-evidence-first__item project-evidence-first__item--result"><h3>Documented result</h3><p>An assembled prototype that displays humidity and temperature on an LCD.</p></div>
+    <div class="project-evidence-first__item"><h3>Engineering tools</h3><p>Arduino Mega, DHT11, L293D, stepper motor, 16×2 LCD, register-level C++.</p></div>
+    <div class="project-evidence-first__item"><h3>Validation method</h3><p>Bench demonstration and LCD readings, plus a later review of the source code.</p></div>
+    <div class="project-evidence-first__item"><h3>Limitations</h3><p>The water-level check and timer interrupt do not work as written; no calibrated measurements.</p></div>
+  </div></section>
+<nav class="detail-jump" aria-label="Project sections"><a href="#project-overview">Overview</a><a href="#project-evidence">Evidence</a><button type="button" class="portfolio-print-button" data-print-page hidden>Print / save PDF</button></nav>
+<section class="project-overview" id="project-overview" aria-labelledby="cooler-built"><h2 id="cooler-built">What I built</h2>
+<ul>
+<li>Arduino Mega reading a DHT11 temperature and humidity sensor, with readings shown on a 16×2 LCD.</li>
+<li>Fan driven through an L293D, switched on at 23 °C and above.</li>
+<li>Stepper-motor vent positioned with a potentiometer.</li>
+<li>Status LEDs written through port registers, with the serial port configured at register level.</li>
+</ul></section>
+<!-- media:project-cooler:start -->
+<section class="portfolio-gallery" aria-labelledby="media-project-cooler"><h2 id="media-project-cooler">Project photographs</h2><div class="portfolio-gallery-grid">
+<figure><a href="../assets/cooler-board.webp"><img src="../assets/cooler-board.webp" alt="Arduino Mega wired to a breadboard with sensors, status LEDs, motor driver and a lit LCD" width="1400" height="1050" loading="lazy" decoding="async"></a><figcaption>The assembled controller</figcaption></figure>
+<figure><a href="../assets/cooler-lcd.webp"><img src="../assets/cooler-lcd.webp" alt="16 by 2 LCD showing humidity and temperature readings" width="1400" height="1050" loading="lazy" decoding="async"></a><figcaption>Humidity and temperature on the LCD</figcaption></figure>
+<figure><a href="../assets/cooler-fan.webp"><img src="../assets/cooler-fan.webp" alt="Overhead view of the board with stepper motor and fan attached" width="1400" height="1050" loading="lazy" decoding="async"></a><figcaption>Stepper vent motor and fan attached</figcaption></figure>
+</div></section>
+<!-- media:project-cooler:end -->
+<section class="project-evidence" id="project-evidence" aria-labelledby="cooler-limits"><h2 id="cooler-limits">What a review of the code shows</h2>
+<ul>
+<li>The water-level check does not work as written: the sensor’s signal pin is set as an output and its power pin is never driven high.</li>
+<li>The timer interrupt routine is defined, but the timer that would call it is never enabled.</li>
+<li>A six-second blocking delay limits how quickly the controller responds.</li>
+</ul>
+<p><a href="https://github.com/1106-Alarcon-Kailani/CPE301">Source code on GitHub ↗</a> · <a href="https://youtu.be/JQAoH1BO2cQ">Demonstration video ↗</a></p></section>
+<nav class="detail-footer" aria-label="Project navigation">
+<a class="case-archive-return" href="index.html">All projects</a>
+<span aria-hidden="true"> · </span>
+<a class="detail-home-link" href="thermal.html">← Thermal Controller &amp; Logger</a>
+<span aria-hidden="true"> · </span>
+<a class="detail-home-link" href="notebook.html">Electronics Lab Notebook →</a>
+</nav></div></main>
+<footer class="footer site-shared-footer"><div class="site-footer-layout"><p>© 2026 Kailani P. Alarcon</p><nav class="site-footer-navigation" aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../research.html">Research</a><a href="../projects/index.html">Projects</a><a href="../about.html">About</a><a href="../resume.html">Résumé</a><a href="#project-main">Back to top</a></nav></div></footer>
+<script src="../unified-theme.js?v=acfa1ead65" defer></script>
+<script src="../print-document.js?v=9faffe9cf5" defer></script>
+<script src="../portfolio-reading.js?v=61e191e6d3" defer></script>
+</body></html>
