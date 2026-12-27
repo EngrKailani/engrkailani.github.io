@@ -68,7 +68,7 @@ def base(label: str) -> tuple[Image.Image, ImageDraw.ImageDraw]:
     d.line((52, 540, 1148, 540), fill="#59465d", width=2)
     d.text((54, 565), "ENGINEERING  /  ROBOTICS  /  SYSTEMS", font=font(17),
            fill=MUTED)
-    d.text((1148, 565), "ENGRKAILANI.GITHUB.IO", font=font(17, True),
+    d.text((1148, 565), "KAILANIALARCON.COM", font=font(17, True),
            fill=PINK, anchor="ra")
     return im, d
 
@@ -113,13 +113,13 @@ def project_cards() -> list[tuple[str, str, Path]]:
             raise FileNotFoundError(source)
         text = html.unescape(re.sub(r"<[^>]+>", "", title.group(1)))
         output.append((slug, text, source))
-    if len(output) != 16 or len({s for s, _, _ in output}) != 16:
-        raise ValueError("Expected exactly 16 unique project thumbnails")
+    if len(output) != 17 or len({s for s, _, _ in output}) != 17:
+        raise ValueError("Expected exactly 17 unique project thumbnails")
     return output
 
 
-def write_project(slug: str, title: str, source: Path, number: int) -> None:
-    im, d = base(f"Case Study {number:02d} / 16")
+def write_project(slug: str, title: str, source: Path) -> None:
+    im, d = base("Engineering case study")
     d.text((57, 151), "PROJECT CASE STUDY", font=font(18, True), fill=TURQUOISE)
     y = draw_lines(d, title, 54, 202, 415, 51, PAPER, limit=4, spacing=13)
     d.text((54, min(y + 19, 459)), "Methods  ·  Results  ·  Evidence", 
@@ -129,13 +129,14 @@ def write_project(slug: str, title: str, source: Path, number: int) -> None:
 
 
 def write_directory(cards: list[tuple[str, str, Path]]) -> None:
-    im, d = base("16 Projects / Directory")
+    im, d = base("20 Projects / Directory")
     draw_lines(d, "Engineering projects.", 52, 150, 485, 53, PAPER)
-    d.text((54, 343), "Explore sixteen documented projects", font=font(21), fill=MUTED)
+    d.text((54, 343), "Explore 20 documented projects", font=font(21), fill=MUTED)
     d.text((54, 377), "across robotics, sensing, digital", font=font(21), fill=MUTED)
     d.text((54, 411), "systems and test automation.", font=font(21), fill=MUTED)
+    by_slug = {card[0]: card for card in cards}
     for (slug, _, source), bounds in zip(
-        [cards[0], cards[2], cards[8], cards[12]],
+        [by_slug[key] for key in ("nasa", "regolith", "leg", "vna")],
         [(618, 135, 868, 305), (879, 135, 1134, 305),
          (618, 320, 868, 501), (879, 320, 1134, 501)],
     ):
@@ -171,8 +172,8 @@ def write_portfolio(cards: list[tuple[str, str, Path]]) -> None:
 
 if __name__ == "__main__":
     cards = project_cards()
-    for n, (slug, title, source) in enumerate(cards, 1):
-        write_project(slug, title, source, n)
+    for slug, title, source in cards:
+        write_project(slug, title, source)
     write_directory(cards)
     write_workbench(cards)
     write_portfolio(cards)
